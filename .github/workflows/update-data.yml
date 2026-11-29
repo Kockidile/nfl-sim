@@ -2,7 +2,7 @@ name: Update data
 
 on:
   schedule:
-    - cron: "23 * * * *"          # every hour (GitHub may start scheduled runs a few minutes late)
+    - cron: "56 * * * *"          # backup for the hourly chain (GitHub may start scheduled runs late)
   workflow_dispatch:              # "Run workflow" button for a manual refresh
     inputs:
       chain:
@@ -71,7 +71,11 @@ jobs:
       group: hourly-chain
       cancel-in-progress: true
     steps:
-      - run: sleep 3360
+      # start the next run at :56 so fresh data is published right around the top of each hour
+      - run: |
+          now=$(date -u +%s); next=$(( (now / 3600) * 3600 + 56*60 ))
+          while [ $next -le $(( now + 300 )) ]; do next=$(( next + 3600 )); done
+          echo "sleeping $(( next - now ))s until $(date -u -d @$next +%H:%M) UTC"; sleep $(( next - now ))
       - env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run update-data.yml -R ${{ github.repository }} --ref main -f chain=true
