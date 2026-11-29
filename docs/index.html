@@ -282,27 +282,32 @@ const TIERS = {
 };
 
 // ------------------------------------------------------------------ 2x snowball tracker
-let SNOW = store.get("bot.snow", {start: 20, goal: 1280, bank: 20, locked: null, history: [], confirm: false});
+const SNOW_DEFAULT = {v: 2, start: 10, goal: 240, bank: 10, mult: 1.7, locked: null, history: [], confirm: false};
+let SNOW = store.get("bot.snow", null);
+if (!SNOW || SNOW.v !== 2) SNOW = {...SNOW_DEFAULT, history: SNOW?.history || []};   // new plan: $10 -> $240 at 1.7x per ticket
 const saveSnow = () => store.set("bot.snow", SNOW);
 const money = x => "$" + (x >= 100 ? x.toFixed(0) : x.toFixed(2));
 // 2x ticket: 70-92% legs sized for ~2x in 2-4 legs, earlier games first so it settles sooner
 function snowTicket(roll = false){
   const soon = L => (new Date(L.start) - Date.now()) / 3600e3;
-  return build({minP:.7, maxP:.92, target:2, n:5, key: L => fit(2, 3)(L) - 0.01 * soon(L)}, roll);
+  const T = SNOW.mult || 1.7;
+  return build({minP: T < 1.9 ? .72 : .7, maxP:.93, target:T, n:5, key: L => fit(T, 3)(L) - 0.01 * soon(L)}, roll);
 }
 function snowCard(){
-  const S = SNOW, need = Math.max(0, Math.ceil(Math.log(S.goal / S.bank) / Math.log(2) - 1e-9));
-  const total = Math.max(1, Math.round(Math.log(S.goal / S.start) / Math.log(2)));
-  const done = clip(Math.round(Math.log(S.bank / S.start) / Math.log(2)), 0, total);
+  const S = SNOW, M = S.mult || 1.7, lm = Math.log(M);
+  const need = Math.max(0, Math.ceil(Math.log(S.goal / S.bank) / lm - 0.05));
+  const total = Math.max(1, Math.ceil(Math.log(S.goal / S.start) / lm - 0.05));
+  const done = clip(Math.round(Math.log(S.bank / S.start) / lm), 0, total);
+  const pStep = clip(0.95 / M + 0.02, 0.3, 0.9);   // rough real-world chance per ticket at this payout
   const prog = clip(Math.log(S.bank / S.start) / Math.log(S.goal / S.start), 0, 1);
-  const steps = Array.from({length: total}, (_, i) => `<span class="${i < done ? "done" : i === done ? "now" : ""}">${money(S.start * 2 ** (i + 1))}</span>`).join("");
+  const steps = Array.from({length: total}, (_, i) => `<span class="${i < done ? "done" : i === done ? "now" : ""}">${money(Math.min(S.goal, S.start * M ** (i + 1)))}</span>`).join("");
   const wins = S.history.filter(h => h.won).length, runs = S.history.filter(h => !h.won).length;
   let html = `<div class="card tier snow">
-    <div class="pc-head"><div><div class="hd">🎯 2× Snowball</div><div class="s small dim">${money(S.start)} → ${money(S.goal)} · ${need ? `${need} more win${need > 1 ? "s" : ""} needed` : "Goal reached! 🎉"}</div></div>
+    <div class="pc-head"><div><div class="hd">🎯 ${M}× Snowball</div><div class="s small dim">${money(S.start)} → ${money(S.goal)} · ${need ? `${need} more win${need > 1 ? "s" : ""} needed` : "Goal reached! 🎉"}</div></div>
       <div style="text-align:right"><div class="mult num">${money(S.bank)}</div><div class="tiny dim">current bankroll</div></div></div>
     <div class="prog"><i style="width:${(prog*100).toFixed(1)}%"></i></div>
     <div class="steps">${steps}</div>
-    <div class="s small dim">Chance of the rest at ~55% per ticket: ${need ? pct(0.55 ** need, need > 3 ? 1 : 0) : "—"} · Tickets won so far: ${wins}${runs ? ` · Restarts: ${runs}` : ""}</div>`;
+    <div class="s small dim">Chance of the rest at ~${pct(pStep)} per ticket: ${need ? pct(pStep ** need, pStep ** need < .1 ? 1 : 0) : "—"} · Tickets won so far: ${wins}${runs ? ` · Restarts: ${runs}` : ""}</div>`;
   if (S.locked){
     const T = S.locked;
     html += `<div class="lbl"><span><b>📌 Your locked ticket</b> · stake ${money(S.bank)} → ${money(S.bank * T.mult)}</span><b class="num">${T.mult.toFixed(2)}×</b></div>
@@ -312,7 +317,7 @@ function snowCard(){
       <div class="btns" style="grid-template-columns:1fr"><button data-snow="unlock" class="ghost">Unlock (I didn't place it)</button></div>`;
   } else if (need){
     const P = ROLL.snow || snowTicket();
-    if (!P) html += `<div class="note" style="margin-top:8px">No 2× ticket fits right now (it needs a few 70–92% legs in the next ${WINDOW_H} hours). Check back after the next hourly scan, or try the Everything filter.</div>`;
+    if (!P) html += `<div class="note" style="margin-top:8px">No ${M}× ticket fits right now (it needs a few 72–93% legs in the next ${WINDOW_H} hours). Check back after the next hourly scan, or try the Everything filter.</div>`;
     else {
       ROLL.snow = P;
       html += `<div class="lbl"><span><b>Next ticket</b> · stake ${money(S.bank)} → ${money(S.bank * P.mult)}</span><b class="num">${P.mult.toFixed(2)}×</b></div>
@@ -323,7 +328,8 @@ function snowCard(){
     }
   } else html += `<div class="btns" style="grid-template-columns:1fr"><button data-snow="reset" class="primary">Start a new snowball</button></div>`;
   html += `<details style="margin-top:8px"><summary class="s small dim">Snowball settings</summary>
-    <div class="snowin"><label class="s small">Start $<input id="snowstart" type="number" min="1" step="1" value="${S.start}"></label><label class="s small">Goal $<input id="snowgoal" type="number" min="2" step="1" value="${S.goal}"></label></div>
+    <div class="snowin"><label class="s small">Start $<input id="snowstart" type="number" min="1" step="1" value="${S.start}"></label><label class="s small">Goal $<input id="snowgoal" type="number" min="2" step="1" value="${S.goal}"></label>
+      <label class="s small">Per ticket ×<input id="snowmult" type="number" min="1.3" max="3" step="0.1" value="${M}"></label></div>
     <div class="btns" style="grid-template-columns:1fr"><button data-snow="reset">Reset bankroll to start</button></div></details></div>`;
   return html;
 }
@@ -458,7 +464,7 @@ document.addEventListener("click", e => {
     const a = t.dataset.snow, S = SNOW;
     if (a !== "lost") S.confirm = false;
     if (a === "lock" && ROLL.snow){ const P = ROLL.snow; S.locked = {legs: P.legs.map(L => ({...L})), mult: P.mult, p: P.p, at: new Date().toISOString()}; delete ROLL.snow; toast("Locked. Tap ✅ or ❌ when it settles"); }
-    else if (a === "reroll"){ const P = snowTicket(true); if (P){ ROLL.snow = P; } else toast("No other 2× combo fits"); }
+    else if (a === "reroll"){ const P = snowTicket(true); if (P){ ROLL.snow = P; } else toast("No other combo fits"); }
     else if (a === "won" && S.locked){ S.bank = Math.round(S.bank * S.locked.mult * 100) / 100; S.history.push({won: true, mult: S.locked.mult, bank: S.bank, at: new Date().toISOString()}); S.locked = null; toast(S.bank >= S.goal ? "🎉 Goal reached!" : `Nice! Bankroll ${money(S.bank)}`); }
     else if (a === "lost" && S.locked){ if (!S.confirm){ S.confirm = true; } else { S.history.push({won: false, mult: S.locked.mult, bank: 0, at: new Date().toISOString()}); S.bank = S.start; S.locked = null; S.confirm = false; toast(`Restarting at ${money(S.start)}`); } }
     else if (a === "unlock"){ S.locked = null; }
@@ -480,6 +486,7 @@ document.addEventListener("input", e => {
   if (e.target.id === "maxp"){ MAXP = Math.max(Number(e.target.value), MINP + .02); store.set("picks.max2", MAXP); $("#xv").textContent = pct(MAXP); }
 });
 document.addEventListener("change", e => {
+  if (e.target.id === "snowmult"){ const v = Number(e.target.value); if (v >= 1.3 && v <= 3){ SNOW.mult = Math.round(v * 10) / 10; delete ROLL.snow; saveSnow(); render(); } return; }
   if (e.target.id === "snowstart" || e.target.id === "snowgoal"){
     const v = Number(e.target.value); if (!(v > 0)) return;
     if (e.target.id === "snowstart"){ const fresh = SNOW.bank === SNOW.start && !SNOW.locked; SNOW.start = v; if (fresh) SNOW.bank = v; } else SNOW.goal = Math.max(v, SNOW.start * 2);
