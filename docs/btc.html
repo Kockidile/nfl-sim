@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC 15m Signal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: trading-desk instrument, calm, fast to read under time pressure
+   IDEA: a single pre-trade ticket for one 15-minute Kalshi window
+   PICTURE: the verdict + a live up/down probability bar against the target
+   COLOUR and TYPE: near-black/white ground, green up, red down, bitcoin orange accent; IBM Plex Sans tabular figures
+   LAYOUT: one column, verdict first, then inputs, edges, timeframes, levels */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#0c0d10);--card:light-dark(#fff,#15171c);--line:light-dark(#e3e3df,#262932);--ink:light-dark(#111,#eceef2);--mute:light-dark(#666,#9aa0ab);--up:light-dark(#0f9a4c,#2fd27a);--dn:light-dark(#d23434,#ff6b6b);--acc:#f7931a;--neu:light-dark(#8a8f99,#7b818c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.wrap{max-width:640px;margin:0 auto;padding:16px max(4vw,14px) 40px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:20px;margin:0;font-weight:600}
+.status{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--neu)}.dot.on{background:var(--up)}.dot.off{background:var(--dn)}
+.px{font-size:clamp(34px,9vw,48px);font-weight:700;line-height:1.05;margin:6px 0 2px}
+.sub{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.verdict{font-size:clamp(32px,9vw,46px);font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.verdict.up{color:var(--up)}.verdict.dn{color:var(--dn)}.verdict.nt{color:var(--neu)}
+.why{margin-top:6px;font-size:15px;color:var(--mute)}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.k{font-size:13px;color:var(--mute)}.v{font-size:20px;font-weight:600;white-space:nowrap}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-top:14px;font-size:13px;font-weight:600;color:#fff}
+.bar div{display:flex;align-items:center;padding:0 10px;white-space:nowrap;transition:width .4s}
+.bar .b{background:var(--dn);justify-content:flex-start}.bar .a{background:var(--up);justify-content:flex-end}
+@media(prefers-reduced-motion:reduce){.bar div{transition:none}}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+input,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#111}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+h2{font-size:15px;margin:0 0 10px;font-weight:600}
+.edge{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.edge:first-of-type{border-top:0}
+.pos{color:var(--up);font-weight:600}.neg{color:var(--dn);font-weight:600}
+.tfs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tf{border:1px solid var(--line);border-radius:10px;padding:10px}
+.tf b{font-size:15px}.tag{float:right;font-size:13px;font-weight:600}
+.tf small{display:block;color:var(--mute);font-size:13px;margin-top:4px;line-height:1.4}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:7px 0;border-top:1px solid var(--line)}td:last-child,td:nth-child(2){text-align:right;white-space:nowrap}
+tr:first-child td{border-top:0}
+.note{font-size:13px;color:var(--mute);margin-top:14px;line-height:1.5}
+.hide{display:none}
+.warn{border-color:var(--acc)}
+</style></head><body>
+<div class="wrap">
+<header><h1>BTC 15-min signal</h1><div class="status"><span class="dot" id="dot"></span><span id="stat">Connecting…</span></div></header>
+<div class="px" id="px">—</div>
+<div class="sub" id="pxsub">Coinbase BTC-USD</div>
+
+<div class="card" id="vcard">
+  <div class="verdict nt" id="verdict">Enter target</div>
+  <div class="why" id="why">Type this window's Kalshi target below.</div>
+  <div class="row3">
+    <div><div class="k">Time left</div><div class="v" id="left">—</div></div>
+    <div><div class="k">vs target</div><div class="v" id="dist">—</div></div>
+    <div><div class="k">Bias</div><div class="v" id="bias">—</div></div>
+  </div>
+  <div class="bar"><div class="b" id="pb" style="width:50%">Below 50%</div><div class="a" id="pa" style="width:50%">Above 50%</div></div>
+</div>
+
+<div class="card">
+  <div class="grid3">
+    <div><label for="tgt">Target ($)</label><input id="tgt" inputmode="decimal" placeholder="58848.05"></div>
+    <div><label for="yes">Yes / Above ¢</label><input id="yes" inputmode="numeric" placeholder="52"></div>
+    <div><label for="no">No / Below ¢</label><input id="no" inputmode="numeric" placeholder="50"></div>
+  </div>
+  <div class="btns"><button class="pri" id="useOpen">Use window open</button><button id="clr">Clear</button></div>
+  <div class="note" id="winNote"></div>
+</div>
+
+<div class="card hide" id="manual">
+  <h2>Manual mode: live feed unavailable here</h2>
+  <div class="grid2">
+    <div><label for="mpx">Current price ($)</label><input id="mpx" inputmode="decimal" placeholder="58871.81"></div>
+    <div><label for="msig">1-min volatility ($)</label><input id="msig" inputmode="decimal" value="30"></div>
+  </div>
+  <div class="grid2" style="margin-top:10px" id="mtf"></div>
+  <div class="note">The live Coinbase feed isn't reachable right now. It keeps retrying every 10 seconds and switches back automatically. Until then, type the price and trends by hand. <span id="err"></span></div>
+</div>
+
+<div class="card"><h2>Edge after fees</h2><div id="edges"><div class="note" style="margin:0">Enter Yes/No prices to compare against the model.</div></div></div>
+
+<div class="card"><h2>Timeframes (EMA 9 / 20 / 50)</h2><div class="tfs" id="tfs"></div></div>
+
+<div class="card"><h2>Key levels</h2><table id="lv"></table></div>
+
+<div class="note">How it works: the probability starts from a random walk using the last hour of 1-minute volatility, the distance to target and the time left. It then tilts slightly toward the EMA bias (1h counts most). "No trade" means neither side clears 4¢ of edge after Kalshi's fee (about 0.07 × p × (1−p) per contract), or price is within $40 of target with over 5 minutes left. Kalshi settles on the CF Benchmarks index, not Coinbase, so near the target the two can disagree. This is a rules-based helper, not a prediction.</div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const API='https://api.exchange.coinbase.com/products/BTC-USD';
+const TF=[{k:'1m',g:60,w:.5},{k:'5m',g:300,w:1},{k:'15m',g:900,w:1.5},{k:'1h',g:3600,w:2}];
+const S={price:null,c:{},live:false,fail:0,manual:false,mt:{},lastTick:0,win:null};
+const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const fmt=(n,d=2)=>n==null||isNaN(n)?'—':n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sgn=n=>(n>=0?'+':'−')+'$'+fmt(Math.abs(n),0);
+function ema(a,n){const k=2/(n+1);let e=a.slice(0,n).reduce((s,x)=>s+x,0)/n;for(let i=n;i<a.length;i++)e=a[i]*k+e*(1-k);return e}
+function Phi(x){const t=1/(1+.2316419*Math.abs(x));const d=.3989423*Math.exp(-x*x/2);const p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p}
+function win(){const now=Date.now();const s=Math.floor(now/900000)*900000;return{start:s,end:s+900000,left:(s+900000-now)/1000}}
+function trend(c,last){
+  const cl=c.map(x=>x.c);if(last!=null)cl[cl.length-1]=last;
+  const e9=ema(cl,9),e20=ema(cl,20),e50=ema(cl,50),px=cl[cl.length-1];
+  const r=c.slice(-14),atr=r.reduce((s,x)=>s+x.h-x.l,0)/r.length;
+  const spread=Math.max(e9,e20,e50)-Math.min(e9,e20,e50);
+  let sc=(px>e20?.5:-.5)+(e9>e20?.25:-.25)+(e20>e50?.25:-.25);
+  const br=spread<.3*atr;if(br)sc*=.25;
+  return{e9,e20,e50,px,atr,sc,label:br?'Braided':sc>=.5?'Bullish':sc<=-.5?'Bearish':'Mixed'};
+}
+function sigma1m(){const c=S.c['1m'];if(!c||c.length<20)return null;const r=c.slice(-61).map(x=>x.c);const d=[];for(let i=1;i<r.length;i++)d.push(r[i]-r[i-1]);const m=d.reduce((s,x)=>s+x,0)/d.length;return Math.sqrt(d.reduce((s,x)=>s+(x-m)**2,0)/(d.length-1))}
+const fee=p=>Math.ceil(.07*p*(1-p)*100)/100;
+async function getJSON(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+async function loadC(tf){try{const d=await getJSON(`${API}/candles?granularity=${tf.g}`);if(Array.isArray(d)&&d.length)S.c[tf.k]=d.map(x=>({t:x[0]*1000,l:+x[1],h:+x[2],o:+x[3],c:+x[4]})).sort((a,b)=>a.t-b.t)}catch(e){}}
+async function loadP(){try{const d=await getJSON(`${API}/ticker`);if(!d.price)throw new Error('no price');S.price=+d.price;S.live=true;S.fail=0;S.lastTick=Date.now();if(S.manual){exitManual();TF.forEach(loadC)}}catch(e){S.fail++;const er=document.getElementById('err');if(er)er.textContent='('+String(e&&e.message||e).slice(0,80)+')';if(S.fail>=2&&!S.live)enterManual()}render()}
+function enterManual(){if(S.manual)return;S.manual=true;$('manual').classList.remove('hide');$('useOpen').classList.add('hide');
+  $('mtf').innerHTML=TF.map(t=>`<div><label for="m${t.k}">${t.k} trend</label><select id="m${t.k}"><option value="0">Braided / mixed</option><option value="1">Bullish</option><option value="-1">Bearish</option></select></div>`).join('');
+  for(const t of TF){const el=$('m'+t.k);el.value=st.get('btc15m'+t.k)||'0';el.onchange=()=>{st.set('btc15m'+t.k,el.value);render()}}
+  $('msig').value=st.get('btc15sig')||'30';render()}
+function exitManual(){S.manual=false;$('manual').classList.add('hide');$('useOpen').classList.remove('hide')}
+function keyFor(w){return 'btc15:'+w.start}
+function loadWindowInputs(w){const v=JSON.parse(st.get(keyFor(w))||'{}');$('tgt').value=v.t||'';$('yes').value=v.y||'';$('no').value=v.n||''}
+function saveInputs(){st.set(keyFor(win()),JSON.stringify({t:$('tgt').value,y:$('yes').value,n:$('no').value}))}
+['tgt','yes','no'].forEach(id=>$(id).addEventListener('input',()=>{saveInputs();render()}));
+$('mpx').addEventListener('input',render);$('msig').addEventListener('input',()=>{st.set('btc15sig',$('msig').value);render()});
+$('clr').onclick=()=>{['tgt','yes','no'].forEach(id=>$(id).value='');saveInputs();render()};
+$('useOpen').onclick=()=>{const w=win(),c=S.c['1m']||[];const k=c.find(x=>x.t===w.start);if(k){$('tgt').value=k.o.toFixed(2);saveInputs();render()}else{$('winNote').textContent='The window-open candle has not loaded yet; try again in a few seconds.'}};
+const num=id=>{const v=parseFloat(String($(id).value).replace(/[$,\s]/g,''));return isNaN(v)?null:v};
+function render(){
+  const w=win();
+  if(S.win!==w.start){if(S.win!==null){loadWindowInputs(w)}S.win=w.start}
+  const st0=new Date(w.start),en=new Date(w.end),hm=d=>d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  $('winNote').textContent=`Window ${hm(st0)}–${hm(en)} (your local time). Inputs reset each new window. "Use window open" fills Coinbase's price at the window start; Kalshi's target can differ by a few dollars, so type theirs if you have it.`;
+  const price=S.manual?num('mpx'):S.price;
+  const age=(Date.now()-S.lastTick)/1000;
+  $('dot').className='dot '+(S.manual?'off':S.live&&age<15?'on':'');
+  $('stat').textContent=S.manual?'Manual mode':S.live?(age<15?'Live':'Stale '+Math.round(age)+'s'):'Connecting…';
+  $('px').textContent=price?'$'+fmt(price):'—';
+  const mm=Math.floor(w.left/60),ss=Math.floor(w.left%60);$('left').textContent=`${mm}:${String(ss).padStart(2,'0')}`;
+  // trends
+  const T={};let bias=0,wsum=0;
+  for(const t of TF){
+    if(S.manual){const v=+($('m'+t.k)?.value||0);T[t.k]={sc:v,label:v>0?'Bullish':v<0?'Bearish':'Braided'}}
+    else if(S.c[t.k]&&S.c[t.k].length>=60)T[t.k]=trend(S.c[t.k],price);
+    if(T[t.k]){bias+=T[t.k].sc*t.w;wsum+=t.w}
+  }
+  bias=wsum?bias/wsum:0;
+  $('bias').textContent=wsum?(bias>.2?'Bull ':bias<-.2?'Bear ':'Flat ')+(bias>=0?'+':'')+bias.toFixed(2):'—';
+  $('bias').style.color=bias>.2?'var(--up)':bias<-.2?'var(--dn)':'';
+  $('tfs').innerHTML=TF.map(t=>{const x=T[t.k];if(!x)return `<div class="tf"><b>${t.k}</b><small>Loading…</small></div>`;
+    const col=x.label==='Bullish'?'var(--up)':x.label==='Bearish'?'var(--dn)':'var(--neu)';
+    const det=x.e9?`9: ${fmt(x.e9,0)} · 20: ${fmt(x.e20,0)} · 50: ${fmt(x.e50,0)}<br>Price ${x.px>x.e50?'above':'below'} 50 EMA`:'Set by hand';
+    return `<div class="tf"><b>${t.k}</b><span class="tag" style="color:${col}">${x.label}</span><small>${det}</small></div>`}).join('');
+  // levels
+  const lv=[];
+  if(T['1m']?.e9)lv.push(['1m EMA cluster',(T['1m'].e9+T['1m'].e20+T['1m'].e50)/3]);
+  if(T['5m']?.e50)lv.push(['5m 50 EMA',T['5m'].e50]);
+  if(T['15m']?.e50)lv.push(['15m 50 EMA',T['15m'].e50]);
+  if(T['1h']?.e9)lv.push(['1h 9 EMA',T['1h'].e9]);
+  if(T['1h']?.e20)lv.push(['1h 20 EMA',T['1h'].e20]);
+  const tgt=num('tgt');if(tgt)lv.push(['Kalshi target',tgt]);
+  lv.sort((a,b)=>b[1]-a[1]);
+  $('lv').innerHTML=lv.length&&price?lv.map(([n,v])=>`<tr><td>${n}</td><td>$${fmt(v,0)}</td><td style="color:${v>price?'var(--dn)':'var(--up)'}">${sgn(v-price)}</td></tr>`).join(''):`<tr><td class="note">Levels appear once data loads.</td></tr>`;
+  // probability
+  const sig=S.manual?(num('msig')||30):(sigma1m()||30);
+  const V=$('verdict'),Y=$('why');
+  if(!tgt||!price){V.textContent=price?'Enter target':'Waiting for price';V.className='verdict nt';Y.textContent=price?'Type this window\'s Kalshi target below.':'Enter the current price.';$('dist').textContent='—';setBar(.5);$('edges').innerHTML='<div class="note" style="margin:0">Enter target and Yes/No prices.</div>';return}
+  const d=price-tgt,tm=Math.max(w.left/60,.05),sd=sig*Math.sqrt(tm);
+  const tilt=Math.max(-.2,Math.min(.2,bias*.2));
+  const pUp=Math.min(.99,Math.max(.01,Phi(d/sd+tilt)));
+  $('dist').textContent=sgn(d);$('dist').style.color=d>=0?'var(--up)':'var(--dn)';
+  setBar(pUp);
+  const yes=num('yes'),no=num('no');const chop=Math.abs(d)<40&&w.left>300;
+  const rows=[];let best=null;
+  if(yes!=null){const p=yes/100,e=pUp-p-fee(p);rows.push(['Above (Yes)',pUp,p,e]);best={s:'ABOVE',e}}
+  if(no!=null){const p=no/100,e=(1-pUp)-p-fee(p);rows.push(['Below (No)',1-pUp,p,e]);if(!best||e>best.e)best={s:'BELOW',e}}
+  $('edges').innerHTML=rows.length?rows.map(([n,f,p,e])=>`<div class="edge"><span>${n}: fair ${Math.round(f*100)}¢ vs ${Math.round(p*100)}¢ + ${Math.round(fee(p)*100)}¢ fee</span><span class="${e>=0?'pos':'neg'}">${e>=0?'+':'−'}${Math.abs(Math.round(e*100))}¢</span></div>`).join(''):'<div class="note" style="margin:0">Enter Yes/No prices to compare against the model.</div>';
+  let v,c,why;
+  if(best){
+    if(best.e>=.04&&!(chop&&best.e<.08)){v=best.s;c=best.s==='ABOVE'?'up':'dn';why=`+${Math.round(best.e*100)}¢ edge after fees. Model: ${Math.round(pUp*100)}% above.`}
+    else{v='NO TRADE';c='nt';why=chop?`Price is within $40 of target with ${mm}+ min left. That's chop.`:`Neither side clears 4¢ after fees. Model: ${Math.round(pUp*100)}% above.`}
+  }else{
+    if(chop){v='NO TRADE';c='nt';why=`Within $40 of target with ${mm}+ min left. Wait for a cushion.`}
+    else if(pUp>=.62){v='LEAN ABOVE';c='up';why=`Model ${Math.round(pUp*100)}% above. Enter prices to check the edge.`}
+    else if(pUp<=.38){v='LEAN BELOW';c='dn';why=`Model ${Math.round(100-pUp*100)}% below. Enter prices to check the edge.`}
+    else{v='NO TRADE';c='nt';why=`Coin flip: ${Math.round(pUp*100)}% above.`}
+  }
+  if(w.left<90&&Math.abs(d)<25)why+=' Settles soon and very close: Coinbase and Kalshi\'s index may disagree.';
+  V.textContent=v;V.className='verdict '+c;Y.textContent=why;
+}
+function setBar(p){const a=Math.round(p*100);$('pa').style.width=a+'%';$('pb').style.width=(100-a)+'%';$('pa').textContent=a>=12?`Above ${a}%`:'';$('pb').textContent=100-a>=12?`Below ${100-a}%`:''}
+loadWindowInputs(win());S.win=win().start;
+async function boot(){await loadP();if(S.manual)return;await Promise.all(TF.map(loadC));render()}
+boot();
+setInterval(()=>{if(!S.manual)loadP()},3000);
+setInterval(()=>{if(S.manual)loadP()},10000);
+setInterval(()=>{if(!S.manual)loadC(TF[0])},10000);
+setInterval(()=>{if(!S.manual)TF.slice(1).forEach(loadC)},45000);
+setInterval(render,1000);
+}
+</script>
+</body></html>
