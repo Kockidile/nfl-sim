@@ -68,6 +68,12 @@ tr:first-child td{border-top:0}
 .big{font-size:24px;font-weight:700}
 .leg{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.leg:first-child{border-top:0}
 tr.sel td{font-weight:700}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.plan>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.plan .v{font-size:20px}
+.track{position:relative;height:14px;border-radius:7px;background:var(--line);margin-top:14px;overflow:hidden}
+.tz{position:absolute;top:0;bottom:0}.tz.sl{left:0;background:var(--dn);opacity:.55}.tz.tp{right:0;background:var(--up);opacity:.55}
+.tm{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:var(--ink);border-radius:2px;transition:left .4s}
 </style></head><body>
 <div id="alert" role="alert"></div>
 <div class="wrap">
@@ -77,6 +83,35 @@ tr.sel td{font-weight:700}
 <section id="assetView">
 <div class="px" id="px">—</div>
 <div class="sub" id="pxsub">Coinbase</div>
+
+<div class="card" id="scalpCard">
+  <div class="k" style="font-weight:600;letter-spacing:.04em">SCALP PLAN · GET IN EARLY, SELL INTO STRENGTH</div>
+  <div class="verdict nt" id="sV" style="margin-top:4px">—</div>
+  <div class="why" id="sWhy"></div>
+  <div class="plan" id="sPlan"></div>
+  <table id="sTab" style="margin-top:12px"></table>
+  <div class="why" id="sTrig" style="font-size:14px"></div>
+  <div class="why" id="sSize" style="font-size:14px"></div>
+  <div class="btns"><button class="pri" id="sIn">I'm in: track it</button></div>
+  <div class="note">The page runs 800 simulated BTC paths from now until your exit time. Each one ends one of three ways: it hits your take-profit, hits your stop, or reaches the time stop and you sell at whatever the contract is worth. "EV" is the average result per contract after both fees (buying and selling) and half the spread. Right after you buy, <b>place a resting sell order at the take-profit price on Kalshi</b> so it fills without you watching. The stop has to be done by hand, so the page alerts you.</div>
+</div>
+
+<div class="card hide" id="posCard" style="border-color:var(--acc)">
+  <h2 id="posH">Open position</h2>
+  <div class="verdict nt" id="posV">HOLD</div>
+  <div class="why" id="posWhy"></div>
+  <div class="row3">
+    <div><div class="k">Worth now</div><div class="v" id="posVal">—</div></div>
+    <div><div class="k">P/L now</div><div class="v" id="posPL">—</div></div>
+    <div><div class="k">Time stop</div><div class="v" id="posT">—</div></div>
+  </div>
+  <div class="track"><div class="tz sl" id="posSL"></div><div class="tz tp" id="posTP"></div><div class="tm" id="posMk"></div></div>
+  <div class="grid2" style="margin-top:12px">
+    <div><label for="posX">Sold at ¢ (use 100 or 0 if held to settle)</label><input id="posX" inputmode="numeric"></div>
+    <div><label>&nbsp;</label><button class="pri" id="posClose" style="width:100%">Close &amp; log</button></div>
+  </div>
+  <div class="btns"><button id="posDrop">Cancel (didn't fill)</button></div>
+</div>
 
 <div class="card">
   <div class="verdict nt" id="verdict">Enter target</div>
@@ -97,7 +132,7 @@ tr.sel td{font-weight:700}
     <div><label for="yes">Yes / Above ¢</label><input id="yes" inputmode="numeric" placeholder="52"></div>
     <div><label for="no">No / Below ¢</label><input id="no" inputmode="numeric" placeholder="50"></div>
   </div>
-  <div class="btns"><button class="pri" id="useOpen">Use window open</button><button id="clr">Clear</button></div>
+  <div class="btns"><button class="pri" id="useOpen">Estimate target</button><button id="clr">Clear</button></div>
   <div class="note" id="winNote"></div>
 </div>
 
@@ -133,6 +168,14 @@ tr.sel td{font-weight:700}
     <div><div class="k">Win rate</div><div class="big" id="sW">—</div></div>
     <div><div class="k">Net P/L</div><div class="big" id="sP">$0.00</div></div>
   </div>
+  <h2 style="margin-top:16px">Scalp trades</h2>
+  <div class="row3" style="margin-top:0">
+    <div><div class="k">Scalps</div><div class="big" id="cN">0</div></div>
+    <div><div class="k">Win rate</div><div class="big" id="cW">—</div></div>
+    <div><div class="k">Net P/L</div><div class="big" id="cP">$0.00</div></div>
+  </div>
+  <div class="note" id="cAvg" style="margin-top:6px"></div>
+  <div id="cRecent" style="margin-top:6px"></div>
   <h2 style="margin-top:16px">Is the model calibrated?</h2>
   <table id="cal"></table>
   <div class="note">The page logs every window where you enter a target, at 10, 5 and 2 minutes left. "Hit rate" is how often the favored side actually won. If hit rates keep landing well below the prediction, the model is overconfident. Results come from Coinbase's last price before the close; tap one to correct it to Kalshi's settlement.</div>
@@ -188,6 +231,19 @@ tr.sel td{font-weight:700}
     <div><label for="th">Edge threshold (¢)</label><input id="th" inputmode="numeric" value="4"></div>
     <div><label>&nbsp;</label><button id="snd" style="width:100%">Turn sound on</button></div>
   </div>
+  <h2 style="margin-top:16px">Scalp settings</h2>
+  <div class="grid3">
+    <div><label for="stp">Take profit ×</label><input id="stp" inputmode="decimal" value="1.3"></div>
+    <div><label for="ssl">Stop (% lost)</label><input id="ssl" inputmode="decimal" value="25"></div>
+    <div><label for="sex">Out by (min left)</label><input id="sex" inputmode="decimal" value="3"></div>
+  </div>
+  <div class="grid3" style="margin-top:10px">
+    <div><label for="srk">Risk per scalp %</label><input id="srk" inputmode="decimal" value="2"></div>
+    <div><label for="ssp">Spread ¢</label><input id="ssp" inputmode="decimal" value="2"></div>
+    <div><label for="sau">Kalshi prices</label><select id="sau"><option value="1">Auto-fill</option><option value="0">Type by hand</option></select></div>
+  </div>
+  <div class="note" id="kNote">Risk per scalp sizes the trade so that getting stopped out costs about this share of your bankroll. A gap straight through the stop can cost more, so total cost is capped at 3× that amount. Auto-fill tries to read this window's target and prices straight from Kalshi; if your browser blocks it, type them by hand as before.</div>
+  <h2 style="margin-top:16px">General</h2>
   <div class="note">Alerts fire for Bitcoin, Ethereum and the parlay, whichever tab is open. A banner flashes and it beeps once sound is on. iPhone needs one tap each time you open the page. Alerts use the last prices you typed, so check Kalshi before buying.</div>
   <div class="btns"><button id="cpy">Copy log (CSV)</button><button id="wipe">Clear log</button><span class="note" id="cpyMsg" style="margin:0;align-self:center"></span></div>
 </div>
@@ -202,7 +258,7 @@ const TF=[{k:'1m',g:60,w:.5},{k:'5m',g:300,w:1},{k:'15m',g:900,w:1.5},{k:'1h',g:
 const AS={BTC:{api:'BTC-USD',name:'Bitcoin',dsig:30},ETH:{api:'ETH-USD',name:'Ethereum',dsig:2}};
 const KS=['BTC','ETH'];
 const A={BTC:{price:null,c:{},tick:0},ETH:{price:null,c:{},tick:0}};
-const S={live:false,fail:0,manual:false,cur:'BTC',win:null,pxAt:{},alerted:{},M:{}};
+const S={live:false,fail:0,manual:false,cur:'BTC',win:null,pxAt:{},alerted:{},M:{},hand:{}};
 const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const fmt=(n,d=2)=>n==null||isNaN(n)?'—':n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -251,7 +307,7 @@ $('ppx').addEventListener('input',()=>{S.pxAt.PAR=Date.now();st.set(ik('PAR',win
 $('mpx').addEventListener('input',()=>{st.set('btc15mpx'+S.cur,$('mpx').value);tick()});
 $('msig').addEventListener('input',()=>{st.set('btc15msig'+S.cur,$('msig').value);tick()});
 $('clr').onclick=()=>{['tgt','yes','no'].forEach(id=>$(id).value='');saveInputs();tick()};
-$('useOpen').onclick=()=>{const w=win(),c=A[S.cur].c['1m']||[];const k=c.find(x=>x.t===w.start);if(k){$('tgt').value=k.o.toFixed(2);saveInputs();tick()}else{$('winNote').textContent='The window-open candle has not loaded yet. Try again in a few seconds.'}};
+$('useOpen').onclick=()=>{const w=win(),c=A[S.cur].c['1m']||[];const k=c.find(x=>x.t===w.start-60000);/* Kalshi's target = 60-second average just before the window opens */if(k){$('tgt').value=((k.o+k.h+k.l+k.c)/4).toFixed(2);saveInputs();tick()}else{$('winNote').textContent='The window-open candle has not loaded yet. Try again in a few seconds.'}};
 ['bank','cap','th'].forEach(id=>{const v=st.get('btc15'+id);if(v)$(id).value=v;$(id).addEventListener('input',()=>{st.set('btc15'+id,$(id).value);tick()})});
 {const v=st.get('btc15kf');if(v)$('kf').value=v;$('kf').onchange=()=>{st.set('btc15kf',$('kf').value);tick()}}
 function buildManual(){$('mtf').innerHTML=TF.map(t=>`<div><label for="m${t.k}">${t.k} trend</label><select id="m${t.k}"><option value="0">Braided / mixed</option><option value="1">Bullish</option><option value="-1">Bearish</option></select></div>`).join('');
@@ -293,7 +349,7 @@ function parlay(w){const b=S.M.BTC,e=S.M.ETH,rho=corr();const r=rho==null?.8:rho
     const q1=s1==='A'?b.pUp:1-b.pUp,q2=s2==='A'?e.pUp:1-e.pUp;return{s1,s2,q:clamp(bvn(a1,a2,rr),.005,.995),ind:q1*q2}});
   return{ready:true,rho,r,combos}}
 /* ---------- log ---------- */
-let LOG;try{LOG=JSON.parse(st.get('btc15log')||'{}')}catch(e){LOG={}}if(!LOG.w)LOG={w:{}};if(!LOG.p)LOG.p={};
+let LOG;try{LOG=JSON.parse(st.get('btc15log')||'{}')}catch(e){LOG={}}if(!LOG.w)LOG={w:{}};if(!LOG.p)LOG.p={};if(!LOG.s)LOG.s=[];
 for(const k of Object.keys(LOG.w))if(/^\d+$/.test(k)){LOG.w['BTC:'+k]=LOG.w[k];delete LOG.w[k]}
 const saveLog=()=>{const ks=Object.keys(LOG.w).sort((a,b)=>+b.split(':')[1]-+a.split(':')[1]);ks.slice(800).forEach(k=>delete LOG.w[k]);st.set('btc15log',JSON.stringify(LOG))};
 const rec=(k,s)=>LOG.w[k+':'+s]||(LOG.w[k+':'+s]={cp:{},tr:[]});
@@ -303,6 +359,7 @@ function resolveLog(k){const c=A[k].c['1m'];if(!c)return;let ch=false;
     r.end=cd.c;r.res=cd.c>r.t?'A':'B';ch=true}
   if(ch){saveLog();renderLog()}}
 function trPL(t,res){if(res!=='A'&&res!=='B')return null;const w=t.s===res;return (w?(1-t.p):-t.p)*t.n-fee(t.p)*t.n}
+function scPL(t){return (t.x-t.p)*t.n-fee(t.p)*t.n-(t.x>0&&t.x<1?fee(t.x)*t.n:0)}
 function parRes(s){const a=LOG.w['BTC:'+s]?.res,b=LOG.w['ETH:'+s]?.res;if(!['A','B'].includes(a)||!['A','B'].includes(b))return null;return [a,b]}
 function parPL(t,s){const r=parRes(s);if(!r)return null;const w=t.s1===r[0]&&t.s2===r[1];return (w?(1-t.p):-t.p)*t.n-fee(t.p)*t.n}
 function setStats(ids,n,wn,pl){$(ids[0]).textContent=n;$(ids[1]).textContent=n?Math.round(wn/n*100)+'%':'—';$(ids[2]).textContent=(pl<0?'−':'')+'$'+fmt(Math.abs(pl));$(ids[2]).style.color=pl>0?'var(--up)':pl<0?'var(--dn)':''}
@@ -311,6 +368,12 @@ function renderLog(){
   const ws=Object.entries(LOG.w).filter(([key,r])=>key.startsWith(k+':')&&r.t!=null).map(([key,r])=>[+key.split(':')[1],r]).sort((a,b)=>b[0]-a[0]);
   let n=0,wn=0,pl=0;for(const [,r] of ws)for(const t of r.tr){const x=trPL(t,r.res);if(x==null)continue;n++;if(x>0)wn++;pl+=x}
   setStats(['sN','sW','sP'],n,wn,pl);
+  const sc=(LOG.s||[]).filter(t=>t.k===k).sort((a,b)=>b.ts-a.ts);let cn=0,cw=0,cpl=0,aw=0,al=0,nl=0;
+  for(const t of sc){const x=scPL(t);cn++;cpl+=x;if(x>0){cw++;aw+=x}else{al+=x;nl++}}
+  setStats(['cN','cW','cP'],cn,cw,cpl);
+  $('cAvg').textContent=cn?`Average win $${fmt(cw?aw/cw:0)} · average loss $${fmt(nl?Math.abs(al/nl):0)}. With these averages you need to win ${cw&&nl?Math.round(Math.abs(al/nl)/(Math.abs(al/nl)+aw/cw)*100)+'%':'—'} of scalps to break even.`:'Tap "I\'m in" on a scalp plan, then "Close & log" when you sell. Scalps are logged here separately from hold-to-settle trades.';
+  $('cRecent').innerHTML=sc.slice(0,10).map(t=>{const x=scPL(t),how=t.x>=t.tp?'take-profit':t.x<=t.sl?'stopped':t.x===1||t.x===0?'settled':'time/manual';
+    return `<div class="logrow"><div>${hm(t.ws)} · ${t.n}× ${t.side==='A'?'Above':'Below'} ${Math.round(t.p*100)}¢ → ${Math.round(t.x*100)}¢<small>${how}${t.ev!=null?` · plan EV ${t.ev>=0?'+':'−'}${fmt(Math.abs(t.ev*100),1)}¢`:''}</small></div><span class="${x>=0?'pos':'neg'}">${x>=0?'+':'−'}$${fmt(Math.abs(x))}</span></div>`}).join('');
   const B=[[.5,.6],[.6,.7],[.7,.8],[.8,.9],[.9,1.01]].map(b=>({b,n:0,h:0,s:0}));
   for(const [,r] of ws){if(r.res!=='A'&&r.res!=='B')continue;for(const p of Object.values(r.cp)){const q=Math.max(p,1-p),fav=p>=.5?'A':'B',bk=B.find(x=>q>=x.b[0]&&q<x.b[1]);if(!bk)continue;bk.n++;bk.s+=q;if(r.res===fav)bk.h++}}
   $('cal').innerHTML='<tr><td><b>Model said</b></td><td><b>Hit rate</b></td><td><b>Samples</b></td></tr>'+B.map(x=>`<tr><td>${Math.round(x.b[0]*100)}–${Math.min(100,Math.round(x.b[1]*100))}%</td><td style="color:${x.n<10?'':x.h/x.n<x.s/x.n-.08?'var(--dn)':'var(--up)'}">${x.n?Math.round(x.h/x.n*100)+'%':'—'}</td><td>${x.n}${x.n&&x.n<10?' (too few)':''}</td></tr>`).join('');
@@ -336,8 +399,9 @@ $('cpy').onclick=async()=>{const rows=[['type','window_utc','asset','target','en
     const base=['single',new Date(+s).toISOString(),k,r.t,r.end??'',r.res??'',r.cp[600]??'',r.cp[300]??'',r.cp[120]??''];
     if(!r.tr.length)rows.push(base.concat(['','','','','']));for(const t of r.tr){const x=trPL(t,r.res);rows.push(base.concat([t.s,t.p,t.n,t.q??'',x==null?'':x.toFixed(2)]))}}
   for(const [s,a] of Object.entries(LOG.p))for(const t of a){const x=parPL(t,s),r=parRes(s);rows.push(['parlay',new Date(+s).toISOString(),'BTC+ETH','','',r?r.join('+'):'','','','',t.s1+'+'+t.s2,t.p,t.n,t.q??'',x==null?'':x.toFixed(2)])}
+  for(const t of LOG.s||[])rows.push(['scalp',new Date(t.ws).toISOString(),t.k,'','',t.x,'','','',t.side,t.p,t.n,t.ev??'',scPL(t).toFixed(2)]);
   try{await navigator.clipboard.writeText(rows.map(r=>r.join(',')).join('\n'));$('cpyMsg').textContent='Copied ✓'}catch(e){$('cpyMsg').textContent='Copy blocked'}setTimeout(()=>$('cpyMsg').textContent='',2500)};
-let wipeArm=0;$('wipe').onclick=()=>{if(Date.now()-wipeArm<3000){LOG={w:{},p:{}};saveLog();renderLog();$('wipe').textContent='Clear log'}else{wipeArm=Date.now();$('wipe').textContent='Tap again to clear';setTimeout(()=>$('wipe').textContent='Clear log',3000)}};
+let wipeArm=0;$('wipe').onclick=()=>{if(Date.now()-wipeArm<3000){LOG={w:{},p:{},s:[]};saveLog();renderLog();$('wipe').textContent='Clear log'}else{wipeArm=Date.now();$('wipe').textContent='Tap again to clear';setTimeout(()=>$('wipe').textContent='Clear log',3000)}};
 /* ---------- alerts ---------- */
 let AC=null,sndOn=false,hideT;
 function beep(){if(!AC||!sndOn)return;try{[0,.28].forEach(d=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=d?1175:880;o.connect(g);g.connect(AC.destination);const t=AC.currentTime+d;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.start(t);o.stop(t+.26)})}catch(e){}}
@@ -345,6 +409,118 @@ function showAlert(up,txt,sub){const a=$('alert');a.className='show '+(up?'up':'
 $('alert').onclick=()=>$('alert').className='';
 $('snd').onclick=()=>{try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();AC.resume();sndOn=!sndOn;$('snd').textContent=sndOn?'Sound on ✓ (tap to mute)':'Turn sound on';if(sndOn)beep()}catch(e){$('snd').textContent='Sound not available'}};
 const ageOf=k=>S.pxAt[k]?Math.round((Date.now()-S.pxAt[k])/1000):null;
+/* ---------- scalp ---------- */
+['stp','ssl','sex','srk','ssp','sau'].forEach(id=>{const v=st.get('btc15'+id);if(v)$(id).value=v;const ev=$(id).tagName==='SELECT'?'change':'input';$(id).addEventListener(ev,()=>{st.set('btc15'+id,$(id).value);SC.at={};tick()})});
+const SC={at:{},res:{},paths:null,pw:null};
+const NP=800,DT=5,MAXS=180;
+const feeX=p=>p>0&&p<1?.07*p*(1-p):0;
+const r2=x=>Math.round(x*100)/100;
+function cfg(){const tpx=clamp(pnum($('stp').value)||1.3,1.05,3),sl=clamp((pnum($('ssl').value)??25)/100,.05,.9),ex=clamp(pnum($('sex').value)??3,0,12),rk=clamp((pnum($('srk').value)??2)/100,.001,.5),sp=clamp((pnum($('ssp').value)??2)/100,0,.1);return{tpx,sl,ex,rk,h:sp/2}}
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function getPaths(seed){if(SC.pw===seed)return SC.paths;const R=rng(seed),P=new Float32Array(NP*MAXS);
+  for(let i=0;i<NP;i++){let c=0;for(let j=0;j<MAXS;j++){const u=Math.max(R(),1e-12),v=R(),z=Math.sqrt(-2*Math.log(u))*Math.cos(6.2831853*v);c+=z*(R()<.1?2.03:.81);P[i*MAXS+j]=c}}
+  SC.paths=P;SC.pw=seed;return P}
+/* fair value of "Above" for price S with tau seconds left: same formula as the hold model */
+const fairUp=(S,K,sig,tau,tilt)=>clamp(Phi((S-K)/(sig*Math.sqrt(Math.max(tau/60,.05)))+tilt),.005,.995);
+function invPhi(p){let lo=-8,hi=8;for(let i=0;i<50;i++){const m=(lo+hi)/2;Phi(m)<p?lo=m:hi=m}return(lo+hi)/2}
+function sim(m,w){const c=cfg(),hold=w.left-c.ex*60,nS=Math.min(MAXS,Math.floor(hold/DT));
+  if(nS<12)return{late:true,c};
+  const P=getPaths(w.start>>>0),tilt=clamp(m.bias*.2,-.2,.2),sd=m.sig*Math.sqrt(DT/60);
+  const F=new Float32Array(NP*nS),den=[];for(let j=0;j<nS;j++)den.push(m.sig*Math.sqrt(Math.max((w.left-DT*(j+1))/60,.05)));
+  for(let i=0;i<NP;i++)for(let j=0;j<nS;j++)F[i*nS+j]=clamp(Phi((m.price+sd*P[i*MAXS+j]-m.tgt)/den[j]+tilt),.005,.995);
+  const f0=fairUp(m.price,m.tgt,m.sig,w.left,tilt);
+  function ev(side,p){const tp=Math.min(.97,r2(p*c.tpx)),sl=Math.max(.01,r2(p*(1-c.sl)));let nt=0,ns=0,sum=0,sw=0,nw=0,sl2=0,nl=0;
+    for(let i=0;i<NP;i++){let x=null,o=i*nS;for(let j=0;j<nS;j++){const g=side==='A'?F[o+j]:1-F[o+j],bid=g-c.h;
+        if(bid>=tp){x=tp;nt++;break}if(bid<=sl){x=Math.max(0,bid-.01);ns++;break}}
+      if(x==null){const g=side==='A'?F[o+nS-1]:1-F[o+nS-1];x=Math.max(0,g-c.h)}
+      const pl=x-p-feeX(p)-feeX(x);sum+=pl;if(pl>0){sw+=pl;nw++}else{sl2+=pl;nl++}}
+    return{p,tp,sl,ev:sum/NP,pTP:nt/NP,pSL:ns/NP,pT:(NP-nt-ns)/NP,aw:nw?sw/nw:0,al:nl?sl2/nl:0}}
+  function limit(side){let lo=3,hi=95,best=null;while(lo<=hi){const mid=(lo+hi)>>1;if(ev(side,mid/100).ev>=TH()){best=mid;lo=mid+1}else hi=mid-1}return best}
+  const out={c,f0,tilt,nS,exitAt:w.end-c.ex*60000,sides:{}};
+  for(const side of ['A','B']){const g0=side==='A'?f0:1-f0,ask=side==='A'?m.yes:m.no,lim=limit(side);
+    const s={side,fair:g0,ask:ask!=null?ask/100:null,lim};
+    s.at=s.ask!=null?ev(side,s.ask):(lim?ev(side,lim/100):null);out.sides[side]=s}
+  return out}
+function trigPx(m,side,val,c,tilt){/* BTC price at which this side's bid reaches val right now */
+  const q=side==='A'?val+c.h:1-(val+c.h);if(q<=0||q>=1)return null;return m.tgt+m.sig*Math.sqrt(Math.max(SC_left()/60,.05))*(invPhi(q)-tilt)}
+const SC_left=()=>win().left;
+function scalpSize(p,sl,c){const br=pnum($('bank').value);if(!br)return null;const lossPer=p-sl+.01+feeX(p)+feeX(sl),risk=br*c.rk;
+  let n=Math.floor(risk/lossPer);const capN=Math.floor(3*risk/(p+feeX(p)));const capped=n>capN;n=Math.min(n,capN);return{n,risk:n*lossPer,cost:n*(p+feeX(p)),capped,br}}
+function renderScalp(k,w){
+  const m=S.M[k],V=$('sV'),Y=$('sWhy');$('sTab').innerHTML='';$('sTrig').textContent='';$('sSize').textContent='';$('sPlan').innerHTML='';$('sIn').classList.add('hide');
+  if(!m.ok){V.textContent='Enter target';V.className='verdict nt';Y.textContent='Needs this window\'s target to plan a scalp.';return}
+  const now=Date.now(),key=k+':'+w.start;
+  if(!SC.res[key]||now-(SC.at[key]||0)>3000){SC.res[key]=sim(m,w);SC.at[key]=now}
+  const R=SC.res[key],c=R.c;
+  if(R.late){V.textContent='Too late to scalp';V.className='verdict nt';Y.textContent=`Less than a minute before your ${c.ex}-minute exit time. Wait for the next window (scalps work best with 8+ minutes left), or use the hold verdict below.`;return}
+  const L={A:'Above',B:'Below'},cs=x=>Math.round(x*100)+'¢';
+  const rows=['A','B'].map(sd=>R.sides[sd]);
+  const typed=rows.filter(s=>s.ask!=null&&s.at);
+  const good=typed.filter(s=>s.at.ev>=TH()).sort((a,b)=>b.at.ev-a.at.ev)[0];
+  const lean=rows.slice().sort((a,b)=>b.fair-a.fair)[0];
+  let pick;
+  if(good){pick=good;V.textContent='SCALP '+L[good.side].toUpperCase();V.className='verdict '+(good.side==='A'?'up':'dn');
+    Y.textContent=`Buy ${L[good.side]} at ${cs(good.ask)} (worth about ${cs(good.fair)}): +${fmt(good.at.ev*100,1)}¢ per contract on average after fees.`}
+  else if(typed.length){pick=lean.lim?lean:null;V.textContent='WAIT · SET A LIMIT';V.className='verdict nt';
+    Y.textContent=lean.lim?`Kalshi's prices don't leave enough edge. Rest a buy for ${L[lean.side]} at ${lean.lim}¢ and let the price come to you.`:'No entry price clears your edge threshold right now.'}
+  else{pick=lean.lim?lean:null;V.textContent=lean.lim?`LIMIT ${L[lean.side].toUpperCase()} ≤ ${lean.lim}¢`:'NO SCALP';V.className='verdict '+(lean.lim?(lean.side==='A'?'up':'dn'):'nt');
+    Y.textContent=lean.lim?`Model leans ${L[lean.side]} (${cs(lean.fair)}). Type Kalshi's prices to check, or rest a buy at ${lean.lim}¢ or less.`:'No entry price clears your edge threshold right now.'}
+  if(pick&&(good===pick||pick.lim)){
+    const p=good===pick?pick.ask:pick.lim/100,e=good===pick?pick.at:null;
+    const tp=Math.min(.97,r2(p*c.tpx)),sl=Math.max(.01,r2(p*(1-c.sl)));
+    $('sPlan').innerHTML=`<div><div class="k">Buy ≤</div><div class="v">${cs(p)}</div></div><div><div class="k">Sell limit</div><div class="v" style="color:var(--up)">${cs(tp)}</div></div><div><div class="k">Stop</div><div class="v" style="color:var(--dn)">${cs(sl)}</div></div>`;
+    const d=dp(k),ta=trigPx(m,pick.side,tp,c,R.tilt),tb=trigPx(m,pick.side,sl,c,R.tilt);
+    if(ta&&tb)$('sTrig').innerHTML=`Right now, take-profit ≈ ${AS[k].name} at <b>$${fmt(ta,d)}</b>, stop ≈ <b>$${fmt(tb,d)}</b>. Out by ${hm(R.exitAt)} (${c.ex} min left) whatever happens. As time passes, a smaller move gets you to the take-profit if the price stays on your side.`;
+    const z=scalpSize(p,sl,c);
+    $('sSize').innerHTML=z?`<b>${z.n} contract${z.n===1?'':'s'}</b>: cost $${fmt(z.cost)}, about $${fmt(z.risk)} lost if stopped (${fmt(z.risk/z.br*100,1)}% of bankroll)${z.capped?', capped at 3× your risk':''}.`:'Enter your bankroll in Settings for a contract count.';
+    S.scalpPick={k,side:pick.side,p,tp,sl,n:z?z.n:null,exitAt:R.exitAt,K:m.tgt,end:w.end,ev:e?e.ev:null};$('sIn').classList.remove('hide')}
+  else S.scalpPick=null;
+  $('sTab').innerHTML='<tr><td><b>Side</b></td><td><b>Fair</b></td><td><b>Price</b></td><td><b>TP / stop / time</b></td><td><b>EV</b></td></tr>'+rows.map(s=>{const a=s.at;
+    return `<tr class="${pick&&pick.side===s.side?'sel':''}"><td>${L[s.side]}</td><td>${cs(s.fair)}</td><td>${s.ask!=null?cs(s.ask):s.lim?'≤'+s.lim+'¢':'—'}</td><td>${a?`${Math.round(a.pTP*100)} / ${Math.round(a.pSL*100)} / ${Math.round(a.pT*100)}%`:'—'}</td><td class="${a?(a.ev>=0?'pos':'neg'):''}">${a?(a.ev>=0?'+':'−')+fmt(Math.abs(a.ev*100),1)+'¢':'—'}</td></tr>`}).join('');
+  if(good&&S.alerted['S'+k]!==good.side){S.alerted['S'+k]=good.side;showAlert(good.side==='A',`${AS[k].name} SCALP ${L[good.side].toUpperCase()}`,`Buy ≤ ${cs(good.ask)}, sell limit ${cs(Math.min(.97,r2(good.ask*c.tpx)))}, stop ${cs(Math.max(.01,r2(good.ask*(1-c.sl))))} · confirm on Kalshi`)}
+}
+/* ---------- open position ---------- */
+let POS=null;try{POS=JSON.parse(st.get('btc15pos')||'null')}catch(e){}
+const savePos=()=>st.set('btc15pos',JSON.stringify(POS));
+$('sIn').onclick=()=>{const s=S.scalpPick;if(!s)return;const n=s.n||pnum($('tn').value)||1;POS={...s,n,ts:Date.now(),fired:{}};savePos();$('posX').value='';tick();$('posCard').scrollIntoView({behavior:'smooth',block:'center'})};
+$('posDrop').onclick=()=>{POS=null;savePos();tick()};
+$('posClose').onclick=()=>{const x=pnum($('posX').value);if(x==null||x<0||x>100){$('posWhy').textContent='Enter the price you sold at (0–100¢).';return}
+  (LOG.s||(LOG.s=[])).push({k:POS.k,ws:POS.end-900000,side:POS.side,p:POS.p,n:POS.n,x:x/100,tp:POS.tp,sl:POS.sl,ev:POS.ev,ts:POS.ts,cl:Date.now()});saveLog();POS=null;savePos();renderLog();tick()};
+function renderPos(){const card=$('posCard');if(!POS){card.classList.add('hide');return}card.classList.remove('hide');
+  const L={A:'Above',B:'Below'},a=A[POS.k],m=S.M[POS.k],cs=x=>Math.round(x*100)+'¢',c=cfg();
+  $('posH').textContent=`${AS[POS.k].name} ${L[POS.side]} · ${POS.n}× @ ${cs(POS.p)}`;
+  const price=S.manual?pnum(st.get('btc15mpx'+POS.k)):a.price,tau=(POS.end-Date.now())/1000;
+  if(!price||!m.sig){$('posV').textContent='Waiting for price';return}
+  let up;if(tau<=0)up=price>POS.K?1:0;else up=fairUp(price,POS.K,m.sig,tau,clamp(m.bias*.2,-.2,.2));
+  const g=POS.side==='A'?up:1-up,bid=Math.max(0,g-c.h),pl=(bid-POS.p-feeX(POS.p)-feeX(bid))*POS.n;
+  $('posVal').textContent=cs(bid);$('posPL').textContent=(pl>=0?'+':'−')+'$'+fmt(Math.abs(pl));$('posPL').style.color=pl>=0?'var(--up)':'var(--dn)';
+  const tl=(POS.exitAt-Date.now())/1000;$('posT').textContent=tl>0?`${Math.floor(tl/60)}:${String(Math.floor(tl%60)).padStart(2,'0')}`:'now';
+  const lo=POS.sl-.05,hi=POS.tp+.05,pos=x=>clamp((x-lo)/(hi-lo)*100,0,100);
+  $('posSL').style.width=pos(POS.sl)+'%';$('posTP').style.width=(100-pos(POS.tp))+'%';$('posMk').style.left=pos(bid)+'%';
+  const V=$('posV'),Y=$('posWhy');let st2='hold';
+  if(tau<=0){V.textContent='SETTLED';V.className='verdict nt';Y.textContent=`Window closed. Coinbase says ${price>POS.K?'Above':'Below'} won, but check Kalshi's result. Enter 100 if you won, 0 if you lost (or your sale price), then close.`;if($('posX').value==='')$('posX').value=g>.5?100:0}
+  else if(bid>=POS.tp){st2='tp';V.textContent='TAKE PROFIT';V.className='verdict up';Y.textContent=`Worth about ${cs(bid)}. Your ${cs(POS.tp)} sell limit should be filling. If it isn't resting, sell now.`}
+  else if(bid<=POS.sl){st2='sl';V.textContent='STOP: SELL NOW';V.className='verdict dn';Y.textContent=`Worth about ${cs(bid)}, at or below your ${cs(POS.sl)} stop. Cancel the sell limit and sell at the bid.`}
+  else if(tl<=0){st2='time';V.textContent='TIME STOP: SELL';V.className='verdict dn';Y.textContent=`Your exit time has passed. Sell at the bid (about ${cs(bid)}) rather than riding the last minutes.`}
+  else{V.textContent='HOLD';V.className='verdict nt';Y.textContent=`Sell limit resting at ${cs(POS.tp)}. Stop at ${cs(POS.sl)} is manual; the page alerts you.`}
+  if(st2!=='hold'&&!POS.fired[st2]){POS.fired[st2]=1;savePos();showAlert(st2==='tp',st2==='tp'?'TAKE PROFIT':st2==='sl'?'STOP HIT: SELL':'TIME STOP: SELL',`${AS[POS.k].name} ${L[POS.side]} worth ~${cs(bid)} · entry ${cs(POS.p)}`)}
+  if(st2!=='hold'&&document.activeElement!==$('posX')&&$('posX').value==='')$('posX').value=Math.round((st2==='tp'?POS.tp:bid)*100);
+}
+/* ---------- Kalshi auto prices (best effort; browsers may block it) ---------- */
+const KSER={BTC:'KXBTC15M',ETH:'KXETH15M'};const KA={ok:null,at:0,msg:''};
+const kc=(m,f)=>{const d=m[f+'_dollars'];if(d!=null&&d!=='')return Math.round(parseFloat(d)*100);const v=m[f];return v==null?null:+v};
+async function kalshiPull(){if($('sau').value!=='1'||KA.ok===false)return;const w=win();
+  try{for(const k of KS){const d=await getJSON(`https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=${KSER[k]}&status=open&limit=20`);
+      const mk=(d.markets||[]).find(x=>Math.abs(Date.parse(x.close_time)-w.end)<60000);if(!mk)continue;
+      const v=getInp(k,w),fresh=Date.now()-(S.hand[k]||0)<20000;
+      const ya=kc(mk,'yes_ask'),na=kc(mk,'no_ask'),tg=mk.floor_strike!=null?+mk.floor_strike:null;
+      const nv={t:v.t||(tg?String(tg):''),y:fresh?v.y:(ya>0&&ya<100?String(ya):v.y||''),n:fresh?v.n:(na>0&&na<100?String(na):v.n||'')};
+      st.set(ik(k,w),JSON.stringify(nv));if(!fresh)S.pxAt[k]=Date.now()}
+    KA.ok=true;KA.msg='Kalshi auto-fill: live ✓';if(S.cur!=='PAR'&&!['tgt','yes','no'].includes(document.activeElement?.id))fillInputs()}
+  catch(e){KA.ok=false;KA.msg='Kalshi auto-fill is blocked in this browser, so type prices by hand.'}
+  tick()}
+['yes','no'].forEach(id=>$(id).addEventListener('input',()=>{S.hand[S.cur]=Date.now()}));
+$('sau').addEventListener('change',()=>{KA.ok=null;KA.msg='';kalshiPull()});
 /* ---------- tick ---------- */
 function tick(){
   const w=win();
@@ -364,12 +540,13 @@ function tick(){
   $('dot').className='dot '+(S.manual?'off':live?'on':'');
   $('stat').textContent=S.manual?'Manual mode':S.live?(live?'Live':'Stale'):'Connecting…';
   const mm=Math.floor(w.left/60),ss=Math.floor(w.left%60),cd=`${mm}:${String(ss).padStart(2,'0')}`;
-  if(S.cur==='PAR')renderPar(w,cd);else renderAsset(w,cd);
+  if(S.cur==='PAR')renderPar(w,cd);else{renderAsset(w,cd);renderScalp(S.cur,w)}
+  renderPos();
 }
 function setBar(p){const a=Math.round(p*100);$('pa').style.width=a+'%';$('pb').style.width=(100-a)+'%';$('pa').textContent=a>=12?`Above ${a}%`:'';$('pb').textContent=100-a>=12?`Below ${100-a}%`:''}
 function renderAsset(w,cd){
   const k=S.cur,m=S.M[k],d=dp(k);
-  $('px').textContent=m.price?'$'+fmt(m.price,d):'—';$('pxsub').textContent=AS[k].name+(S.manual?' (manual)':' · Coinbase '+AS[k].api);
+  $('px').textContent=m.price?'$'+fmt(m.price,d):'—';$('pxsub').textContent=AS[k].name+(S.manual?' (manual)':' · Coinbase '+AS[k].api)+(KA.msg&&$('sau').value==='1'?' · '+KA.msg:'');
   $('left').textContent=cd;
   $('winNote').textContent=`Window ${hm(w.start)}–${hm(w.end)} (your time). Inputs reset each window. "Use window open" fills Coinbase's price at the start; Kalshi's target can differ slightly, so type theirs if you have it.`;
   $('bias').textContent=m.hasT?(m.bias>.2?'Bull ':m.bias<-.2?'Bear ':'Flat ')+(m.bias>=0?'+':'')+m.bias.toFixed(2):'—';
@@ -430,6 +607,7 @@ setInterval(()=>{if(S.manual)loadP()},10000);
 setInterval(()=>{if(!S.manual)KS.forEach(k=>loadC(k,TF[0]))},10000);
 setInterval(()=>{if(!S.manual)KS.forEach(k=>TF.slice(1).forEach(tf=>loadC(k,tf)))},45000);
 setInterval(tick,1000);
+kalshiPull();setInterval(kalshiPull,4000);
 }
 </script>
 </body></html>
