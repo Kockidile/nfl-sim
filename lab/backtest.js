@@ -36,6 +36,7 @@ const quote = (m, tSec) => { const q = Q.get(m.ticker)?.get(tSec); if (!q || q.b
 function state(m, left) { const t = m.C - left, by = viewAt(t); if (!by) return null; const price = by['1m'].at(-1).c, sig = E.sigma(by['1m']); if (!sig) return null;
   const B = E.bias(by, price); return { t, by, price, sig, bias: B.bias, pT: E.pUp(price, m.K, sig, left, B.bias, true), p0: E.pUp(price, m.K, sig, left, B.bias, false), q: quote(m, t) } }
 
+if (process.env.BTC_LAB_EXPORT) { module.exports = { state, markets }; return }
 /* ---------- 1. calibration: model with tilt, without tilt, Kalshi mid ---------- */
 const CHECK = [600, 300, 120], cal = {};
 const rows = [];
@@ -89,7 +90,6 @@ for (const L of [720, 600, 480]) for (const tilt of [true, false]) for (const zo
 /* market baseline: does simply buying the favourite at the ask make money? */
 const fav = {}; for (const L of CHECK) fav[`${L / 60}m left`] = split(function* () { for (const r of rows) if (r.L === L) { const yes = r.mid >= .5, px = yes ? r.s.q.a : 1 - r.s.q.b, win = yes ? r.m.y === 1 : r.m.y === 0; yield { t: { pl: (win ? 1 - px : -px) - E.feeX(px) }, C: r.m.C } } });
 
-if (process.env.BTC_LAB_EXPORT) { module.exports = { state, markets }; return }
 const out = { engine: E.VERSION, generated: new Date().toISOString(), data: { markets: markets.length, from: markets[0] && new Date(markets[0].C * 1000).toISOString(), to: markets.at(-1) && new Date(markets.at(-1).C * 1000).toISOString(), split_at: new Date(half * 1000).toISOString() }, calibration: cal, hold, scalp: scal, buy_favourite_baseline: fav };
 fs.writeFileSync(path.join(__dirname, 'backtest.json'), JSON.stringify(out, null, 1));
 const md = [`# Backtest (engine ${E.VERSION})`, '', `${out.data.markets} settled windows, ${out.data.from} to ${out.data.to}. Second half starts ${out.data.split_at}.`, '', '## Calibration (Brier: lower is better; 0.25 = coin flip)'];
