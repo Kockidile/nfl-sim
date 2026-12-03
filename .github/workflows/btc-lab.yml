@@ -1,0 +1,21 @@
+name: BTC lab
+on:
+  push:
+    branches: [btc-lab]
+    paths: [lab/**, .github/workflows/btc-lab.yml]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: python lab/probe.py
+      - name: Save results to the branch
+        run: |
+          git config user.name "btc-lab-bot"; git config user.email "btc-lab-bot@users.noreply.github.com"
+          git add lab/probe.json; git diff --cached --quiet && exit 0
+          git commit -m "lab: probe results [skip ci]"; git push
