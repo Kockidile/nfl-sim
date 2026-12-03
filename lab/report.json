@@ -1,11 +1,1793 @@
 {
  "coverage": {
-  "days": 60,
-  "coinbase_minutes": 85639,
-  "kalshi_markets": 5638,
-  "first_day": "2026-10-05",
+  "days": 365,
+  "coinbase_minutes": 524850,
+  "kalshi_markets": 6403,
+  "first_day": "2025-12-04",
   "last_day": "2026-12-03",
   "short_days": [
+   {
+    "day": "2025-12-05",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-06",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-07",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-08",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-09",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-10",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-11",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-12",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-13",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-14",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-15",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-16",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-17",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-18",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-19",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-20",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-21",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-22",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-23",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-24",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-25",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-26",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-27",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-28",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-29",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-30",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2025-12-31",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-01",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-02",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-03",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-04",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-05",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-06",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-07",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-08",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-09",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-10",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-11",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-12",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-13",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-14",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-15",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-16",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-17",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-18",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-19",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-20",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-21",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-22",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-23",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-24",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-25",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-26",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-27",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-28",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-29",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-30",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-01-31",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-01",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-02",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-03",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-04",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-05",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-06",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-07",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-08",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-09",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-10",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-11",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-12",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-13",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-14",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-15",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-16",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-17",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-18",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-19",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-20",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-21",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-22",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-23",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-24",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-25",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-26",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-27",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-02-28",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-01",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-02",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-03",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-04",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-05",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-06",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-07",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-08",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-09",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-10",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-11",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-12",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-13",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-14",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-15",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-16",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-17",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-18",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-19",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-20",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-21",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-22",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-23",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-24",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-25",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-26",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-27",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-28",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-29",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-30",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-03-31",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-01",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-02",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-03",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-04",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-05",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-06",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-07",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-08",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-09",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-10",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-11",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-12",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-13",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-14",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-15",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-16",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-17",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-18",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-19",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-20",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-21",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-22",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-23",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-24",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-25",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-26",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-27",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-28",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-29",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-04-30",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-01",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-02",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-03",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-04",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-05",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-06",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-07",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-08",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-09",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-10",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-11",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-12",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-13",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-14",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-15",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-16",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-17",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-18",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-19",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-20",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-21",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-22",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-23",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-24",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-25",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-26",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-27",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-28",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-29",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-30",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-05-31",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-01",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-02",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-03",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-04",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-05",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-06",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-07",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-08",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-09",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-10",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-11",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-12",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-13",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-14",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-15",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-16",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-17",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-18",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-19",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-20",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-21",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-22",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-23",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-24",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-25",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-26",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-27",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-28",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-29",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-06-30",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-01",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-02",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-03",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-04",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-05",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-06",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-07",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-08",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-09",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-10",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-11",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-12",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-13",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-14",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-15",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-16",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-17",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-18",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-19",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-20",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-21",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-22",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-23",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-24",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-25",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-26",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-27",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-28",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-29",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-30",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-07-31",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-01",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-02",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-03",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-04",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-05",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-06",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-07",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-08",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-09",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-10",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-11",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-12",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-13",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-14",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-15",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-16",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-17",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-18",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-19",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-20",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-21",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-22",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-23",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-24",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-25",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-26",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-27",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-28",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-29",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-30",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-08-31",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-01",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-02",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-03",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-04",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-05",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-06",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-07",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-08",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-09",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-10",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-11",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-12",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-13",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-14",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-15",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-16",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-17",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-18",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-19",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-20",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-21",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-22",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-23",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-24",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-25",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 0,
+    "kalshi_quote_rows": 0
+   },
+   {
+    "day": "2026-09-26",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 4,
+    "kalshi_quote_rows": 60
+   },
+   {
+    "day": "2026-10-01",
+    "coinbase_1m": 1440,
+    "kalshi_markets": 88,
+    "kalshi_quote_rows": 1320
+   },
    {
     "day": "2026-10-08",
     "coinbase_1m": 1440,
@@ -57,209 +1839,209 @@
   ]
  },
  "settlement_vs_coinbase": {
-  "n": 5637,
-  "median_abs_usd": 5.31,
-  "p95_abs_usd": 19.27,
-  "mean_signed_usd": 3.23,
+  "n": 6403,
+  "median_abs_usd": 5.22,
+  "p95_abs_usd": 18.71,
+  "mean_signed_usd": 3.07,
   "result_agreement": 0.9734,
-  "close_calls_within_25usd": 1217,
-  "close_call_agreement": 0.8792,
+  "close_calls_within_25usd": 1419,
+  "close_call_agreement": 0.8823,
   "strike_chain_breaks": 0
  },
  "kalshi_mid_calibration": {
   "10m_left": {
-   "n": 5638,
-   "brier": 0.1923,
+   "n": 6403,
+   "brier": 0.1907,
    "buckets": [
     {
      "mid": "0-10c",
-     "n": 225,
-     "avg_mid": 0.069,
+     "n": 248,
+     "avg_mid": 0.07,
      "yes_rate": 0.04
     },
     {
      "mid": "10-20c",
-     "n": 556,
+     "n": 627,
      "avg_mid": 0.151,
      "yes_rate": 0.14
     },
     {
      "mid": "20-30c",
-     "n": 679,
-     "avg_mid": 0.25,
-     "yes_rate": 0.256
+     "n": 758,
+     "avg_mid": 0.251,
+     "yes_rate": 0.255
     },
     {
      "mid": "30-40c",
-     "n": 695,
+     "n": 781,
      "avg_mid": 0.35,
-     "yes_rate": 0.335
+     "yes_rate": 0.33
     },
     {
      "mid": "40-50c",
-     "n": 683,
+     "n": 778,
      "avg_mid": 0.451,
-     "yes_rate": 0.435
+     "yes_rate": 0.429
     },
     {
      "mid": "50-60c",
-     "n": 740,
+     "n": 830,
      "avg_mid": 0.549,
-     "yes_rate": 0.53
+     "yes_rate": 0.537
     },
     {
      "mid": "60-70c",
-     "n": 695,
-     "avg_mid": 0.65,
-     "yes_rate": 0.633
+     "n": 793,
+     "avg_mid": 0.651,
+     "yes_rate": 0.627
     },
     {
      "mid": "70-80c",
-     "n": 659,
+     "n": 760,
      "avg_mid": 0.752,
-     "yes_rate": 0.741
+     "yes_rate": 0.749
     },
     {
      "mid": "80-90c",
-     "n": 491,
-     "avg_mid": 0.849,
-     "yes_rate": 0.802
+     "n": 577,
+     "avg_mid": 0.848,
+     "yes_rate": 0.815
     },
     {
      "mid": "90-100c",
-     "n": 215,
+     "n": 251,
      "avg_mid": 0.933,
-     "yes_rate": 0.967
-    }
-   ]
-  },
-  "5m_left": {
-   "n": 5638,
-   "brier": 0.1296,
-   "buckets": [
-    {
-     "mid": "0-10c",
-     "n": 1187,
-     "avg_mid": 0.042,
-     "yes_rate": 0.04
-    },
-    {
-     "mid": "10-20c",
-     "n": 563,
-     "avg_mid": 0.148,
-     "yes_rate": 0.176
-    },
-    {
-     "mid": "20-30c",
-     "n": 449,
-     "avg_mid": 0.247,
-     "yes_rate": 0.229
-    },
-    {
-     "mid": "30-40c",
-     "n": 369,
-     "avg_mid": 0.349,
-     "yes_rate": 0.333
-    },
-    {
-     "mid": "40-50c",
-     "n": 362,
-     "avg_mid": 0.449,
-     "yes_rate": 0.461
-    },
-    {
-     "mid": "50-60c",
-     "n": 340,
-     "avg_mid": 0.55,
-     "yes_rate": 0.529
-    },
-    {
-     "mid": "60-70c",
-     "n": 352,
-     "avg_mid": 0.65,
-     "yes_rate": 0.582
-    },
-    {
-     "mid": "70-80c",
-     "n": 388,
-     "avg_mid": 0.75,
-     "yes_rate": 0.753
-    },
-    {
-     "mid": "80-90c",
-     "n": 515,
-     "avg_mid": 0.853,
-     "yes_rate": 0.821
-    },
-    {
-     "mid": "90-100c",
-     "n": 1113,
-     "avg_mid": 0.959,
      "yes_rate": 0.964
     }
    ]
   },
-  "2m_left": {
-   "n": 5151,
-   "brier": 0.0767,
+  "5m_left": {
+   "n": 6403,
+   "brier": 0.1289,
    "buckets": [
     {
      "mid": "0-10c",
-     "n": 1844,
-     "avg_mid": 0.022,
-     "yes_rate": 0.025
+     "n": 1341,
+     "avg_mid": 0.042,
+     "yes_rate": 0.043
     },
     {
      "mid": "10-20c",
-     "n": 301,
-     "avg_mid": 0.146,
-     "yes_rate": 0.143
+     "n": 619,
+     "avg_mid": 0.148,
+     "yes_rate": 0.17
     },
     {
      "mid": "20-30c",
-     "n": 214,
+     "n": 509,
      "avg_mid": 0.248,
-     "yes_rate": 0.299
+     "yes_rate": 0.224
     },
     {
      "mid": "30-40c",
-     "n": 165,
-     "avg_mid": 0.348,
-     "yes_rate": 0.321
+     "n": 414,
+     "avg_mid": 0.349,
+     "yes_rate": 0.329
     },
     {
      "mid": "40-50c",
-     "n": 183,
-     "avg_mid": 0.45,
-     "yes_rate": 0.475
+     "n": 403,
+     "avg_mid": 0.449,
+     "yes_rate": 0.467
     },
     {
      "mid": "50-60c",
-     "n": 170,
-     "avg_mid": 0.549,
-     "yes_rate": 0.465
+     "n": 387,
+     "avg_mid": 0.55,
+     "yes_rate": 0.532
     },
     {
      "mid": "60-70c",
-     "n": 184,
-     "avg_mid": 0.652,
-     "yes_rate": 0.685
+     "n": 396,
+     "avg_mid": 0.65,
+     "yes_rate": 0.588
     },
     {
      "mid": "70-80c",
-     "n": 184,
+     "n": 452,
+     "avg_mid": 0.75,
+     "yes_rate": 0.743
+    },
+    {
+     "mid": "80-90c",
+     "n": 590,
+     "avg_mid": 0.853,
+     "yes_rate": 0.829
+    },
+    {
+     "mid": "90-100c",
+     "n": 1292,
+     "avg_mid": 0.959,
+     "yes_rate": 0.962
+    }
+   ]
+  },
+  "2m_left": {
+   "n": 5870,
+   "brier": 0.0766,
+   "buckets": [
+    {
+     "mid": "0-10c",
+     "n": 2077,
+     "avg_mid": 0.022,
+     "yes_rate": 0.026
+    },
+    {
+     "mid": "10-20c",
+     "n": 335,
+     "avg_mid": 0.146,
+     "yes_rate": 0.146
+    },
+    {
+     "mid": "20-30c",
+     "n": 246,
+     "avg_mid": 0.248,
+     "yes_rate": 0.301
+    },
+    {
+     "mid": "30-40c",
+     "n": 186,
+     "avg_mid": 0.349,
+     "yes_rate": 0.328
+    },
+    {
+     "mid": "40-50c",
+     "n": 206,
+     "avg_mid": 0.45,
+     "yes_rate": 0.447
+    },
+    {
+     "mid": "50-60c",
+     "n": 183,
+     "avg_mid": 0.549,
+     "yes_rate": 0.475
+    },
+    {
+     "mid": "60-70c",
+     "n": 208,
+     "avg_mid": 0.653,
+     "yes_rate": 0.673
+    },
+    {
+     "mid": "70-80c",
+     "n": 213,
      "avg_mid": 0.747,
      "yes_rate": 0.723
     },
     {
      "mid": "80-90c",
-     "n": 265,
-     "avg_mid": 0.854,
-     "yes_rate": 0.849
+     "n": 304,
+     "avg_mid": 0.855,
+     "yes_rate": 0.836
     },
     {
      "mid": "90-100c",
-     "n": 1641,
+     "n": 1912,
      "avg_mid": 0.978,
      "yes_rate": 0.98
     }
