@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 .nfl_cache/
 out/
+lab/features.csv.gz
