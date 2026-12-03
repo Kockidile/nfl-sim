@@ -8,14 +8,16 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
-      - run: python lab/probe.py
-      - name: Save results to the branch
+      - run: python lab/collect.py --days 60 --budget-min 290
+      - run: python lab/check.py
+      - name: Save data and report to the branch
         run: |
           git config user.name "btc-lab-bot"; git config user.email "btc-lab-bot@users.noreply.github.com"
-          git add lab/probe.json; git diff --cached --quiet && exit 0
-          git commit -m "lab: probe results [skip ci]"; git push
+          git add data lab/REPORT.md lab/report.json; git diff --cached --quiet && exit 0
+          git commit -q -m "lab: data backfill and report [skip ci]"
+          for i in 1 2 3; do git pull -q --rebase origin btc-lab && git push -q && exit 0; sleep 5; done
