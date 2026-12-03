@@ -1,25 +1,25 @@
 {
  "engine": "v0.3",
- "generated": "2026-12-03T10:09:08.094Z",
+ "generated": "2026-12-03T11:20:14.831Z",
  "data": {
-  "markets": 5632,
+  "markets": 5638,
   "from": "2026-10-05T00:00:00.000Z",
-  "to": "2026-12-03T07:45:00.000Z",
-  "split_at": "2026-11-03T16:00:00.000Z"
+  "to": "2026-12-03T11:15:00.000Z",
+  "split_at": "2026-11-03T16:45:00.000Z"
  },
  "calibration": {
   "10m": {
-   "n": 5630,
+   "n": 5636,
    "brier": {
     "model": 0.1956,
-    "model_no_tilt": 0.1937,
-    "kalshi_mid": 0.1923,
+    "model_no_tilt": 0.1938,
+    "kalshi_mid": 0.1924,
     "coin_flip": 0.25
    },
    "logloss": {
     "model": 0.5738,
-    "model_no_tilt": 0.5682,
-    "kalshi_mid": 0.5639
+    "model_no_tilt": 0.5683,
+    "kalshi_mid": 0.564
    },
    "buckets": [
     {
@@ -31,7 +31,7 @@
     },
     {
      "range": "10-20%",
-     "n": 540,
+     "n": 541,
      "model": 0.153,
      "actual": 0.181,
      "kalshi_mid": 0.189
@@ -52,9 +52,9 @@
     },
     {
      "range": "40-50%",
-     "n": 819,
+     "n": 822,
      "model": 0.451,
-     "actual": 0.468,
+     "actual": 0.466,
      "kalshi_mid": 0.478
     },
     {
@@ -66,16 +66,16 @@
     },
     {
      "range": "60-70%",
-     "n": 653,
+     "n": 654,
      "model": 0.648,
-     "actual": 0.64,
-     "kalshi_mid": 0.67
+     "actual": 0.639,
+     "kalshi_mid": 0.671
     },
     {
      "range": "70-80%",
-     "n": 559,
+     "n": 560,
      "model": 0.748,
-     "actual": 0.737,
+     "actual": 0.738,
      "kalshi_mid": 0.761
     },
     {
@@ -95,38 +95,38 @@
    ]
   },
   "5m": {
-   "n": 5630,
+   "n": 5636,
    "brier": {
-    "model": 0.1336,
-    "model_no_tilt": 0.1326,
-    "kalshi_mid": 0.1297,
+    "model": 0.1335,
+    "model_no_tilt": 0.1325,
+    "kalshi_mid": 0.1295,
     "coin_flip": 0.25
    },
    "logloss": {
-    "model": 0.4112,
-    "model_no_tilt": 0.4089,
-    "kalshi_mid": 0.3998
+    "model": 0.4109,
+    "model_no_tilt": 0.4087,
+    "kalshi_mid": 0.3996
    },
    "buckets": [
     {
      "range": "0-10%",
-     "n": 1107,
+     "n": 1108,
      "model": 0.037,
      "actual": 0.034,
      "kalshi_mid": 0.046
     },
     {
      "range": "10-20%",
-     "n": 566,
+     "n": 567,
      "model": 0.151,
      "actual": 0.168,
      "kalshi_mid": 0.144
     },
     {
      "range": "20-30%",
-     "n": 501,
+     "n": 504,
      "model": 0.25,
-     "actual": 0.246,
+     "actual": 0.244,
      "kalshi_mid": 0.239
     },
     {
@@ -173,7 +173,7 @@
     },
     {
      "range": "90-100%",
-     "n": 880,
+     "n": 881,
      "model": 0.963,
      "actual": 0.969,
      "kalshi_mid": 0.963
@@ -181,38 +181,38 @@
    ]
   },
   "2m": {
-   "n": 5630,
+   "n": 5636,
    "brier": {
-    "model": 0.078,
-    "model_no_tilt": 0.0775,
+    "model": 0.0779,
+    "model_no_tilt": 0.0774,
     "kalshi_mid": 0.0702,
     "coin_flip": 0.25
    },
    "logloss": {
-    "model": 0.2566,
-    "model_no_tilt": 0.2555,
-    "kalshi_mid": 0.2285
+    "model": 0.2565,
+    "model_no_tilt": 0.2554,
+    "kalshi_mid": 0.2283
    },
    "buckets": [
     {
      "range": "0-10%",
-     "n": 1807,
+     "n": 1808,
      "model": 0.025,
      "actual": 0.021,
      "kalshi_mid": 0.018
     },
     {
      "range": "10-20%",
-     "n": 394,
+     "n": 395,
      "model": 0.147,
      "actual": 0.109,
      "kalshi_mid": 0.097
     },
     {
      "range": "20-30%",
-     "n": 307,
+     "n": 310,
      "model": 0.25,
-     "actual": 0.192,
+     "actual": 0.19,
      "kalshi_mid": 0.204
     },
     {
@@ -259,7 +259,7 @@
     },
     {
      "range": "90-100%",
-     "n": 1465,
+     "n": 1466,
      "model": 0.974,
      "actual": 0.986,
      "kalshi_mid": 0.988
@@ -270,11 +270,11 @@
  "hold": {
   "10m left, edge>=2c, with tilt": {
    "all": {
-    "n": 3500,
+    "n": 3505,
     "win_rate": 0.519,
-    "avg_pl_c": -0.57,
-    "total_usd_per_contract": -19.87,
-    "avg_win_c": 36.3,
+    "avg_pl_c": -0.52,
+    "total_usd_per_contract": -18.29,
+    "avg_win_c": 36.4,
     "avg_loss_c": 40.4,
     "profit_factor": 0.97,
     "max_drawdown_usd": 32.66,
@@ -282,24 +282,24 @@
     "max_loss_streak": 8
    },
    "first_half": {
-    "n": 1739,
+    "n": 1741,
     "win_rate": 0.527,
-    "avg_pl_c": -0.72,
-    "total_usd_per_contract": -12.51,
+    "avg_pl_c": -0.75,
+    "total_usd_per_contract": -12.99,
     "avg_win_c": 35.6,
-    "avg_loss_c": 41.3,
+    "avg_loss_c": 41.2,
     "profit_factor": 0.96,
     "max_drawdown_usd": 30.41,
     "max_win_streak": 11,
     "max_loss_streak": 8
    },
    "second_half": {
-    "n": 1761,
-    "win_rate": 0.511,
-    "avg_pl_c": -0.42,
-    "total_usd_per_contract": -7.36,
-    "avg_win_c": 37,
-    "avg_loss_c": 39.6,
+    "n": 1764,
+    "win_rate": 0.512,
+    "avg_pl_c": -0.3,
+    "total_usd_per_contract": -5.3,
+    "avg_win_c": 37.1,
+    "avg_loss_c": 39.5,
     "profit_factor": 0.98,
     "max_drawdown_usd": 28.39,
     "max_win_streak": 9,
@@ -308,10 +308,10 @@
   },
   "10m left, edge>=2c, no tilt": {
    "all": {
-    "n": 2259,
+    "n": 2262,
     "win_rate": 0.484,
-    "avg_pl_c": 0.21,
-    "total_usd_per_contract": 4.7,
+    "avg_pl_c": 0.23,
+    "total_usd_per_contract": 5.22,
     "avg_win_c": 37.4,
     "avg_loss_c": 34.7,
     "profit_factor": 1.01,
@@ -320,10 +320,10 @@
     "max_loss_streak": 13
    },
    "first_half": {
-    "n": 1155,
+    "n": 1156,
     "win_rate": 0.487,
-    "avg_pl_c": -0.72,
-    "total_usd_per_contract": -8.34,
+    "avg_pl_c": -0.76,
+    "total_usd_per_contract": -8.76,
     "avg_win_c": 36.8,
     "avg_loss_c": 36.4,
     "profit_factor": 0.96,
@@ -332,12 +332,12 @@
     "max_loss_streak": 13
    },
    "second_half": {
-    "n": 1104,
+    "n": 1106,
     "win_rate": 0.481,
-    "avg_pl_c": 1.18,
-    "total_usd_per_contract": 13.05,
-    "avg_win_c": 38,
-    "avg_loss_c": 32.9,
+    "avg_pl_c": 1.26,
+    "total_usd_per_contract": 13.99,
+    "avg_win_c": 38.1,
+    "avg_loss_c": 32.8,
     "profit_factor": 1.07,
     "max_drawdown_usd": 15.53,
     "max_win_streak": 9,
@@ -346,10 +346,10 @@
   },
   "10m left, edge>=4c, with tilt": {
    "all": {
-    "n": 2472,
-    "win_rate": 0.504,
-    "avg_pl_c": -0.37,
-    "total_usd_per_contract": -9.03,
+    "n": 2477,
+    "win_rate": 0.505,
+    "avg_pl_c": -0.3,
+    "total_usd_per_contract": -7.45,
     "avg_win_c": 38.6,
     "avg_loss_c": 40,
     "profit_factor": 0.98,
@@ -358,10 +358,10 @@
     "max_loss_streak": 11
    },
    "first_half": {
-    "n": 1200,
-    "win_rate": 0.519,
-    "avg_pl_c": 0,
-    "total_usd_per_contract": 0.02,
+    "n": 1202,
+    "win_rate": 0.518,
+    "avg_pl_c": -0.04,
+    "total_usd_per_contract": -0.45,
     "avg_win_c": 37.6,
     "avg_loss_c": 40.6,
     "profit_factor": 1,
@@ -370,13 +370,13 @@
     "max_loss_streak": 8
    },
    "second_half": {
-    "n": 1272,
-    "win_rate": 0.491,
-    "avg_pl_c": -0.71,
-    "total_usd_per_contract": -9.05,
-    "avg_win_c": 39.5,
-    "avg_loss_c": 39.5,
-    "profit_factor": 0.96,
+    "n": 1275,
+    "win_rate": 0.492,
+    "avg_pl_c": -0.55,
+    "total_usd_per_contract": -7,
+    "avg_win_c": 39.6,
+    "avg_loss_c": 39.4,
+    "profit_factor": 0.97,
     "max_drawdown_usd": 25.28,
     "max_win_streak": 9,
     "max_loss_streak": 11
@@ -384,12 +384,12 @@
   },
   "10m left, edge>=4c, no tilt": {
    "all": {
-    "n": 1188,
+    "n": 1190,
     "win_rate": 0.461,
-    "avg_pl_c": -0.75,
-    "total_usd_per_contract": -8.96,
+    "avg_pl_c": -0.77,
+    "total_usd_per_contract": -9.16,
     "avg_win_c": 36.5,
-    "avg_loss_c": 32.7,
+    "avg_loss_c": 32.6,
     "profit_factor": 0.96,
     "max_drawdown_usd": 17.59,
     "max_win_streak": 10,
@@ -408,13 +408,13 @@
     "max_loss_streak": 9
    },
    "second_half": {
-    "n": 558,
-    "win_rate": 0.444,
-    "avg_pl_c": -0.91,
-    "total_usd_per_contract": -5.08,
+    "n": 560,
+    "win_rate": 0.443,
+    "avg_pl_c": -0.94,
+    "total_usd_per_contract": -5.28,
     "avg_win_c": 36.6,
-    "avg_loss_c": 30.9,
-    "profit_factor": 0.95,
+    "avg_loss_c": 30.8,
+    "profit_factor": 0.94,
     "max_drawdown_usd": 15.54,
     "max_win_streak": 9,
     "max_loss_streak": 12
@@ -422,37 +422,37 @@
   },
   "10m left, edge>=6c, with tilt": {
    "all": {
-    "n": 1562,
+    "n": 1567,
     "win_rate": 0.471,
-    "avg_pl_c": -1.5,
-    "total_usd_per_contract": -23.46,
-    "avg_win_c": 41.3,
-    "avg_loss_c": 39.6,
+    "avg_pl_c": -1.4,
+    "total_usd_per_contract": -21.88,
+    "avg_win_c": 41.4,
+    "avg_loss_c": 39.5,
     "profit_factor": 0.93,
     "max_drawdown_usd": 32.1,
     "max_win_streak": 11,
     "max_loss_streak": 14
    },
    "first_half": {
-    "n": 742,
-    "win_rate": 0.485,
-    "avg_pl_c": -1.4,
-    "total_usd_per_contract": -10.36,
+    "n": 744,
+    "win_rate": 0.484,
+    "avg_pl_c": -1.46,
+    "total_usd_per_contract": -10.83,
     "avg_win_c": 40.7,
-    "avg_loss_c": 41.1,
+    "avg_loss_c": 41,
     "profit_factor": 0.93,
     "max_drawdown_usd": 20.68,
     "max_win_streak": 7,
     "max_loss_streak": 8
    },
    "second_half": {
-    "n": 820,
-    "win_rate": 0.457,
-    "avg_pl_c": -1.6,
-    "total_usd_per_contract": -13.1,
-    "avg_win_c": 42,
+    "n": 823,
+    "win_rate": 0.459,
+    "avg_pl_c": -1.34,
+    "total_usd_per_contract": -11.05,
+    "avg_win_c": 42.1,
     "avg_loss_c": 38.3,
-    "profit_factor": 0.92,
+    "profit_factor": 0.94,
     "max_drawdown_usd": 21.94,
     "max_win_streak": 11,
     "max_loss_streak": 14
@@ -460,12 +460,12 @@
   },
   "10m left, edge>=6c, no tilt": {
    "all": {
-    "n": 548,
-    "win_rate": 0.456,
-    "avg_pl_c": -1.47,
-    "total_usd_per_contract": -8.07,
+    "n": 549,
+    "win_rate": 0.455,
+    "avg_pl_c": -1.49,
+    "total_usd_per_contract": -8.17,
     "avg_win_c": 36.6,
-    "avg_loss_c": 33.4,
+    "avg_loss_c": 33.3,
     "profit_factor": 0.92,
     "max_drawdown_usd": 12.43,
     "max_win_streak": 9,
@@ -484,12 +484,12 @@
     "max_loss_streak": 7
    },
    "second_half": {
-    "n": 242,
-    "win_rate": 0.442,
-    "avg_pl_c": -1.29,
-    "total_usd_per_contract": -3.13,
+    "n": 243,
+    "win_rate": 0.44,
+    "avg_pl_c": -1.33,
+    "total_usd_per_contract": -3.23,
     "avg_win_c": 35,
-    "avg_loss_c": 30.1,
+    "avg_loss_c": 29.9,
     "profit_factor": 0.92,
     "max_drawdown_usd": 12.43,
     "max_win_streak": 9,
@@ -498,34 +498,34 @@
   },
   "5m left, edge>=2c, with tilt": {
    "all": {
-    "n": 3037,
+    "n": 3041,
     "win_rate": 0.366,
     "avg_pl_c": 0.08,
-    "total_usd_per_contract": 2.43,
+    "total_usd_per_contract": 2.31,
     "avg_win_c": 41.9,
     "avg_loss_c": 24,
-    "profit_factor": 1.01,
+    "profit_factor": 1,
     "max_drawdown_usd": 25.99,
     "max_win_streak": 10,
     "max_loss_streak": 25
    },
    "first_half": {
-    "n": 1546,
+    "n": 1547,
     "win_rate": 0.367,
-    "avg_pl_c": 0.53,
-    "total_usd_per_contract": 8.2,
+    "avg_pl_c": 0.52,
+    "total_usd_per_contract": 8.08,
     "avg_win_c": 42.3,
     "avg_loss_c": 23.7,
-    "profit_factor": 1.04,
+    "profit_factor": 1.03,
     "max_drawdown_usd": 24.92,
     "max_win_streak": 9,
     "max_loss_streak": 18
    },
    "second_half": {
-    "n": 1491,
+    "n": 1494,
     "win_rate": 0.364,
     "avg_pl_c": -0.39,
-    "total_usd_per_contract": -5.77,
+    "total_usd_per_contract": -5.76,
     "avg_win_c": 41.4,
     "avg_loss_c": 24.3,
     "profit_factor": 0.98,
@@ -536,10 +536,10 @@
   },
   "5m left, edge>=2c, no tilt": {
    "all": {
-    "n": 2820,
+    "n": 2824,
     "win_rate": 0.299,
-    "avg_pl_c": -0.04,
-    "total_usd_per_contract": -1.18,
+    "avg_pl_c": -0.06,
+    "total_usd_per_contract": -1.72,
     "avg_win_c": 47.9,
     "avg_loss_c": 20.5,
     "profit_factor": 1,
@@ -548,10 +548,10 @@
     "max_loss_streak": 21
    },
    "first_half": {
-    "n": 1503,
+    "n": 1505,
     "win_rate": 0.315,
-    "avg_pl_c": 0.21,
-    "total_usd_per_contract": 3.2,
+    "avg_pl_c": 0.19,
+    "total_usd_per_contract": 2.9,
     "avg_win_c": 47.1,
     "avg_loss_c": 21.4,
     "profit_factor": 1.01,
@@ -560,10 +560,10 @@
     "max_loss_streak": 20
    },
    "second_half": {
-    "n": 1317,
+    "n": 1319,
     "win_rate": 0.281,
-    "avg_pl_c": -0.33,
-    "total_usd_per_contract": -4.38,
+    "avg_pl_c": -0.35,
+    "total_usd_per_contract": -4.62,
     "avg_win_c": 49.1,
     "avg_loss_c": 19.6,
     "profit_factor": 0.98,
@@ -574,10 +574,10 @@
   },
   "5m left, edge>=4c, with tilt": {
    "all": {
-    "n": 2129,
+    "n": 2131,
     "win_rate": 0.327,
     "avg_pl_c": 0.2,
-    "total_usd_per_contract": 4.36,
+    "total_usd_per_contract": 4.19,
     "avg_win_c": 49.7,
     "avg_loss_c": 23.8,
     "profit_factor": 1.01,
@@ -586,10 +586,10 @@
     "max_loss_streak": 22
    },
    "first_half": {
-    "n": 1097,
+    "n": 1098,
     "win_rate": 0.337,
-    "avg_pl_c": 0.4,
-    "total_usd_per_contract": 4.34,
+    "avg_pl_c": 0.38,
+    "total_usd_per_contract": 4.22,
     "avg_win_c": 48.8,
     "avg_loss_c": 24.2,
     "profit_factor": 1.02,
@@ -598,12 +598,12 @@
     "max_loss_streak": 22
    },
    "second_half": {
-    "n": 1032,
+    "n": 1033,
     "win_rate": 0.316,
     "avg_pl_c": 0,
-    "total_usd_per_contract": 0.02,
+    "total_usd_per_contract": -0.04,
     "avg_win_c": 50.6,
-    "avg_loss_c": 23.4,
+    "avg_loss_c": 23.3,
     "profit_factor": 1,
     "max_drawdown_usd": 15.22,
     "max_win_streak": 7,
@@ -612,10 +612,10 @@
   },
   "5m left, edge>=4c, no tilt": {
    "all": {
-    "n": 1824,
+    "n": 1828,
     "win_rate": 0.259,
-    "avg_pl_c": -0.26,
-    "total_usd_per_contract": -4.72,
+    "avg_pl_c": -0.29,
+    "total_usd_per_contract": -5.26,
     "avg_win_c": 56.7,
     "avg_loss_c": 20.2,
     "profit_factor": 0.98,
@@ -636,13 +636,13 @@
     "max_loss_streak": 15
    },
    "second_half": {
-    "n": 803,
-    "win_rate": 0.234,
-    "avg_pl_c": -0.61,
-    "total_usd_per_contract": -4.9,
+    "n": 807,
+    "win_rate": 0.233,
+    "avg_pl_c": -0.67,
+    "total_usd_per_contract": -5.44,
     "avg_win_c": 59.1,
-    "avg_loss_c": 18.9,
-    "profit_factor": 0.96,
+    "avg_loss_c": 18.8,
+    "profit_factor": 0.95,
     "max_drawdown_usd": 15.74,
     "max_win_streak": 7,
     "max_loss_streak": 27
@@ -662,10 +662,10 @@
     "max_loss_streak": 17
    },
    "first_half": {
-    "n": 755,
-    "win_rate": 0.325,
-    "avg_pl_c": 1.31,
-    "total_usd_per_contract": 9.87,
+    "n": 756,
+    "win_rate": 0.324,
+    "avg_pl_c": 1.29,
+    "total_usd_per_contract": 9.75,
     "avg_win_c": 55,
     "avg_loss_c": 24.5,
     "profit_factor": 1.08,
@@ -674,10 +674,10 @@
     "max_loss_streak": 17
    },
    "second_half": {
-    "n": 714,
-    "win_rate": 0.28,
-    "avg_pl_c": -1.22,
-    "total_usd_per_contract": -8.68,
+    "n": 713,
+    "win_rate": 0.281,
+    "avg_pl_c": -1.2,
+    "total_usd_per_contract": -8.56,
     "avg_win_c": 56,
     "avg_loss_c": 23.5,
     "profit_factor": 0.93,
@@ -688,10 +688,10 @@
   },
   "5m left, edge>=6c, no tilt": {
    "all": {
-    "n": 1153,
-    "win_rate": 0.243,
-    "avg_pl_c": -0.55,
-    "total_usd_per_contract": -6.36,
+    "n": 1156,
+    "win_rate": 0.242,
+    "avg_pl_c": -0.59,
+    "total_usd_per_contract": -6.77,
     "avg_win_c": 59.9,
     "avg_loss_c": 19.9,
     "profit_factor": 0.96,
@@ -712,10 +712,10 @@
     "max_loss_streak": 22
    },
    "second_half": {
-    "n": 471,
-    "win_rate": 0.221,
-    "avg_pl_c": -0.81,
-    "total_usd_per_contract": -3.82,
+    "n": 474,
+    "win_rate": 0.219,
+    "avg_pl_c": -0.89,
+    "total_usd_per_contract": -4.23,
     "avg_win_c": 61,
     "avg_loss_c": 18.3,
     "profit_factor": 0.94,
@@ -726,10 +726,10 @@
   },
   "2m left, edge>=2c, with tilt": {
    "all": {
-    "n": 2728,
+    "n": 2733,
     "win_rate": 0.195,
-    "avg_pl_c": -0.86,
-    "total_usd_per_contract": -23.47,
+    "avg_pl_c": -0.88,
+    "total_usd_per_contract": -24.03,
     "avg_win_c": 53.9,
     "avg_loss_c": 14.2,
     "profit_factor": 0.92,
@@ -738,22 +738,22 @@
     "max_loss_streak": 31
    },
    "first_half": {
-    "n": 1396,
+    "n": 1397,
     "win_rate": 0.196,
     "avg_pl_c": -1.26,
-    "total_usd_per_contract": -17.55,
+    "total_usd_per_contract": -17.63,
     "avg_win_c": 54,
-    "avg_loss_c": 14.8,
+    "avg_loss_c": 14.7,
     "profit_factor": 0.89,
-    "max_drawdown_usd": 22.16,
+    "max_drawdown_usd": 22.24,
     "max_win_streak": 10,
     "max_loss_streak": 28
    },
    "second_half": {
-    "n": 1332,
+    "n": 1336,
     "win_rate": 0.194,
-    "avg_pl_c": -0.44,
-    "total_usd_per_contract": -5.93,
+    "avg_pl_c": -0.48,
+    "total_usd_per_contract": -6.4,
     "avg_win_c": 53.8,
     "avg_loss_c": 13.5,
     "profit_factor": 0.96,
@@ -764,34 +764,34 @@
   },
   "2m left, edge>=2c, no tilt": {
    "all": {
-    "n": 2812,
+    "n": 2817,
     "win_rate": 0.167,
-    "avg_pl_c": -1.02,
-    "total_usd_per_contract": -28.72,
+    "avg_pl_c": -1.04,
+    "total_usd_per_contract": -29.27,
     "avg_win_c": 59,
     "avg_loss_c": 13.1,
-    "profit_factor": 0.91,
+    "profit_factor": 0.9,
     "max_drawdown_usd": 40.23,
     "max_win_streak": 8,
     "max_loss_streak": 37
    },
    "first_half": {
-    "n": 1458,
+    "n": 1459,
     "win_rate": 0.171,
     "avg_pl_c": -1.7,
-    "total_usd_per_contract": -24.79,
+    "total_usd_per_contract": -24.87,
     "avg_win_c": 57.6,
     "avg_loss_c": 14,
     "profit_factor": 0.85,
-    "max_drawdown_usd": 28.76,
+    "max_drawdown_usd": 28.84,
     "max_win_streak": 8,
     "max_loss_streak": 37
    },
    "second_half": {
-    "n": 1354,
+    "n": 1358,
     "win_rate": 0.162,
-    "avg_pl_c": -0.29,
-    "total_usd_per_contract": -3.93,
+    "avg_pl_c": -0.32,
+    "total_usd_per_contract": -4.4,
     "avg_win_c": 60.7,
     "avg_loss_c": 12.1,
     "profit_factor": 0.97,
@@ -802,34 +802,34 @@
   },
   "2m left, edge>=4c, with tilt": {
    "all": {
-    "n": 2160,
-    "win_rate": 0.194,
-    "avg_pl_c": -0.91,
-    "total_usd_per_contract": -19.75,
+    "n": 2163,
+    "win_rate": 0.193,
+    "avg_pl_c": -0.93,
+    "total_usd_per_contract": -20.14,
     "avg_win_c": 58.6,
     "avg_loss_c": 15.2,
-    "profit_factor": 0.93,
+    "profit_factor": 0.92,
     "max_drawdown_usd": 32.83,
     "max_win_streak": 6,
     "max_loss_streak": 27
    },
    "first_half": {
-    "n": 1116,
+    "n": 1117,
     "win_rate": 0.198,
     "avg_pl_c": -1.26,
-    "total_usd_per_contract": -14.03,
+    "total_usd_per_contract": -14.11,
     "avg_win_c": 58.5,
     "avg_loss_c": 16,
     "profit_factor": 0.9,
-    "max_drawdown_usd": 22.06,
+    "max_drawdown_usd": 22.14,
     "max_win_streak": 6,
     "max_loss_streak": 27
    },
    "second_half": {
-    "n": 1044,
-    "win_rate": 0.189,
-    "avg_pl_c": -0.55,
-    "total_usd_per_contract": -5.72,
+    "n": 1046,
+    "win_rate": 0.188,
+    "avg_pl_c": -0.58,
+    "total_usd_per_contract": -6.03,
     "avg_win_c": 58.6,
     "avg_loss_c": 14.3,
     "profit_factor": 0.95,
@@ -840,10 +840,10 @@
   },
   "2m left, edge>=4c, no tilt": {
    "all": {
-    "n": 2223,
+    "n": 2228,
     "win_rate": 0.165,
-    "avg_pl_c": -1.01,
-    "total_usd_per_contract": -22.42,
+    "avg_pl_c": -1.03,
+    "total_usd_per_contract": -22.97,
     "avg_win_c": 63.7,
     "avg_loss_c": 13.8,
     "profit_factor": 0.91,
@@ -852,25 +852,25 @@
     "max_loss_streak": 36
    },
    "first_half": {
-    "n": 1177,
+    "n": 1178,
     "win_rate": 0.173,
-    "avg_pl_c": -1.39,
-    "total_usd_per_contract": -16.37,
+    "avg_pl_c": -1.4,
+    "total_usd_per_contract": -16.45,
     "avg_win_c": 62.5,
     "avg_loss_c": 14.8,
     "profit_factor": 0.89,
-    "max_drawdown_usd": 20.66,
+    "max_drawdown_usd": 20.74,
     "max_win_streak": 4,
     "max_loss_streak": 30
    },
    "second_half": {
-    "n": 1046,
-    "win_rate": 0.156,
-    "avg_pl_c": -0.58,
-    "total_usd_per_contract": -6.05,
+    "n": 1050,
+    "win_rate": 0.155,
+    "avg_pl_c": -0.62,
+    "total_usd_per_contract": -6.52,
     "avg_win_c": 65.2,
     "avg_loss_c": 12.7,
-    "profit_factor": 0.95,
+    "profit_factor": 0.94,
     "max_drawdown_usd": 12.71,
     "max_win_streak": 4,
     "max_loss_streak": 36
@@ -878,10 +878,10 @@
   },
   "2m left, edge>=6c, with tilt": {
    "all": {
-    "n": 1691,
+    "n": 1693,
     "win_rate": 0.184,
-    "avg_pl_c": -1.25,
-    "total_usd_per_contract": -21.13,
+    "avg_pl_c": -1.26,
+    "total_usd_per_contract": -21.37,
     "avg_win_c": 62.5,
     "avg_loss_c": 15.6,
     "profit_factor": 0.9,
@@ -890,22 +890,22 @@
     "max_loss_streak": 27
    },
    "first_half": {
-    "n": 877,
-    "win_rate": 0.192,
-    "avg_pl_c": -1.51,
-    "total_usd_per_contract": -13.24,
+    "n": 878,
+    "win_rate": 0.191,
+    "avg_pl_c": -1.52,
+    "total_usd_per_contract": -13.33,
     "avg_win_c": 62,
     "avg_loss_c": 16.6,
     "profit_factor": 0.89,
-    "max_drawdown_usd": 19.52,
+    "max_drawdown_usd": 19.6,
     "max_win_streak": 8,
     "max_loss_streak": 24
    },
    "second_half": {
-    "n": 814,
-    "win_rate": 0.176,
-    "avg_pl_c": -0.97,
-    "total_usd_per_contract": -7.89,
+    "n": 815,
+    "win_rate": 0.175,
+    "avg_pl_c": -0.99,
+    "total_usd_per_contract": -8.04,
     "avg_win_c": 63,
     "avg_loss_c": 14.6,
     "profit_factor": 0.92,
@@ -916,10 +916,10 @@
   },
   "2m left, edge>=6c, no tilt": {
    "all": {
-    "n": 1706,
-    "win_rate": 0.169,
-    "avg_pl_c": -0.94,
-    "total_usd_per_contract": -16.1,
+    "n": 1710,
+    "win_rate": 0.168,
+    "avg_pl_c": -0.97,
+    "total_usd_per_contract": -16.65,
     "avg_win_c": 66,
     "avg_loss_c": 14.5,
     "profit_factor": 0.92,
@@ -928,10 +928,10 @@
     "max_loss_streak": 38
    },
    "first_half": {
-    "n": 925,
+    "n": 926,
     "win_rate": 0.176,
-    "avg_pl_c": -1.58,
-    "total_usd_per_contract": -14.62,
+    "avg_pl_c": -1.59,
+    "total_usd_per_contract": -14.71,
     "avg_win_c": 63.9,
     "avg_loss_c": 15.6,
     "profit_factor": 0.88,
@@ -940,10 +940,10 @@
     "max_loss_streak": 38
    },
    "second_half": {
-    "n": 781,
-    "win_rate": 0.16,
-    "avg_pl_c": -0.19,
-    "total_usd_per_contract": -1.48,
+    "n": 784,
+    "win_rate": 0.159,
+    "avg_pl_c": -0.25,
+    "total_usd_per_contract": -1.95,
     "avg_win_c": 68.8,
     "avg_loss_c": 13.3,
     "profit_factor": 0.98,
@@ -956,60 +956,60 @@
  "scalp": {
   "enter 12m left, with tilt, zone filter off": {
    "all": {
-    "n": 2500,
-    "win_rate": 0.473,
-    "avg_pl_c": -5.44,
-    "total_usd_per_contract": -136.05,
+    "n": 2505,
+    "win_rate": 0.472,
+    "avg_pl_c": -5.45,
+    "total_usd_per_contract": -136.54,
     "avg_win_c": 11.6,
-    "avg_loss_c": 20.8,
+    "avg_loss_c": 20.7,
     "profit_factor": 0.5,
-    "max_drawdown_usd": 136.56,
+    "max_drawdown_usd": 136.84,
     "max_win_streak": 11,
     "max_loss_streak": 12
    },
    "first_half": {
-    "n": 1211,
+    "n": 1212,
     "win_rate": 0.454,
-    "avg_pl_c": -5.8,
-    "total_usd_per_contract": -70.22,
+    "avg_pl_c": -5.81,
+    "total_usd_per_contract": -70.43,
     "avg_win_c": 12,
     "avg_loss_c": 20.6,
     "profit_factor": 0.48,
-    "max_drawdown_usd": 70.52,
+    "max_drawdown_usd": 70.74,
     "max_win_streak": 8,
     "max_loss_streak": 12
    },
    "second_half": {
-    "n": 1289,
+    "n": 1293,
     "win_rate": 0.49,
     "avg_pl_c": -5.11,
-    "total_usd_per_contract": -65.83,
+    "total_usd_per_contract": -66.1,
     "avg_win_c": 11.3,
-    "avg_loss_c": 20.9,
+    "avg_loss_c": 20.8,
     "profit_factor": 0.52,
-    "max_drawdown_usd": 66.86,
+    "max_drawdown_usd": 67.14,
     "max_win_streak": 11,
     "max_loss_streak": 10
    }
   },
   "enter 12m left, with tilt, zone filter on": {
    "all": {
-    "n": 2173,
-    "win_rate": 0.46,
-    "avg_pl_c": -5.68,
-    "total_usd_per_contract": -123.38,
+    "n": 2178,
+    "win_rate": 0.459,
+    "avg_pl_c": -5.69,
+    "total_usd_per_contract": -123.86,
     "avg_win_c": 11,
     "avg_loss_c": 19.9,
     "profit_factor": 0.47,
-    "max_drawdown_usd": 123.75,
+    "max_drawdown_usd": 124.06,
     "max_win_streak": 10,
     "max_loss_streak": 12
    },
    "first_half": {
-    "n": 1030,
-    "win_rate": 0.436,
-    "avg_pl_c": -6.14,
-    "total_usd_per_contract": -63.21,
+    "n": 1031,
+    "win_rate": 0.435,
+    "avg_pl_c": -6.15,
+    "total_usd_per_contract": -63.43,
     "avg_win_c": 11.4,
     "avg_loss_c": 19.7,
     "profit_factor": 0.45,
@@ -1018,14 +1018,14 @@
     "max_loss_streak": 12
    },
    "second_half": {
-    "n": 1143,
-    "win_rate": 0.481,
-    "avg_pl_c": -5.26,
-    "total_usd_per_contract": -60.16,
+    "n": 1147,
+    "win_rate": 0.48,
+    "avg_pl_c": -5.27,
+    "total_usd_per_contract": -60.43,
     "avg_win_c": 10.7,
-    "avg_loss_c": 20.1,
+    "avg_loss_c": 20,
     "profit_factor": 0.49,
-    "max_drawdown_usd": 60.63,
+    "max_drawdown_usd": 60.94,
     "max_win_streak": 10,
     "max_loss_streak": 9
    },
@@ -1033,14 +1033,14 @@
   },
   "enter 12m left, no tilt, zone filter off": {
    "all": {
-    "n": 958,
+    "n": 959,
     "win_rate": 0.482,
-    "avg_pl_c": -4.77,
-    "total_usd_per_contract": -45.68,
+    "avg_pl_c": -4.78,
+    "total_usd_per_contract": -45.86,
     "avg_win_c": 11.1,
-    "avg_loss_c": 19.6,
+    "avg_loss_c": 19.5,
     "profit_factor": 0.53,
-    "max_drawdown_usd": 46.12,
+    "max_drawdown_usd": 46.23,
     "max_win_streak": 8,
     "max_loss_streak": 12
    },
@@ -1057,28 +1057,28 @@
     "max_loss_streak": 12
    },
    "second_half": {
-    "n": 433,
-    "win_rate": 0.492,
-    "avg_pl_c": -4.64,
-    "total_usd_per_contract": -20.08,
+    "n": 434,
+    "win_rate": 0.491,
+    "avg_pl_c": -4.67,
+    "total_usd_per_contract": -20.26,
     "avg_win_c": 10.4,
     "avg_loss_c": 19.2,
     "profit_factor": 0.52,
-    "max_drawdown_usd": 20.93,
+    "max_drawdown_usd": 21.05,
     "max_win_streak": 8,
     "max_loss_streak": 9
    }
   },
   "enter 12m left, no tilt, zone filter on": {
    "all": {
-    "n": 814,
-    "win_rate": 0.466,
-    "avg_pl_c": -5.06,
-    "total_usd_per_contract": -41.19,
+    "n": 815,
+    "win_rate": 0.465,
+    "avg_pl_c": -5.08,
+    "total_usd_per_contract": -41.36,
     "avg_win_c": 10.3,
     "avg_loss_c": 18.4,
     "profit_factor": 0.49,
-    "max_drawdown_usd": 41.76,
+    "max_drawdown_usd": 41.87,
     "max_win_streak": 8,
     "max_loss_streak": 12
    },
@@ -1095,14 +1095,14 @@
     "max_loss_streak": 12
    },
    "second_half": {
-    "n": 382,
-    "win_rate": 0.479,
-    "avg_pl_c": -4.95,
-    "total_usd_per_contract": -18.9,
+    "n": 383,
+    "win_rate": 0.478,
+    "avg_pl_c": -4.98,
+    "total_usd_per_contract": -19.07,
     "avg_win_c": 9.7,
     "avg_loss_c": 18.4,
-    "profit_factor": 0.49,
-    "max_drawdown_usd": 20.04,
+    "profit_factor": 0.48,
+    "max_drawdown_usd": 20.15,
     "max_win_streak": 8,
     "max_loss_streak": 9
    },
@@ -1110,60 +1110,60 @@
   },
   "enter 10m left, with tilt, zone filter off": {
    "all": {
-    "n": 2382,
-    "win_rate": 0.479,
-    "avg_pl_c": -5.33,
-    "total_usd_per_contract": -126.85,
+    "n": 2387,
+    "win_rate": 0.478,
+    "avg_pl_c": -5.32,
+    "total_usd_per_contract": -127.08,
     "avg_win_c": 10.6,
     "avg_loss_c": 19.9,
     "profit_factor": 0.49,
-    "max_drawdown_usd": 127,
+    "max_drawdown_usd": 127.13,
     "max_win_streak": 7,
     "max_loss_streak": 12
    },
    "first_half": {
-    "n": 1155,
+    "n": 1157,
     "win_rate": 0.475,
     "avg_pl_c": -5.16,
-    "total_usd_per_contract": -59.57,
+    "total_usd_per_contract": -59.75,
     "avg_win_c": 11.1,
-    "avg_loss_c": 19.9,
-    "profit_factor": 0.51,
+    "avg_loss_c": 19.8,
+    "profit_factor": 0.5,
     "max_drawdown_usd": 59.8,
     "max_win_streak": 7,
     "max_loss_streak": 12
    },
    "second_half": {
-    "n": 1227,
-    "win_rate": 0.482,
-    "avg_pl_c": -5.48,
-    "total_usd_per_contract": -67.28,
+    "n": 1230,
+    "win_rate": 0.481,
+    "avg_pl_c": -5.47,
+    "total_usd_per_contract": -67.33,
     "avg_win_c": 10.1,
     "avg_loss_c": 19.9,
     "profit_factor": 0.47,
-    "max_drawdown_usd": 68.09,
+    "max_drawdown_usd": 68.21,
     "max_win_streak": 7,
     "max_loss_streak": 8
    }
   },
   "enter 10m left, with tilt, zone filter on": {
    "all": {
-    "n": 2107,
-    "win_rate": 0.466,
+    "n": 2112,
+    "win_rate": 0.465,
     "avg_pl_c": -5.62,
-    "total_usd_per_contract": -118.44,
+    "total_usd_per_contract": -118.67,
     "avg_win_c": 9.9,
-    "avg_loss_c": 19.2,
+    "avg_loss_c": 19.1,
     "profit_factor": 0.45,
-    "max_drawdown_usd": 118.6,
+    "max_drawdown_usd": 118.72,
     "max_win_streak": 6,
     "max_loss_streak": 10
    },
    "first_half": {
-    "n": 1015,
-    "win_rate": 0.461,
-    "avg_pl_c": -5.61,
-    "total_usd_per_contract": -56.97,
+    "n": 1017,
+    "win_rate": 0.46,
+    "avg_pl_c": -5.62,
+    "total_usd_per_contract": -57.14,
     "avg_win_c": 10.3,
     "avg_loss_c": 19.2,
     "profit_factor": 0.46,
@@ -1172,14 +1172,14 @@
     "max_loss_streak": 10
    },
    "second_half": {
-    "n": 1092,
-    "win_rate": 0.471,
-    "avg_pl_c": -5.63,
-    "total_usd_per_contract": -61.47,
+    "n": 1095,
+    "win_rate": 0.47,
+    "avg_pl_c": -5.62,
+    "total_usd_per_contract": -61.53,
     "avg_win_c": 9.5,
     "avg_loss_c": 19.1,
     "profit_factor": 0.44,
-    "max_drawdown_usd": 62.03,
+    "max_drawdown_usd": 62.16,
     "max_win_streak": 6,
     "max_loss_streak": 8
    },
@@ -1187,14 +1187,14 @@
   },
   "enter 10m left, no tilt, zone filter off": {
    "all": {
-    "n": 1114,
-    "win_rate": 0.448,
+    "n": 1116,
+    "win_rate": 0.447,
     "avg_pl_c": -4.93,
-    "total_usd_per_contract": -54.92,
+    "total_usd_per_contract": -55.02,
     "avg_win_c": 9.5,
     "avg_loss_c": 16.6,
     "profit_factor": 0.46,
-    "max_drawdown_usd": 54.97,
+    "max_drawdown_usd": 55.04,
     "max_win_streak": 9,
     "max_loss_streak": 11
    },
@@ -1211,28 +1211,28 @@
     "max_loss_streak": 6
    },
    "second_half": {
-    "n": 521,
-    "win_rate": 0.438,
+    "n": 523,
+    "win_rate": 0.436,
     "avg_pl_c": -5.17,
-    "total_usd_per_contract": -26.95,
+    "total_usd_per_contract": -27.05,
     "avg_win_c": 8.7,
     "avg_loss_c": 15.9,
     "profit_factor": 0.42,
-    "max_drawdown_usd": 27.51,
+    "max_drawdown_usd": 27.58,
     "max_win_streak": 8,
     "max_loss_streak": 11
    }
   },
   "enter 10m left, no tilt, zone filter on": {
    "all": {
-    "n": 998,
-    "win_rate": 0.433,
+    "n": 1000,
+    "win_rate": 0.432,
     "avg_pl_c": -5.24,
-    "total_usd_per_contract": -52.26,
+    "total_usd_per_contract": -52.36,
     "avg_win_c": 8.7,
     "avg_loss_c": 15.9,
     "profit_factor": 0.42,
-    "max_drawdown_usd": 52.32,
+    "max_drawdown_usd": 52.38,
     "max_win_streak": 7,
     "max_loss_streak": 11
    },
@@ -1249,14 +1249,14 @@
     "max_loss_streak": 9
    },
    "second_half": {
-    "n": 476,
-    "win_rate": 0.431,
+    "n": 478,
+    "win_rate": 0.429,
     "avg_pl_c": -5.24,
-    "total_usd_per_contract": -24.95,
+    "total_usd_per_contract": -25.05,
     "avg_win_c": 8.2,
-    "avg_loss_c": 15.4,
+    "avg_loss_c": 15.3,
     "profit_factor": 0.4,
-    "max_drawdown_usd": 25.64,
+    "max_drawdown_usd": 25.71,
     "max_win_streak": 7,
     "max_loss_streak": 11
    },
@@ -1264,10 +1264,10 @@
   },
   "enter 8m left, with tilt, zone filter off": {
    "all": {
-    "n": 2178,
-    "win_rate": 0.43,
-    "avg_pl_c": -5.99,
-    "total_usd_per_contract": -130.43,
+    "n": 2180,
+    "win_rate": 0.431,
+    "avg_pl_c": -5.97,
+    "total_usd_per_contract": -130.22,
     "avg_win_c": 9.3,
     "avg_loss_c": 17.6,
     "profit_factor": 0.4,
@@ -1288,13 +1288,13 @@
     "max_loss_streak": 14
    },
    "second_half": {
-    "n": 1111,
-    "win_rate": 0.419,
-    "avg_pl_c": -6.6,
-    "total_usd_per_contract": -73.35,
+    "n": 1113,
+    "win_rate": 0.42,
+    "avg_pl_c": -6.57,
+    "total_usd_per_contract": -73.14,
     "avg_win_c": 9.4,
     "avg_loss_c": 18.1,
-    "profit_factor": 0.37,
+    "profit_factor": 0.38,
     "max_drawdown_usd": 74.18,
     "max_win_streak": 7,
     "max_loss_streak": 12
@@ -1302,10 +1302,10 @@
   },
   "enter 8m left, with tilt, zone filter on": {
    "all": {
-    "n": 1997,
+    "n": 1999,
     "win_rate": 0.419,
-    "avg_pl_c": -6.08,
-    "total_usd_per_contract": -121.39,
+    "avg_pl_c": -6.06,
+    "total_usd_per_contract": -121.19,
     "avg_win_c": 8.9,
     "avg_loss_c": 16.8,
     "profit_factor": 0.38,
@@ -1326,13 +1326,13 @@
     "max_loss_streak": 14
    },
    "second_half": {
-    "n": 1018,
-    "win_rate": 0.408,
-    "avg_pl_c": -6.68,
-    "total_usd_per_contract": -68,
+    "n": 1020,
+    "win_rate": 0.409,
+    "avg_pl_c": -6.65,
+    "total_usd_per_contract": -67.8,
     "avg_win_c": 9,
     "avg_loss_c": 17.5,
-    "profit_factor": 0.35,
+    "profit_factor": 0.36,
     "max_drawdown_usd": 68.72,
     "max_win_streak": 7,
     "max_loss_streak": 11
@@ -1341,10 +1341,10 @@
   },
   "enter 8m left, no tilt, zone filter off": {
    "all": {
-    "n": 1296,
-    "win_rate": 0.413,
+    "n": 1297,
+    "win_rate": 0.412,
     "avg_pl_c": -5.24,
-    "total_usd_per_contract": -67.88,
+    "total_usd_per_contract": -67.93,
     "avg_win_c": 7.4,
     "avg_loss_c": 14.1,
     "profit_factor": 0.37,
@@ -1365,12 +1365,12 @@
     "max_loss_streak": 12
    },
    "second_half": {
-    "n": 596,
-    "win_rate": 0.396,
+    "n": 597,
+    "win_rate": 0.395,
     "avg_pl_c": -5.91,
-    "total_usd_per_contract": -35.23,
+    "total_usd_per_contract": -35.29,
     "avg_win_c": 6.8,
-    "avg_loss_c": 14.3,
+    "avg_loss_c": 14.2,
     "profit_factor": 0.31,
     "max_drawdown_usd": 35.68,
     "max_win_streak": 6,
@@ -1379,10 +1379,10 @@
   },
   "enter 8m left, no tilt, zone filter on": {
    "all": {
-    "n": 1214,
-    "win_rate": 0.399,
+    "n": 1215,
+    "win_rate": 0.398,
     "avg_pl_c": -5.51,
-    "total_usd_per_contract": -66.94,
+    "total_usd_per_contract": -66.99,
     "avg_win_c": 6.8,
     "avg_loss_c": 13.6,
     "profit_factor": 0.33,
@@ -1403,12 +1403,12 @@
     "max_loss_streak": 12
    },
    "second_half": {
-    "n": 559,
-    "win_rate": 0.381,
+    "n": 560,
+    "win_rate": 0.38,
     "avg_pl_c": -6.13,
-    "total_usd_per_contract": -34.29,
+    "total_usd_per_contract": -34.35,
     "avg_win_c": 6.3,
-    "avg_loss_c": 13.8,
+    "avg_loss_c": 13.7,
     "profit_factor": 0.28,
     "max_drawdown_usd": 34.74,
     "max_win_streak": 6,
@@ -1420,23 +1420,23 @@
  "buy_favourite_baseline": {
   "10m left": {
    "all": {
-    "n": 5630,
+    "n": 5636,
     "win_rate": 0.704,
-    "avg_pl_c": -2.1,
-    "total_usd_per_contract": -118.24,
+    "avg_pl_c": -2.14,
+    "total_usd_per_contract": -120.51,
     "avg_win_c": 25.3,
     "avg_loss_c": 67.3,
     "profit_factor": 0.89,
-    "max_drawdown_usd": 119.47,
+    "max_drawdown_usd": 121.74,
     "max_win_streak": 15,
     "max_loss_streak": 7
    },
    "first_half": {
-    "n": 2814,
+    "n": 2817,
     "win_rate": 0.71,
-    "avg_pl_c": -1.56,
-    "total_usd_per_contract": -43.9,
-    "avg_win_c": 25.3,
+    "avg_pl_c": -1.53,
+    "total_usd_per_contract": -43.12,
+    "avg_win_c": 25.4,
     "avg_loss_c": 67.3,
     "profit_factor": 0.92,
     "max_drawdown_usd": 47.6,
@@ -1444,24 +1444,24 @@
     "max_loss_streak": 5
    },
    "second_half": {
-    "n": 2816,
-    "win_rate": 0.699,
-    "avg_pl_c": -2.64,
-    "total_usd_per_contract": -74.34,
+    "n": 2819,
+    "win_rate": 0.698,
+    "avg_pl_c": -2.75,
+    "total_usd_per_contract": -77.39,
     "avg_win_c": 25.2,
     "avg_loss_c": 67.3,
     "profit_factor": 0.87,
-    "max_drawdown_usd": 75.91,
+    "max_drawdown_usd": 78.17,
     "max_win_streak": 13,
     "max_loss_streak": 7
    }
   },
   "5m left": {
    "all": {
-    "n": 5630,
+    "n": 5636,
     "win_rate": 0.809,
-    "avg_pl_c": -2.02,
-    "total_usd_per_contract": -113.45,
+    "avg_pl_c": -2,
+    "total_usd_per_contract": -112.7,
     "avg_win_c": 14.3,
     "avg_loss_c": 71.2,
     "profit_factor": 0.85,
@@ -1470,10 +1470,10 @@
     "max_loss_streak": 4
    },
    "first_half": {
-    "n": 2814,
-    "win_rate": 0.807,
-    "avg_pl_c": -2.23,
-    "total_usd_per_contract": -62.7,
+    "n": 2817,
+    "win_rate": 0.808,
+    "avg_pl_c": -2.22,
+    "total_usd_per_contract": -62.44,
     "avg_win_c": 14.3,
     "avg_loss_c": 71.4,
     "profit_factor": 0.84,
@@ -1482,10 +1482,10 @@
     "max_loss_streak": 4
    },
    "second_half": {
-    "n": 2816,
+    "n": 2819,
     "win_rate": 0.811,
-    "avg_pl_c": -1.8,
-    "total_usd_per_contract": -50.74,
+    "avg_pl_c": -1.78,
+    "total_usd_per_contract": -50.26,
     "avg_win_c": 14.3,
     "avg_loss_c": 71,
     "profit_factor": 0.87,
@@ -1496,10 +1496,10 @@
   },
   "2m left": {
    "all": {
-    "n": 5630,
+    "n": 5636,
     "win_rate": 0.813,
-    "avg_pl_c": -1.16,
-    "total_usd_per_contract": -65.3,
+    "avg_pl_c": -1.15,
+    "total_usd_per_contract": -64.85,
     "avg_win_c": 7.6,
     "avg_loss_c": 39.2,
     "profit_factor": 0.84,
@@ -1508,10 +1508,10 @@
     "max_loss_streak": 5
    },
    "first_half": {
-    "n": 2814,
+    "n": 2817,
     "win_rate": 0.828,
-    "avg_pl_c": -1.3,
-    "total_usd_per_contract": -36.5,
+    "avg_pl_c": -1.29,
+    "total_usd_per_contract": -36.42,
     "avg_win_c": 7.5,
     "avg_loss_c": 43.5,
     "profit_factor": 0.83,
@@ -1520,10 +1520,10 @@
     "max_loss_streak": 4
    },
    "second_half": {
-    "n": 2816,
+    "n": 2819,
     "win_rate": 0.798,
-    "avg_pl_c": -1.02,
-    "total_usd_per_contract": -28.81,
+    "avg_pl_c": -1.01,
+    "total_usd_per_contract": -28.43,
     "avg_win_c": 7.7,
     "avg_loss_c": 35.6,
     "profit_factor": 0.86,
