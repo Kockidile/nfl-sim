@@ -68,6 +68,9 @@ tr:first-child td{border-top:0}
 .big{font-size:24px;font-weight:700}
 .leg{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.leg:first-child{border-top:0}
 tr.sel td{font-weight:700}
+.rk{display:grid;grid-template-columns:78px 1fr auto;gap:10px;align-items:center;margin-top:10px}
+.rk .v{font-size:15px;font-variant-numeric:tabular-nums;text-align:right}
+.rkbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.rkbar div{height:100%;width:0;background:var(--up);transition:width .4s}
 .plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .plan>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .plan .v{font-size:20px}
@@ -82,6 +85,13 @@ tr.sel td{font-weight:700}
 <section id="assetView">
 <div class="px" id="px">—</div>
 <div class="sub" id="pxsub">Coinbase</div>
+
+<div class="card" id="riskCard">
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0">Risk limits</h2><span class="k" id="rkStat"></span></div>
+  <div class="rk"><div class="k">Today</div><div class="rkbar"><div id="rkDb"></div></div><div class="v" id="rkD">—</div></div>
+  <div class="rk"><div class="k">This week</div><div class="rkbar"><div id="rkWb"></div></div><div class="v" id="rkW">—</div></div>
+  <div class="why" id="rkWhy" style="font-size:14px;margin-top:8px"></div>
+</div>
 
 <div class="card" id="scalpCard">
   <div class="k" style="font-weight:600;letter-spacing:.04em">SCALP PLAN · GET IN EARLY, SELL INTO STRENGTH</div>
@@ -177,6 +187,17 @@ tr.sel td{font-weight:700}
     <div><div class="k">Win rate</div><div class="big" id="sW">—</div></div>
     <div><div class="k">Net P/L</div><div class="big" id="sP">$0.00</div></div>
   </div>
+  <h2 style="margin-top:16px">Bankroll</h2>
+  <div class="row3" style="margin-top:0">
+    <div><div class="k">All-time P/L</div><div class="big" id="bkP">$0.00</div></div>
+    <div><div class="k">Max drawdown</div><div class="big" id="bkD">$0.00</div></div>
+    <div><div class="k">Streak</div><div class="big" id="bkS">—</div></div>
+  </div>
+  <div id="bkCurve" style="margin-top:8px"></div>
+  <table id="bkDays" style="margin-top:8px"></table>
+  <h2 style="margin-top:16px">Growth scenarios (hypothetical)</h2>
+  <table id="bkScen"></table>
+  <div class="note" id="bkScenNote"></div>
   <h2 style="margin-top:16px">Scalp trades</h2>
   <div class="row3" style="margin-top:0">
     <div><div class="k">Scalps</div><div class="big" id="cN">0</div></div>
@@ -216,6 +237,17 @@ tr.sel td{font-weight:700}
     <div><label for="sau">Kalshi prices</label><select id="sau"><option value="1">Auto-fill</option><option value="0">Type by hand</option></select></div>
   </div>
   <div class="note" id="kNote">Risk per scalp sizes the trade so that getting stopped out costs about this share of your bankroll. A gap straight through the stop can cost more, so total cost is capped at 3× that amount. Auto-fill tries to read this window's target and prices straight from Kalshi; if your browser blocks it, type them by hand as before.</div>
+  <h2 style="margin-top:16px">Risk limits</h2>
+  <div class="grid3">
+    <div><label for="rdl">Daily limit %</label><input id="rdl" inputmode="decimal" value="10"></div>
+    <div><label for="rwl">Weekly limit %</label><input id="rwl" inputmode="decimal" value="20"></div>
+    <div><label for="rtd">Trades / day</label><input id="rtd" inputmode="numeric" value="8"></div>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div><label for="rsn">Cut size after losses in a row</label><input id="rsn" inputmode="numeric" value="3"></div>
+    <div><label for="rsm">Size after the cut %</label><input id="rsm" inputmode="decimal" value="50"></div>
+  </div>
+  <div class="note">Limits are a % of your bankroll and only warn you; nothing is ever locked. Days and weeks follow your phone's clock, with weeks starting Monday. After the set number of straight losses, suggested sizes shrink until your next win. Set "Cut size" to 0 to turn that off. "Trades / day" only feeds the growth scenarios.</div>
   <h2 style="margin-top:16px">General</h2>
   <div class="note">A banner flashes and it beeps once sound is on. iPhone needs one tap each time you open the page. Alerts use the last prices you typed, so check Kalshi before buying.</div>
   <div class="btns"><button id="cpy">Copy log (CSV)</button><button id="wipe">Clear log</button><span class="note" id="cpyMsg" style="margin:0;align-self:center"></span></div>
@@ -232,7 +264,7 @@ const BASE='https://api.exchange.coinbase.com/products/';
 const AS={BTC:{api:'BTC-USD',name:'Bitcoin',dsig:30}};
 const KS=['BTC'];
 const A={BTC:{price:null,c:{},tick:0}};
-const S={live:false,fail:0,manual:false,cur:'BTC',win:null,pxAt:{},alerted:{},M:{},hand:{},zAl:{}};
+const S={live:false,fail:0,manual:false,cur:'BTC',win:null,pxAt:{},alerted:{},M:{},hand:{},zAl:{},rkAl:{}};
 const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const fmt=(n,d=2)=>n==null||isNaN(n)?'—':n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const dp=k=>(A[k].price||AS[k].dsig*2000)>10000?0:2;
@@ -284,7 +316,7 @@ function model(k,w){const a=A[k],inp=getInp(k,w);
   m.d=d;m.z=d/sd+BTCE.tiltOf(bias);m.pUp=BTCE.pUp(price,m.tgt,sig,w.left,bias);m.ok=true;
   m.band=1.33*sig;m.chop=Math.abs(d)<m.band&&w.left>300;return m}
 function maxPrice(q){for(let c=99;c>=1;c--){const p=c/100;if(q-p-fee(p)>=TH())return c}return null}
-function kelly(q,p){const pe=p+fee(p);if(q<=pe)return null;const f=(q-pe)/(1-pe);const br=pnum($('bank').value);if(!br)return{f};const kf=+$('kf').value,cap=(pnum($('cap').value)||5)/100,raw=br*kf*f,stake=Math.min(raw,br*cap);return{f,pe,n:Math.floor(stake/pe),capped:raw>br*cap}}
+function kelly(q,p){const pe=p+fee(p);if(q<=pe)return null;const f=(q-pe)/(1-pe);const br=pnum($('bank').value);if(!br)return{f};const kf=+$('kf').value,cap=(pnum($('cap').value)||5)/100,raw=br*kf*f,stake=Math.min(raw,br*cap)*sizeMult().m;return{f,pe,n:Math.floor(stake/pe),capped:raw>br*cap}}
 function decide(m,w){const th=TH(),rows=[];let best=null;
   if(m.yes!=null){const p=m.yes/100,e=m.pUp-p-fee(p);rows.push(['Above (Yes)',m.pUp,p,e]);best={s:'ABOVE',e,p,q:m.pUp}}
   if(m.no!=null){const p=m.no/100,e=(1-m.pUp)-p-fee(p);rows.push(['Below (No)',1-m.pUp,p,e]);if(!best||e>best.e)best={s:'BELOW',e,p,q:1-m.pUp}}
@@ -311,6 +343,7 @@ function trPL(t,res){if(res!=='A'&&res!=='B')return null;const w=t.s===res;retur
 function scPL(t){return (t.x-t.p)*t.n-fee(t.p)*t.n-(t.x>0&&t.x<1?fee(t.x)*t.n:0)}
 function setStats(ids,n,wn,pl){$(ids[0]).textContent=n;$(ids[1]).textContent=n?Math.round(wn/n*100)+'%':'—';$(ids[2]).textContent=(pl<0?'−':'')+'$'+fmt(Math.abs(pl));$(ids[2]).style.color=pl>0?'var(--up)':pl<0?'var(--dn)':''}
 function renderLog(){
+  try{renderBank()}catch(e){}
   const k='BTC';$('logH').textContent=AS[k].name+' results log';
   const ws=Object.entries(LOG.w).filter(([key,r])=>key.startsWith(k+':')&&r.t!=null).map(([key,r])=>[+key.split(':')[1],r]).sort((a,b)=>b[0]-a[0]);
   let n=0,wn=0,pl=0;for(const [,r] of ws)for(const t of r.tr){const x=trPL(t,r.res);if(x==null)continue;n++;if(x>0)wn++;pl+=x}
@@ -381,7 +414,7 @@ function sim(m,w){const c=cfg(),hold=w.left-c.ex*60,nS=Math.min(MAXS,Math.floor(
 function trigPx(m,side,val,c,tilt){/* BTC price at which this side's bid reaches val right now */
   const q=side==='A'?val+c.h:1-(val+c.h);if(q<=0||q>=1)return null;return m.tgt+m.sig*Math.sqrt(Math.max(SC_left()/60,.05))*(invPhi(q)-tilt)}
 const SC_left=()=>win().left;
-function scalpSize(p,sl,c){const br=pnum($('bank').value);if(!br)return null;const lossPer=p-sl+.01+feeX(p)+feeX(sl),risk=br*c.rk;
+function scalpSize(p,sl,c){const br=pnum($('bank').value);if(!br)return null;const lossPer=p-sl+.01+feeX(p)+feeX(sl),risk=br*c.rk*sizeMult().m;
   let n=Math.floor(risk/lossPer);const capN=Math.floor(3*risk/(p+feeX(p)));const capped=n>capN;n=Math.min(n,capN);return{n,risk:n*lossPer,cost:n*(p+feeX(p)),capped,br}}
 function renderScalp(k,w){
   const m=S.M[k],V=$('sV'),Y=$('sWhy');$('sTab').innerHTML='';$('sTrig').textContent='';$('sSize').textContent='';$('sPlan').innerHTML='';$('sIn').classList.add('hide');S.scalpPick=null;
@@ -512,6 +545,54 @@ async function kalshiPull(){if($('sau').value!=='1'||KA.ok===false)return;const 
   tick()}
 ['yes','no'].forEach(id=>$(id).addEventListener('input',()=>{S.hand[S.cur]=Date.now()}));
 $('sau').addEventListener('change',()=>{KA.ok=null;KA.msg='';kalshiPull()});
+/* ---------- risk limits and bankroll (v0.4) ---------- */
+['rdl','rwl','rtd','rsn','rsm'].forEach(id=>{const v=st.get('btc15'+id);if(v)$(id).value=v;$(id).addEventListener('input',()=>{st.set('btc15'+id,$(id).value);renderLog();tick()})});
+/* every realized trade, oldest first: hold trades once their window is resolved, scalps once closed */
+function realized(){const out=[];
+  for(const [key,r] of Object.entries(LOG.w)){if(!key.startsWith('BTC:'))continue;const end=+key.split(':')[1]+900000;for(const t of r.tr){const x=trPL(t,r.res);if(x!=null)out.push({ts:end,pl:x})}}
+  for(const t of LOG.s||[])if(t.k==='BTC')out.push({ts:t.cl||t.ts,pl:scPL(t)});
+  return out.sort((a,b)=>a.ts-b.ts)}
+const dayStart=(d=new Date())=>new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
+const weekStart=(d=new Date())=>{const s=new Date(dayStart(d));s.setDate(s.getDate()-((s.getDay()+6)%7));return s.getTime()};
+function streak(R){let n=0,sign=0;for(let i=R.length-1;i>=0;i--){const s=R[i].pl>0?1:-1;if(!sign)sign=s;if(s!==sign)break;n++}return{n,sign}}
+/* suggested-size multiplier after a losing streak (never a lock) */
+function sizeMult(){const N=Math.round(pnum($('rsn').value)??3),m=clamp((pnum($('rsm').value)??50)/100,.05,1);if(!N)return{m:1};const s=streak(realized());return s.sign<0&&s.n>=N?{m,why:`${s.n} losses in a row: size at ${Math.round(m*100)}%`}:{m:1}}
+function riskState(){const br=pnum($('bank').value),R=realized(),d0=dayStart(),w0=weekStart();
+  const day=R.filter(t=>t.ts>=d0).reduce((a,t)=>a+t.pl,0),week=R.filter(t=>t.ts>=w0).reduce((a,t)=>a+t.pl,0);
+  const dl=br?br*(pnum($('rdl').value)??10)/100:null,wl=br?br*(pnum($('rwl').value)??20)/100:null;return{br,R,day,week,dl,wl}}
+function renderRisk(){const s=riskState(),$m=x=>(x<0?'−':'+')+'$'+fmt(Math.abs(x));
+  const bar=(id,pl,lim)=>{const u=lim&&pl<0?Math.min(1,-pl/lim):0;$(id).style.width=(u*100)+'%';$(id).style.background=u>=1?'var(--dn)':u>=.75?'var(--acc)':'var(--up)';return u};
+  const ud=bar('rkDb',s.day,s.dl),uw=bar('rkWb',s.week,s.wl);
+  $('rkD').textContent=$m(s.day)+(s.dl?` / −$${fmt(s.dl)}`:'');$('rkW').textContent=$m(s.week)+(s.wl?` / −$${fmt(s.wl)}`:'');
+  $('rkD').style.color=s.day<0?'var(--dn)':s.day>0?'var(--up)':'';$('rkW').style.color=s.week<0?'var(--dn)':s.week>0?'var(--up)':'';
+  const msgs=[];const sm=sizeMult();
+  if(!s.br)msgs.push('Enter your bankroll in Settings to turn on the limits.');
+  else{const room=Math.max(0,s.dl+Math.min(0,s.day));
+    if(ud>=1)msgs.push(`<span class="neg">Daily limit reached (${$m(s.day)}). Nothing is locked, but this is the line you set for stopping today.</span>`);
+    else if(uw>=1)msgs.push(`<span class="neg">Weekly limit reached (${$m(s.week)}). This is the line you set for stopping until Monday.</span>`);
+    else{msgs.push(`Room left today: $${fmt(room)} before your ${pnum($('rdl').value)??10}% line.`);
+      const pk=S.scalpPick,z=pk&&pk.n?pk.n*(pk.p+feeX(pk.p)):null;if(z&&z>room)msgs.push(`<span class="neg">The current scalp could lose up to $${fmt(z)} if it gaps to zero, more than today's room.</span>`)}}
+  if(sm.why)msgs.push(sm.why+'.');
+  $('rkWhy').innerHTML=msgs.join('<br>');
+  $('rkStat').textContent=!s.br?'':ud>=1||uw>=1?'LIMIT HIT':ud>=.75||uw>=.75?'NEAR LIMIT':'OK';$('rkStat').style.color=ud>=1||uw>=1?'var(--dn)':ud>=.75||uw>=.75?'var(--acc)':'var(--up)';
+  for(const [u,key,lab] of [[ud,'D'+dayStart(),'Daily'],[uw,'W'+weekStart(),'Weekly']]){const lv=u>=1?2:u>=.75?1:0;if(lv&&(S.rkAl[key]||0)<lv){S.rkAl[key]=lv;showAlert(false,lv===2?`${lab} loss limit reached`:`${lab} loss at 75% of limit`,`Today ${$m(s.day)} · week ${$m(s.week)}`)}}
+}
+function renderBank(){const s=riskState(),R=s.R;let eq=0,pk=0,dd=0;const pts=[0];for(const t of R){eq+=t.pl;pk=Math.max(pk,eq);dd=Math.max(dd,pk-eq);pts.push(eq)}
+  const $m=x=>(x<0?'−':'')+'$'+fmt(Math.abs(x));$('bkP').textContent=$m(eq);$('bkP').style.color=eq>0?'var(--up)':eq<0?'var(--dn)':'';$('bkD').textContent='$'+fmt(dd);
+  const sk=streak(R);$('bkS').textContent=sk.n?`${sk.n}${sk.sign>0?'W':'L'}`:'—';$('bkS').style.color=sk.sign>0?'var(--up)':sk.sign<0?'var(--dn)':'';
+  if(pts.length>2){const W=360,H=90,lo=Math.min(...pts),hi=Math.max(...pts),y=v=>8+(hi-v)/((hi-lo)||1)*(H-16),x=i=>i/(pts.length-1)*W;
+    $('bkCurve').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Cumulative realized P/L"><line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" style="stroke:var(--line)"/><polyline fill="none" style="stroke:${eq>=0?'var(--up)':'var(--dn)'}" stroke-width="2" points="${pts.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')}"/></svg>`}
+  else $('bkCurve').innerHTML='<div class="note" style="margin:0">Your P/L curve appears after two closed trades.</div>';
+  const days=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const a=dayStart(d),b=a+864e5,tr=R.filter(t=>t.ts>=a&&t.ts<b);if(tr.length)days.push([d,tr.length,tr.reduce((s,t)=>s+t.pl,0)])}
+  $('bkDays').innerHTML=days.length?'<tr><td><b>Day</b></td><td><b>Trades</b></td><td><b>P/L</b></td></tr>'+days.map(([d,n,pl])=>`<tr><td>${d.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'})}</td><td>${n}</td><td class="${pl>=0?'pos':'neg'}">${$m(pl)}</td></tr>`).join(''):'';
+  /* hypothetical growth: bankroll x (1 + risk% x expectancy in R) per trade, 30 days */
+  const br=s.br,rk=(pnum($('srk').value)??2)/100,td=Math.round(pnum($('rtd').value)||8),N=td*30;
+  const sc=[['Like the backtest',-.35],['Break-even',0],['Small edge',.05],['Strong edge',.15]];
+  if(br){$('bkScen').innerHTML='<tr><td><b>If each trade averages</b></td><td><b>After 30 days</b></td></tr>'+sc.map(([n,e])=>{const end=br*Math.pow(1+rk*e,N);return `<tr><td>${n} (${e>0?'+':''}${e}R)</td><td class="${end>=br?'pos':'neg'}">$${fmt(end)}</td></tr>`}).join('');
+    let mine='';if(R.length>=30){const rsum=R.slice(-200).reduce((a,t)=>a+t.pl,0)/Math.min(200,R.length)/(br*rk);mine=` Your own last ${Math.min(200,R.length)} trades average ${rsum>=0?'+':''}${fmt(rsum,2)}R.`}
+    $('bkScenNote').textContent=`Hypothetical, not results: ${N} trades (${td}/day for 30 days) risking ${fmt(rk*100,1)}% each, starting from $${fmt(br)}. R = what you lose when stopped. The current scalp rules backtested around −0.35R per trade.${mine}`}
+  else{$('bkScen').innerHTML='';$('bkScenNote').textContent='Enter your bankroll in Settings to see scenarios.'}
+}
 /* ---------- tick ---------- */
 function tick(){
   const w=win();
@@ -528,7 +609,7 @@ function tick(){
   $('dot').className='dot '+(S.manual?'off':live?'on':'');
   $('stat').textContent=S.manual?'Manual mode':S.live?(live?'Live':'Stale'):'Connecting…';
   const mm=Math.floor(w.left/60),ss=Math.floor(w.left%60),cd=`${mm}:${String(ss).padStart(2,'0')}`;
-  renderAsset(w,cd);renderScalp(S.cur,w);renderZones(w)
+  renderAsset(w,cd);renderScalp(S.cur,w);renderZones(w);renderRisk()
   renderPos();
 }
 function setBar(p){const a=Math.round(p*100);$('pa').style.width=a+'%';$('pb').style.width=(100-a)+'%';$('pa').textContent=a>=12?`Above ${a}%`:'';$('pb').textContent=100-a>=12?`Below ${100-a}%`:''}
