@@ -1,7 +1,7 @@
 {
  "coverage": {
   "days": 60,
-  "coinbase_minutes": 85557,
+  "coinbase_minutes": 85565,
   "kalshi_markets": 5632,
   "first_day": "2026-10-05",
   "last_day": "2026-12-03",

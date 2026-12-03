@@ -1,6 +1,6 @@
 # BTC lab data report
 
-Coverage: 2026-10-05 to 2026-12-03, 60 days, 85,557 Coinbase minutes, 5,632 settled Kalshi markets.
+Coverage: 2026-10-05 to 2026-12-03, 60 days, 85,565 Coinbase minutes, 5,632 settled Kalshi markets.
 Incomplete full days: 8.
 
 Settlement (BRTI 60s average) vs Coinbase 1m proxy: median gap $5.3, 95th pct $19.12, mean signed $3.21.
