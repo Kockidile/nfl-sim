@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: trading-desk instrument, calm, fast to read under time pressure
-   IDEA: a pre-trade ticket for one 15-minute Kalshi window, per coin and as a parlay
+   IDEA: a pre-trade ticket for one 15-minute Kalshi window, for Bitcoin
    PICTURE: the verdict + a live up/down probability bar against the target
    COLOUR and TYPE: near-black/white ground, green up, red down, bitcoin orange accent; IBM Plex Sans tabular figures
    LAYOUT: tabs, then one column: verdict, inputs, edges, sizing, timeframes, levels, log */
@@ -78,7 +78,6 @@ tr.sel td{font-weight:700}
 <div id="alert" role="alert"></div>
 <div class="wrap">
 <header><h1>Crypto 15-min signal</h1><div class="status"><span class="dot" id="dot"></span><span id="stat">Connecting…</span></div></header>
-<nav class="tabs" role="tablist"><button data-t="BTC" role="tab">Bitcoin</button><button data-t="ETH" role="tab">Ethereum</button><button data-t="PAR" role="tab">Parlay</button></nav>
 
 <section id="assetView">
 <div class="px" id="px">—</div>
@@ -91,9 +90,19 @@ tr.sel td{font-weight:700}
   <div class="plan" id="sPlan"></div>
   <table id="sTab" style="margin-top:12px"></table>
   <div class="why" id="sTrig" style="font-size:14px"></div>
+  <div class="why" id="sZone" style="font-size:14px"></div>
   <div class="why" id="sSize" style="font-size:14px"></div>
   <div class="btns"><button class="pri" id="sIn">I'm in: track it</button></div>
   <div class="note">The page runs 800 simulated BTC paths from now until your exit time. Each one ends one of three ways: it hits your take-profit, hits your stop, or reaches the time stop and you sell at whatever the contract is worth. "EV" is the average result per contract after both fees (buying and selling) and half the spread. Right after you buy, <b>place a resting sell order at the take-profit price on Kalshi</b> so it fills without you watching. The stop has to be done by hand, so the page alerts you.</div>
+</div>
+
+<div class="card" id="zoneCard">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">Supply &amp; demand zones</h2>
+    <select id="zTF" style="width:auto;min-height:36px;padding:4px 10px;font-size:14px"><option value="1m">1m chart</option><option value="5m">5m chart</option><option value="15m">15m chart</option></select></div>
+  <div class="why" id="zRead" style="margin-top:8px"></div>
+  <div id="zChart" style="margin-top:10px"></div>
+  <table id="zTab" style="margin-top:10px"></table>
+  <div class="note">A <b style="color:var(--up)">demand</b> zone is the last candle before a strong move up; a <b style="color:var(--dn)">supply</b> zone is the last candle before a strong move down. Zones come from the 1m, 5m, 15m and 1h charts, and the higher timeframes count more. "Fresh" means price hasn't come back to it yet. A zone drops off once a candle closes through it. "Reach" is the chance price touches the zone before this window closes, at current volatility. Zones show where price has reacted before. They aren't part of the probability math, so treat them as a filter on the scalp plan, not a signal on their own.</div>
 </div>
 
 <div class="card hide" id="posCard" style="border-color:var(--acc)">
@@ -184,42 +193,6 @@ tr.sel td{font-weight:700}
 </div>
 </section>
 
-<section id="parView" class="hide">
-<div class="card">
-  <h2>Bitcoin × Ethereum, this window</h2>
-  <div class="row3" style="margin-top:0">
-    <div><div class="k">Time left</div><div class="v" id="pLeft">—</div></div>
-    <div><div class="k">Correlation</div><div class="v" id="pRho">—</div></div>
-    <div><div class="k">Legs ready</div><div class="v" id="pReady">—</div></div>
-  </div>
-  <div id="pLegs" style="margin-top:12px"></div>
-  <table id="combos" style="margin-top:10px"></table>
-  <div class="note">"Joint" accounts for BTC and ETH moving together, using the last hour of 1-minute returns. "If independent" is what you'd get by multiplying the two legs. Same-direction parlays are more likely than that product suggests; mixed ones are less likely. Targets come from each coin's tab.</div>
-</div>
-<div class="card">
-  <div class="grid3">
-    <div><label for="ps1">Bitcoin leg</label><select id="ps1"><option value="A">Above</option><option value="B">Below</option></select></div>
-    <div><label for="ps2">Ethereum leg</label><select id="ps2"><option value="A">Above</option><option value="B">Below</option></select></div>
-    <div><label for="ppx">Parlay ¢</label><input id="ppx" inputmode="numeric" placeholder="30"></div>
-  </div>
-  <div class="verdict nt" id="pVerdict" style="margin-top:14px">—</div>
-  <div class="why" id="pWhy"></div>
-  <div class="why" id="pSize"></div>
-  <div class="grid2" style="margin-top:12px">
-    <div><label for="pn">Contracts</label><input id="pn" inputmode="numeric"></div>
-    <div><label>&nbsp;</label><button class="pri" id="logP" style="width:100%">Log parlay</button></div>
-  </div>
-  <div class="note" id="pMsg"></div>
-</div>
-<div class="card"><h2>Parlay log</h2>
-  <div class="row3" style="margin-top:0">
-    <div><div class="k">Parlays</div><div class="big" id="pN">0</div></div>
-    <div><div class="k">Win rate</div><div class="big" id="pW">—</div></div>
-    <div><div class="k">Net P/L</div><div class="big" id="pP">$0.00</div></div>
-  </div>
-  <div id="pRecent" style="margin-top:10px"></div>
-</div>
-</section>
 
 <div class="card"><h2>Settings</h2>
   <div class="grid3">
@@ -244,7 +217,7 @@ tr.sel td{font-weight:700}
   </div>
   <div class="note" id="kNote">Risk per scalp sizes the trade so that getting stopped out costs about this share of your bankroll. A gap straight through the stop can cost more, so total cost is capped at 3× that amount. Auto-fill tries to read this window's target and prices straight from Kalshi; if your browser blocks it, type them by hand as before.</div>
   <h2 style="margin-top:16px">General</h2>
-  <div class="note">Alerts fire for Bitcoin, Ethereum and the parlay, whichever tab is open. A banner flashes and it beeps once sound is on. iPhone needs one tap each time you open the page. Alerts use the last prices you typed, so check Kalshi before buying.</div>
+  <div class="note">A banner flashes and it beeps once sound is on. iPhone needs one tap each time you open the page. Alerts use the last prices you typed, so check Kalshi before buying.</div>
   <div class="btns"><button id="cpy">Copy log (CSV)</button><button id="wipe">Clear log</button><span class="note" id="cpyMsg" style="margin:0;align-self:center"></span></div>
 </div>
 
@@ -255,10 +228,10 @@ tr.sel td{font-weight:700}
 const $=id=>document.getElementById(id);
 const BASE='https://api.exchange.coinbase.com/products/';
 const TF=[{k:'1m',g:60,w:.5},{k:'5m',g:300,w:1},{k:'15m',g:900,w:1.5},{k:'1h',g:3600,w:2}];
-const AS={BTC:{api:'BTC-USD',name:'Bitcoin',dsig:30},ETH:{api:'ETH-USD',name:'Ethereum',dsig:2}};
-const KS=['BTC','ETH'];
-const A={BTC:{price:null,c:{},tick:0},ETH:{price:null,c:{},tick:0}};
-const S={live:false,fail:0,manual:false,cur:'BTC',win:null,pxAt:{},alerted:{},M:{},hand:{}};
+const AS={BTC:{api:'BTC-USD',name:'Bitcoin',dsig:30}};
+const KS=['BTC'];
+const A={BTC:{price:null,c:{},tick:0}};
+const S={live:false,fail:0,manual:false,cur:'BTC',win:null,pxAt:{},alerted:{},M:{},hand:{},zAl:{}};
 const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const fmt=(n,d=2)=>n==null||isNaN(n)?'—':n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -270,7 +243,6 @@ const TH=()=>{const v=pnum($('th').value);return (v==null?4:Math.max(0,v))/100};
 const hm=t=>new Date(t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
 function ema(a,n){const k=2/(n+1);let e=a.slice(0,n).reduce((s,x)=>s+x,0)/n;for(let i=n;i<a.length;i++)e=a[i]*k+e*(1-k);return e}
 function Phi(x){const t=1/(1+.2316419*Math.abs(x));const d=.3989423*Math.exp(-x*x/2);const p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p}
-function bvn(a,b,r){r=clamp(r,-.995,.995);if(a<-8||b<-8)return 0;const lo=-8,hi=Math.min(a,8),n=240,h=(hi-lo)/n,s=Math.sqrt(1-r*r);let sum=0;for(let i=0;i<=n;i++){const x=lo+i*h;sum+=Math.exp(-x*x/2)/2.5066283*Phi((b-r*x)/s)*(i===0||i===n?1:i%2?4:2)}return sum*h/3}
 function win(){const now=Date.now();const s=Math.floor(now/900000)*900000;return{start:s,end:s+900000,left:(s+900000-now)/1000}}
 function trend(c,last){
   const cl=c.map(x=>x.c);if(last!=null)cl[cl.length-1]=last;
@@ -282,10 +254,6 @@ function trend(c,last){
   return{e9,e20,e50,px,sc,label:br?'Braided':sc>=.5?'Bullish':sc<=-.5?'Bearish':'Mixed'};
 }
 function sigma(k){const c=A[k].c['1m'];if(!c||c.length<20)return null;const r=c.slice(-61).map(x=>x.c);const d=[];for(let i=1;i<r.length;i++)d.push(r[i]-r[i-1]);const m=d.reduce((s,x)=>s+x,0)/d.length;return Math.sqrt(d.reduce((s,x)=>s+(x-m)**2,0)/(d.length-1))}
-function corr(){const a=A.BTC.c['1m'],b=A.ETH.c['1m'];if(!a||!b)return null;const mb=new Map(b.map(x=>[x.t,x.c]));const ra=[],rb=[];
-  for(let i=Math.max(1,a.length-61);i<a.length;i++){const b0=mb.get(a[i-1].t),b1=mb.get(a[i].t);if(b0&&b1){ra.push(Math.log(a[i].c/a[i-1].c));rb.push(Math.log(b1/b0))}}
-  if(ra.length<20)return null;const m=x=>x.reduce((s,v)=>s+v,0)/x.length,ma=m(ra),mb2=m(rb);let sab=0,saa=0,sbb=0;
-  for(let i=0;i<ra.length;i++){sab+=(ra[i]-ma)*(rb[i]-mb2);saa+=(ra[i]-ma)**2;sbb+=(rb[i]-mb2)**2}return saa&&sbb?sab/Math.sqrt(saa*sbb):null}
 async function getJSON(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
 async function loadC(k,tf){try{const d=await getJSON(`${BASE}${AS[k].api}/candles?granularity=${tf.g}`);if(Array.isArray(d)&&d.length)A[k].c[tf.k]=d.map(x=>({t:x[0]*1000,l:+x[1],h:+x[2],o:+x[3],c:+x[4]})).sort((a,b)=>a.t-b.t);if(tf.k==='1m')resolveLog(k)}catch(e){}}
 async function loadP(){try{const r=await Promise.all(KS.map(k=>getJSON(`${BASE}${AS[k].api}/ticker`)));
@@ -295,15 +263,13 @@ async function loadP(){try{const r=await Promise.all(KS.map(k=>getJSON(`${BASE}$
 /* ---------- inputs ---------- */
 const ik=(k,w)=>'btc15:'+k+':'+w.start;
 function getInp(k,w){try{return JSON.parse(st.get(ik(k,w))||'{}')}catch(e){return{}}}
-function fillInputs(){const w=win();if(S.cur==='PAR'){const p=getInp('PAR',w);$('ppx').value=p.p||'';return}
+function fillInputs(){const w=win();
   const v=getInp(S.cur,w);$('tgt').value=v.t||'';$('yes').value=v.y||'';$('no').value=v.n||'';
   $('tgt').placeholder=S.cur==='BTC'?'58848.05':'2150.25';
   $('mpx').value=st.get('btc15mpx'+S.cur)||'';$('msig').value=st.get('btc15msig'+S.cur)||AS[S.cur].dsig;
   if(S.manual)buildManual()}
 function saveInputs(){const w=win();st.set(ik(S.cur,w),JSON.stringify({t:$('tgt').value,y:$('yes').value,n:$('no').value}))}
 ['tgt','yes','no'].forEach(id=>$(id).addEventListener('input',()=>{if(id!=='tgt')S.pxAt[S.cur]=Date.now();saveInputs();tick()}));
-$('ppx').addEventListener('input',()=>{S.pxAt.PAR=Date.now();st.set(ik('PAR',win()),JSON.stringify({p:$('ppx').value}));tick()});
-['ps1','ps2'].forEach(id=>{const v=st.get('btc15'+id);if(v)$(id).value=v;$(id).onchange=()=>{st.set('btc15'+id,$(id).value);tick()}});
 $('mpx').addEventListener('input',()=>{st.set('btc15mpx'+S.cur,$('mpx').value);tick()});
 $('msig').addEventListener('input',()=>{st.set('btc15msig'+S.cur,$('msig').value);tick()});
 $('clr').onclick=()=>{['tgt','yes','no'].forEach(id=>$(id).value='');saveInputs();tick()};
@@ -343,11 +309,6 @@ function decide(m,w){const th=TH(),rows=[];let best=null;
   else{v='NO TRADE';c='nt';why=`Coin flip: ${P}% above.`}
   if(w.left<90&&Math.abs(m.d)<m.sig*.8)why+=' Settles soon and very close, so Coinbase and Kalshi\'s index may disagree.';
   return{v,c,why,best,rows}}
-function parlay(w){const b=S.M.BTC,e=S.M.ETH,rho=corr();const r=rho==null?.8:rho;
-  if(!b.ok||!e.ok)return{ready:false,rho};
-  const combos=[['A','A'],['A','B'],['B','A'],['B','B']].map(([s1,s2])=>{const a1=s1==='A'?b.z:-b.z,a2=s2==='A'?e.z:-e.z,rr=r*(s1===s2?1:-1);
-    const q1=s1==='A'?b.pUp:1-b.pUp,q2=s2==='A'?e.pUp:1-e.pUp;return{s1,s2,q:clamp(bvn(a1,a2,rr),.005,.995),ind:q1*q2}});
-  return{ready:true,rho,r,combos}}
 /* ---------- log ---------- */
 let LOG;try{LOG=JSON.parse(st.get('btc15log')||'{}')}catch(e){LOG={}}if(!LOG.w)LOG={w:{}};if(!LOG.p)LOG.p={};if(!LOG.s)LOG.s=[];
 for(const k of Object.keys(LOG.w))if(/^\d+$/.test(k)){LOG.w['BTC:'+k]=LOG.w[k];delete LOG.w[k]}
@@ -360,11 +321,9 @@ function resolveLog(k){const c=A[k].c['1m'];if(!c)return;let ch=false;
   if(ch){saveLog();renderLog()}}
 function trPL(t,res){if(res!=='A'&&res!=='B')return null;const w=t.s===res;return (w?(1-t.p):-t.p)*t.n-fee(t.p)*t.n}
 function scPL(t){return (t.x-t.p)*t.n-fee(t.p)*t.n-(t.x>0&&t.x<1?fee(t.x)*t.n:0)}
-function parRes(s){const a=LOG.w['BTC:'+s]?.res,b=LOG.w['ETH:'+s]?.res;if(!['A','B'].includes(a)||!['A','B'].includes(b))return null;return [a,b]}
-function parPL(t,s){const r=parRes(s);if(!r)return null;const w=t.s1===r[0]&&t.s2===r[1];return (w?(1-t.p):-t.p)*t.n-fee(t.p)*t.n}
 function setStats(ids,n,wn,pl){$(ids[0]).textContent=n;$(ids[1]).textContent=n?Math.round(wn/n*100)+'%':'—';$(ids[2]).textContent=(pl<0?'−':'')+'$'+fmt(Math.abs(pl));$(ids[2]).style.color=pl>0?'var(--up)':pl<0?'var(--dn)':''}
 function renderLog(){
-  const k=S.cur==='PAR'?'BTC':S.cur;$('logH').textContent=AS[k].name+' results log';
+  const k='BTC';$('logH').textContent=AS[k].name+' results log';
   const ws=Object.entries(LOG.w).filter(([key,r])=>key.startsWith(k+':')&&r.t!=null).map(([key,r])=>[+key.split(':')[1],r]).sort((a,b)=>b[0]-a[0]);
   let n=0,wn=0,pl=0;for(const [,r] of ws)for(const t of r.tr){const x=trPL(t,r.res);if(x==null)continue;n++;if(x>0)wn++;pl+=x}
   setStats(['sN','sW','sP'],n,wn,pl);
@@ -382,23 +341,14 @@ function renderLog(){
     const trs=r.tr.map(t=>{const x=trPL(t,r.res);return `${t.n}× ${t.s==='A'?'Above':'Below'} @${Math.round(t.p*100)}¢${x==null?'':` → ${x>=0?'+':'−'}$${fmt(Math.abs(x))}`}`}).join(', ');
     return `<div class="logrow"><div>${hm(s)} · $${fmt(r.t,d)}${r.end?` → $${fmt(r.end,d)}`:''}<small>${cps||'no checkpoints'}${trs?'<br>'+trs:''}</small></div><button class="res ${r.res==='A'||r.res==='B'?r.res:''}" data-k="${k}:${s}">${r.res==='A'?'Above':r.res==='B'?'Below':'Pending'}</button></div>`}).join(''):'<div class="note" style="margin:0">Nothing yet. Each window with a target is logged automatically.</div>';
   document.querySelectorAll('#recent .res').forEach(b=>b.onclick=()=>{const r=LOG.w[b.dataset.k];r.res=r.res==='A'?'B':r.res==='B'?null:'A';saveLog();renderLog()});
-  const ps=Object.entries(LOG.p).map(([s,a])=>[+s,a]).sort((a,b)=>b[0]-a[0]);let pn=0,pw=0,ppl=0;
-  for(const [s,a] of ps)for(const t of a){const x=parPL(t,s);if(x==null)continue;pn++;if(x>0)pw++;ppl+=x}
-  setStats(['pN','pW','pP'],pn,pw,ppl);
-  const L={A:'Above',B:'Below'};
-  $('pRecent').innerHTML=ps.length?ps.slice(0,12).map(([s,a])=>{const r=parRes(s);return a.map(t=>{const x=parPL(t,s);return `<div class="logrow"><div>${hm(s)} · BTC ${L[t.s1]} + ETH ${L[t.s2]}<small>${t.n}× @${Math.round(t.p*100)}¢ · model ${t.q!=null?Math.round(t.q*100)+'%':'—'}${r?` · settled BTC ${L[r[0]]}, ETH ${L[r[1]]}`:' · pending'}</small></div><span class="${x==null?'':x>=0?'pos':'neg'}">${x==null?'—':(x>=0?'+':'−')+'$'+fmt(Math.abs(x))}</span></div>`}).join('')}).join(''):'<div class="note" style="margin:0">No parlays logged yet. Each leg settles from that coin\'s log; correct a leg there if Kalshi settled differently.</div>'}
+}
 $('logT').onclick=()=>{const p=pnum($('tpx').value),n=pnum($('tn').value),w=win();if(!p||!n||p<1||p>99){$('logMsg').textContent='Enter a price (1–99¢) and contracts.';return}
   const m=S.M[S.cur],sd=$('tside').value,q=m&&m.ok?+(sd==='A'?m.pUp:1-m.pUp).toFixed(3):null;
   const r=rec(S.cur,w.start);if(r.t==null)r.t=pnum($('tgt').value);r.tr.push({s:sd,p:p/100,n:Math.round(n),q,ts:Date.now()});saveLog();renderLog();$('logMsg').textContent='Logged ✓';setTimeout(()=>$('logMsg').textContent='',2500)};
-$('logP').onclick=()=>{const p=pnum($('ppx').value),n=pnum($('pn').value),w=win();if(!p||!n||p<1||p>99){$('pMsg').textContent='Enter the parlay price (1–99¢) and contracts.';return}
-  const P=parlay(w),c=P.ready?P.combos.find(x=>x.s1===$('ps1').value&&x.s2===$('ps2').value):null;
-  (LOG.p[w.start]||(LOG.p[w.start]=[])).push({s1:$('ps1').value,s2:$('ps2').value,p:p/100,n:Math.round(n),q:c?+c.q.toFixed(3):null,ts:Date.now()});
-  KS.forEach(k=>{const r=rec(k,w.start);if(r.t==null&&S.M[k].tgt)r.t=S.M[k].tgt});saveLog();renderLog();$('pMsg').textContent='Logged ✓'};
 $('cpy').onclick=async()=>{const rows=[['type','window_utc','asset','target','end','result','p10','p5','p2','side','price','contracts','model_q','pl']];
   for(const [key,r] of Object.entries(LOG.w).sort((a,b)=>+a[0].split(':')[1]-+b[0].split(':')[1])){if(r.t==null)continue;const [k,s]=key.split(':');
     const base=['single',new Date(+s).toISOString(),k,r.t,r.end??'',r.res??'',r.cp[600]??'',r.cp[300]??'',r.cp[120]??''];
     if(!r.tr.length)rows.push(base.concat(['','','','','']));for(const t of r.tr){const x=trPL(t,r.res);rows.push(base.concat([t.s,t.p,t.n,t.q??'',x==null?'':x.toFixed(2)]))}}
-  for(const [s,a] of Object.entries(LOG.p))for(const t of a){const x=parPL(t,s),r=parRes(s);rows.push(['parlay',new Date(+s).toISOString(),'BTC+ETH','','',r?r.join('+'):'','','','',t.s1+'+'+t.s2,t.p,t.n,t.q??'',x==null?'':x.toFixed(2)])}
   for(const t of LOG.s||[])rows.push(['scalp',new Date(t.ws).toISOString(),t.k,'','',t.x,'','','',t.side,t.p,t.n,t.ev??'',scPL(t).toFixed(2)]);
   try{await navigator.clipboard.writeText(rows.map(r=>r.join(',')).join('\n'));$('cpyMsg').textContent='Copied ✓'}catch(e){$('cpyMsg').textContent='Copy blocked'}setTimeout(()=>$('cpyMsg').textContent='',2500)};
 let wipeArm=0;$('wipe').onclick=()=>{if(Date.now()-wipeArm<3000){LOG={w:{},p:{},s:[]};saveLog();renderLog();$('wipe').textContent='Clear log'}else{wipeArm=Date.now();$('wipe').textContent='Tap again to clear';setTimeout(()=>$('wipe').textContent='Clear log',3000)}};
@@ -447,7 +397,7 @@ const SC_left=()=>win().left;
 function scalpSize(p,sl,c){const br=pnum($('bank').value);if(!br)return null;const lossPer=p-sl+.01+feeX(p)+feeX(sl),risk=br*c.rk;
   let n=Math.floor(risk/lossPer);const capN=Math.floor(3*risk/(p+feeX(p)));const capped=n>capN;n=Math.min(n,capN);return{n,risk:n*lossPer,cost:n*(p+feeX(p)),capped,br}}
 function renderScalp(k,w){
-  const m=S.M[k],V=$('sV'),Y=$('sWhy');$('sTab').innerHTML='';$('sTrig').textContent='';$('sSize').textContent='';$('sPlan').innerHTML='';$('sIn').classList.add('hide');
+  const m=S.M[k],V=$('sV'),Y=$('sWhy');$('sTab').innerHTML='';$('sTrig').textContent='';$('sSize').textContent='';$('sPlan').innerHTML='';$('sIn').classList.add('hide');S.scalpPick=null;
   if(!m.ok){V.textContent='Enter target';V.className='verdict nt';Y.textContent='Needs this window\'s target to plan a scalp.';return}
   const now=Date.now(),key=k+':'+w.start;
   if(!SC.res[key]||now-(SC.at[key]||0)>3000){SC.res[key]=sim(m,w);SC.at[key]=now}
@@ -473,11 +423,82 @@ function renderScalp(k,w){
     if(ta&&tb)$('sTrig').innerHTML=`Right now, take-profit ≈ ${AS[k].name} at <b>$${fmt(ta,d)}</b>, stop ≈ <b>$${fmt(tb,d)}</b>. Out by ${hm(R.exitAt)} (${c.ex} min left) whatever happens. As time passes, a smaller move gets you to the take-profit if the price stays on your side.`;
     const z=scalpSize(p,sl,c);
     $('sSize').innerHTML=z?`<b>${z.n} contract${z.n===1?'':'s'}</b>: cost $${fmt(z.cost)}, about $${fmt(z.risk)} lost if stopped (${fmt(z.risk/z.br*100,1)}% of bankroll)${z.capped?', capped at 3× your risk':''}.`:'Enter your bankroll in Settings for a contract count.';
-    S.scalpPick={k,side:pick.side,p,tp,sl,n:z?z.n:null,exitAt:R.exitAt,K:m.tgt,end:w.end,ev:e?e.ev:null};$('sIn').classList.remove('hide')}
+    S.scalpPick={k,side:pick.side,p,tp,sl,n:z?z.n:null,exitAt:R.exitAt,K:m.tgt,end:w.end,ev:e?e.ev:null,ta,tb};$('sIn').classList.remove('hide')}
   else S.scalpPick=null;
   $('sTab').innerHTML='<tr><td><b>Side</b></td><td><b>Fair</b></td><td><b>Price</b></td><td><b>TP / stop / time</b></td><td><b>EV</b></td></tr>'+rows.map(s=>{const a=s.at;
     return `<tr class="${pick&&pick.side===s.side?'sel':''}"><td>${L[s.side]}</td><td>${cs(s.fair)}</td><td>${s.ask!=null?cs(s.ask):s.lim?'≤'+s.lim+'¢':'—'}</td><td>${a?`${Math.round(a.pTP*100)} / ${Math.round(a.pSL*100)} / ${Math.round(a.pT*100)}%`:'—'}</td><td class="${a?(a.ev>=0?'pos':'neg'):''}">${a?(a.ev>=0?'+':'−')+fmt(Math.abs(a.ev*100),1)+'¢':'—'}</td></tr>`}).join('');
   if(good&&S.alerted['S'+k]!==good.side){S.alerted['S'+k]=good.side;showAlert(good.side==='A',`${AS[k].name} SCALP ${L[good.side].toUpperCase()}`,`Buy ≤ ${cs(good.ask)}, sell limit ${cs(Math.min(.97,r2(good.ask*c.tpx)))}, stop ${cs(Math.max(.01,r2(good.ask*(1-c.sl))))} · confirm on Kalshi`)}
+}
+/* ---------- supply & demand zones ---------- */
+const ZTF={'1m':1,'5m':1.6,'15m':2.4,'1h':3.5};
+function findZones(c,tf){const out=[],n=c?c.length:0;if(n<40)return out;
+  const rng=c.map(x=>x.h-x.l),atrAt=i=>{let s=0,k=0;for(let j=Math.max(0,i-20);j<i;j++){s+=rng[j];k++}return k?s/k:rng[i]};
+  for(let i=20;i<=n-3;i++){const b=c[i],a=atrAt(i);if(!a||b.h-b.l>1.3*a)continue;
+    for(const dir of [1,-1]){let body=0,ok=false,k;
+      for(k=1;k<=3&&i+k<=n-2;k++){const x=c[i+k];if((x.c-x.o)*dir<=0)break;body+=Math.abs(x.c-x.o);
+        const mv=dir>0?x.c-b.h:b.l-x.c;if(body>=1.6*a&&mv>=.8*a){ok=true;break}}
+      if(!ok)continue;const e=i+k;
+      let lo,hi;if(dir>0){lo=Math.min(b.l,c[i+1].l);hi=Math.max(b.o,b.c);if(hi-lo<.25*a)hi=b.h}else{hi=Math.max(b.h,c[i+1].h);lo=Math.min(b.o,b.c);if(hi-lo<.25*a)lo=b.l}
+      let touch=0,inside=false,broken=false;
+      for(let j=e+1;j<n;j++){const x=c[j],closed=j<n-1;
+        if(closed&&(dir>0?x.c<lo:x.c>hi)){broken=true;break}
+        const hit=dir>0?x.l<=hi:x.h>=lo;if(hit&&!inside)touch++;inside=hit}
+      if(broken||touch>2)continue;
+      out.push({tf,type:dir>0?'D':'S',lo,hi,str:body/a,touch,t:b.t,w:ZTF[tf]})}}
+  /* overlapping zones of the same kind: keep the stronger */
+  out.sort((x,y)=>y.str-x.str);const keep=[];for(const z of out)if(!keep.some(q=>q.type===z.type&&q.lo<=z.hi&&z.lo<=q.hi))keep.push(z);return keep}
+function allZones(k){const a=A[k],key=TF.map(t=>(a.c[t.k]||[]).length+':'+((a.c[t.k]||[]).slice(-2)[0]||{}).t).join('|');
+  if(SZ.key!==key){SZ.key=key;SZ.list=TF.flatMap(t=>findZones(a.c[t.k],t.k))}
+  /* live price can break a zone before the candle closes; hide those */
+  const p=a.price;return SZ.list.filter(z=>!(p&&(z.type==='D'?p<z.lo-.25*(z.hi-z.lo):p>z.hi+.25*(z.hi-z.lo))))}
+const SZ={key:'',list:[]};
+{const v=st.get('btc15zTF');if(v)$('zTF').value=v;$('zTF').onchange=()=>{st.set('btc15zTF',$('zTF').value);tick()}}
+function zoneInfo(k,w){const m=S.M[k];if(!m.price||!m.sig)return null;const P=m.price,tl=Math.max(w.left/60,.25),sd=m.sig*Math.sqrt(tl),wide=m.sig*Math.sqrt(15);
+  const zs=allZones(k).map(z=>{const d=P>z.hi?P-z.hi:P<z.lo?z.lo-P:0;return{...z,d,inside:d===0,reach:d===0?1:Math.min(1,2*(1-Phi(d/sd))),side:z.lo>P?'above':z.hi<P?'below':'at'}})
+    .filter(z=>z.d<=4*wide).sort((a,b)=>b.reach*b.w*(b.touch?1:1.3)*Math.min(b.str,4)-a.reach*a.w*(a.touch?1:1.3)*Math.min(a.str,4));
+  return{P,zs,sd}}
+function zoneRead(k,w,I){const m=S.M[k],d=dp(k),$f=x=>'$'+fmt(x,d),tag=z=>`${z.touch?'':'fresh '}${z.tf} ${z.type==='D'?'demand':'supply'} (${$f(z.lo)}–${$f(z.hi)})`;
+  const msgs=[],rel=I.zs.filter(z=>z.reach>=.15&&(z.tf!=='1m'||!z.touch));
+  const inside=rel.filter(z=>z.inside).sort((a,b)=>b.w-a.w)[0];
+  if(inside)msgs.push(`Price is inside ${tag(inside)}. Buyers or sellers defended this level before, which ${inside.type==='D'?'leans Above':'leans Below'}.`);
+  const supA=rel.filter(z=>z.type==='S'&&z.side==='above').sort((a,b)=>a.d-b.d)[0],demB=rel.filter(z=>z.type==='D'&&z.side==='below').sort((a,b)=>a.d-b.d)[0];
+  const pk=S.scalpPick;let warn=null,good=null;
+  if(pk&&pk.ta&&pk.tb){const up=pk.side==='A',lo=Math.min(I.P,pk.ta),hi=Math.max(I.P,pk.ta),slo=Math.min(I.P,pk.tb),shi=Math.max(I.P,pk.tb);
+    const block=rel.filter(z=>z.type===(up?'S':'D')&&!z.inside&&z.hi>lo&&z.lo<hi).sort((a,b)=>a.d-b.d)[0];
+    const cush=rel.filter(z=>z.type===(up?'D':'S')&&!z.inside&&z.hi>slo&&z.lo<shi).sort((a,b)=>b.w-a.w)[0];
+    if(block)warn=`${tag(block)} sits between price and your take-profit trigger (${$f(pk.ta)}). Price may stall there, so consider a lower take-profit (1.2×) or skip.`;
+    if(cush)good=`${tag(cush)} sits between price and your stop trigger (${$f(pk.tb)}), which gives you a cushion.`}
+  else{if(supA)msgs.push(`Nearest supply above: ${tag(supA)}, ${Math.round(supA.reach*100)}% reach.`);if(demB)msgs.push(`Nearest demand below: ${tag(demB)}, ${Math.round(demB.reach*100)}% reach.`)}
+  if(m.tgt){const tz=rel.find(z=>m.tgt>=z.lo&&m.tgt<=z.hi);if(tz)msgs.push(`The Kalshi target sits inside ${tag(tz)}, so expect price to react around it and chop is more likely.`)}
+  return{warn,good,msgs}}
+function zoneSVG(k,w,I){const tf=$('zTF').value,c=(A[k].c[tf]||[]).slice(-60),m=S.M[k];if(c.length<10)return'<div class="note" style="margin:0">Loading candles…</div>';
+  const W=360,H=230,padR=58,padT=8,padB=8,cw=(W-padR)/c.length;
+  let lo=Math.min(...c.map(x=>x.l)),hi=Math.max(...c.map(x=>x.h));if(m.tgt){lo=Math.min(lo,m.tgt);hi=Math.max(hi,m.tgt)}
+  const zs=I.zs.slice(0,8);for(const z of zs){if(z.hi>=lo-(hi-lo)*.35&&z.lo<=hi+(hi-lo)*.35){lo=Math.min(lo,z.lo);hi=Math.max(hi,z.hi)}}
+  const pad=(hi-lo)*.04||1;lo-=pad;hi+=pad;const y=v=>padT+(hi-v)/(hi-lo)*(H-padT-padB),d=dp(k),t0=c[0].t;
+  let g='';
+  for(const z of zs){if(z.hi<lo||z.lo>hi)continue;const x0=z.t<t0?0:Math.max(0,c.findIndex(x=>x.t>=z.t))*cw,y1=y(Math.min(z.hi,hi)),y2=y(Math.max(z.lo,lo));
+    g+=`<rect x="${x0}" y="${y1}" width="${W-padR-x0}" height="${Math.max(2,y2-y1)}" style="fill:var(--${z.type==='D'?'up':'dn'});opacity:${z.touch?.12:.22}"${z.touch?' stroke-dasharray="3 3"':''} stroke="var(--${z.type==='D'?'up':'dn'})" stroke-opacity=".5"/>`;
+    g+=`<text x="${W-padR-3}" y="${(y1+y2)/2+4}" text-anchor="end" font-size="10" style="fill:var(--${z.type==='D'?'up':'dn'})" font-weight="600">${z.tf}</text>`}
+  const ws=c.findIndex(x=>x.t>=w.start);if(ws>0)g+=`<line x1="${ws*cw}" x2="${ws*cw}" y1="0" y2="${H}" style="stroke:var(--mute)" stroke-dasharray="2 4"/>`;
+  c.forEach((x,i)=>{const up=x.c>=x.o,col=up?'var(--up)':'var(--dn)',cx=i*cw+cw/2;
+    g+=`<line x1="${cx}" x2="${cx}" y1="${y(x.h)}" y2="${y(x.l)}" style="stroke:${col}"/><rect x="${i*cw+cw*.18}" width="${cw*.64}" y="${y(Math.max(x.o,x.c))}" height="${Math.max(1,Math.abs(y(x.o)-y(x.c)))}" style="fill:${col}"/>`});
+  const line=(v,col,lab,dash)=>{if(v==null||v<lo||v>hi)return'';const yy=y(v);return `<line x1="0" x2="${W-padR}" y1="${yy}" y2="${yy}" style="stroke:${col}" stroke-width="1.2"${dash?` stroke-dasharray="${dash}"`:''}/><text x="${W-padR+3}" y="${yy+4}" font-size="10" style="fill:${col}" font-weight="600">${lab}</text>`};
+  const pk=S.scalpPick;
+  if(pk&&pk.ta)g+=line(pk.ta,'var(--up)','TP','2 3')+line(pk.tb,'var(--dn)','Stop','2 3');
+  g+=line(m.tgt,'var(--acc)','Target','5 3')+line(m.price,'var(--ink)',fmt(m.price,d).replace(/,/g,''),null);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${tf} candles with supply and demand zones" style="display:block">${g}</svg>`}
+function renderZones(w){const k='BTC',I=zoneInfo(k,w);
+  if(!I){$('zRead').textContent='Waiting for price data.';$('zChart').innerHTML='';$('zTab').innerHTML='';$('sZone').textContent='';return}
+  const R=zoneRead(k,w,I),d=dp(k);
+  const lines=[R.warn&&`<span class="neg">⚠ ${R.warn}</span>`,R.good&&`<span class="pos">✓ ${R.good}</span>`,...R.msgs].filter(Boolean);
+  $('zRead').innerHTML=lines.length?lines.join('<br>'):'No strong zone within reach this window. Price is in open space.';
+  $('sZone').innerHTML=R.warn?`<span class="neg">⚠ Zone check: ${R.warn}</span>`:R.good?`<span class="pos">✓ Zone check: ${R.good}</span>`:'';
+  $('zChart').innerHTML=zoneSVG(k,w,I);
+  const zs=I.zs.slice(0,8).sort((a,b)=>b.hi-a.hi);
+  $('zTab').innerHTML=zs.length?'<tr><td><b>Zone</b></td><td><b>Range</b></td><td><b>Away</b></td><td><b>Reach</b></td></tr>'+zs.map(z=>`<tr><td><b style="color:var(--${z.type==='D'?'up':'dn'})">${z.tf} ${z.type==='D'?'Demand':'Supply'}</b><br><small class="sub">${z.touch?`tested ${z.touch}×`:'fresh'} · ${fmt(z.str,1)}× move</small></td><td>$${fmt(z.lo,d)}<br>$${fmt(z.hi,d)}</td><td>${z.inside?'inside':(z.side==='above'?'+':'−')+'$'+fmt(z.d,d)}</td><td>${Math.round(z.reach*100)}%</td></tr>`).join(''):'';
+  /* alert when price taps a fresh 5m+ zone */
+  for(const z of I.zs)if(z.inside&&!z.touch&&z.tf!=='1m'){const id='Z'+z.tf+z.t+z.type;if(!S.zAl[id]){S.zAl[id]=1;showAlert(z.type==='D',`Price tapping fresh ${z.tf} ${z.type==='D'?'demand':'supply'}`,`$${fmt(z.lo,d)}–$${fmt(z.hi,d)} · ${z.type==='D'?'buyers stepped in here before':'sellers stepped in here before'}`)}}
 }
 /* ---------- open position ---------- */
 let POS=null;try{POS=JSON.parse(st.get('btc15pos')||'null')}catch(e){}
@@ -507,7 +528,7 @@ function renderPos(){const card=$('posCard');if(!POS){card.classList.add('hide')
   if(st2!=='hold'&&document.activeElement!==$('posX')&&$('posX').value==='')$('posX').value=Math.round((st2==='tp'?POS.tp:bid)*100);
 }
 /* ---------- Kalshi auto prices (best effort; browsers may block it) ---------- */
-const KSER={BTC:'KXBTC15M',ETH:'KXETH15M'};const KA={ok:null,at:0,msg:''};
+const KSER={BTC:'KXBTC15M'};const KA={ok:null,at:0,msg:''};
 const kc=(m,f)=>{const d=m[f+'_dollars'];if(d!=null&&d!=='')return Math.round(parseFloat(d)*100);const v=m[f];return v==null?null:+v};
 async function kalshiPull(){if($('sau').value!=='1'||KA.ok===false)return;const w=win();
   try{for(const k of KS){const d=await getJSON(`https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=${KSER[k]}&status=open&limit=20`);
@@ -516,7 +537,7 @@ async function kalshiPull(){if($('sau').value!=='1'||KA.ok===false)return;const 
       const ya=kc(mk,'yes_ask'),na=kc(mk,'no_ask'),tg=mk.floor_strike!=null?+mk.floor_strike:null;
       const nv={t:v.t||(tg?String(tg):''),y:fresh?v.y:(ya>0&&ya<100?String(ya):v.y||''),n:fresh?v.n:(na>0&&na<100?String(na):v.n||'')};
       st.set(ik(k,w),JSON.stringify(nv));if(!fresh)S.pxAt[k]=Date.now()}
-    KA.ok=true;KA.msg='Kalshi auto-fill: live ✓';if(S.cur!=='PAR'&&!['tgt','yes','no'].includes(document.activeElement?.id))fillInputs()}
+    KA.ok=true;KA.msg='Kalshi auto-fill: live ✓';if(!['tgt','yes','no'].includes(document.activeElement?.id))fillInputs()}
   catch(e){KA.ok=false;KA.msg='Kalshi auto-fill is blocked in this browser, so type prices by hand.'}
   tick()}
 ['yes','no'].forEach(id=>$(id).addEventListener('input',()=>{S.hand[S.cur]=Date.now()}));
@@ -532,15 +553,12 @@ function tick(){
     const D=m.D=decide(m,w);
     if(D.best&&D.best.e>=TH()&&/up|dn/.test(D.c)&&S.alerted[k]!==D.best.s){S.alerted[k]=D.best.s;const mx=maxPrice(D.best.q),ag=ageOf(k);
       showAlert(D.best.s==='ABOVE',`${AS[k].name} ${D.best.s} +${Math.round(D.best.e*100)}¢ edge`,`Buy ≤ ${mx}¢ · ${Math.floor(w.left/60)}m left · confirm on Kalshi (you typed ${Math.round(D.best.p*100)}¢${ag>60?' a while ago':''})`)}}
-  const P=S.P=parlay(w);
-  if(P.ready){const pp=pnum(getInp('PAR',w).p),c=P.combos.find(x=>x.s1===$('ps1').value&&x.s2===$('ps2').value);
-    if(pp&&c){const p=pp/100,e=c.q-p-fee(p);if(e>=TH()&&S.alerted.PAR!==c.s1+c.s2){S.alerted.PAR=c.s1+c.s2;showAlert(true,`Parlay +${Math.round(e*100)}¢ edge`,`BTC ${c.s1==='A'?'Above':'Below'} + ETH ${c.s2==='A'?'Above':'Below'} · buy ≤ ${maxPrice(c.q)}¢ · confirm on Kalshi`)}}}
-  // status
+
   const live=S.live&&KS.every(k=>Date.now()-A[k].tick<15000);
   $('dot').className='dot '+(S.manual?'off':live?'on':'');
   $('stat').textContent=S.manual?'Manual mode':S.live?(live?'Live':'Stale'):'Connecting…';
   const mm=Math.floor(w.left/60),ss=Math.floor(w.left%60),cd=`${mm}:${String(ss).padStart(2,'0')}`;
-  if(S.cur==='PAR')renderPar(w,cd);else{renderAsset(w,cd);renderScalp(S.cur,w)}
+  renderAsset(w,cd);renderScalp(S.cur,w);renderZones(w)
   renderPos();
 }
 function setBar(p){const a=Math.round(p*100);$('pa').style.width=a+'%';$('pb').style.width=(100-a)+'%';$('pa').textContent=a>=12?`Above ${a}%`:'';$('pb').textContent=100-a>=12?`Below ${100-a}%`:''}
@@ -577,29 +595,7 @@ function renderAsset(w,cd){
     else so.textContent='No positive edge after fees, so size is zero.'}
   else so.textContent=D.rows.length?'No positive edge after fees, so size is zero.':'Enter prices to size a trade.';
 }
-function renderPar(w,cd){
-  const P=S.P,L={A:'Above',B:'Below'};$('pLeft').textContent=cd;
-  $('pRho').textContent=P.rho==null?'≈0.80*':P.rho.toFixed(2);
-  const rd=KS.filter(k=>S.M[k].ok).length;$('pReady').textContent=rd+' / 2';
-  $('pLegs').innerHTML=KS.map(k=>{const m=S.M[k],d=dp(k);return `<div class="leg"><span>${AS[k].name}</span><span>${m.ok?`$${fmt(m.price,d)} vs $${fmt(m.tgt,d)} · <b style="color:${m.pUp>=.5?'var(--up)':'var(--dn)'}">${Math.round(m.pUp*100)}% above</b>`:'<span class="neg">Enter target on its tab</span>'}</span></div>`}).join('');
-  const V=$('pVerdict'),Y=$('pWhy'),Z=$('pSize');
-  if(!P.ready){$('combos').innerHTML='';V.textContent='Need both targets';V.className='verdict nt';Y.textContent='Open the Bitcoin and Ethereum tabs and enter this window\'s targets.';Z.textContent='';return}
-  const s1=$('ps1').value,s2=$('ps2').value;
-  $('combos').innerHTML='<tr><td><b>BTC + ETH</b></td><td><b>Joint</b></td><td><b>If indep.</b></td><td><b>Max ¢</b></td></tr>'+P.combos.map(c=>`<tr class="${c.s1===s1&&c.s2===s2?'sel':''}"><td>${L[c.s1]} + ${L[c.s2]}</td><td>${Math.round(c.q*100)}%</td><td>${Math.round(c.ind*100)}%</td><td>${maxPrice(c.q)??'none'}</td></tr>`).join('');
-  const c=P.combos.find(x=>x.s1===s1&&x.s2===s2),pp=pnum($('ppx').value);
-  if(!pp){V.textContent=`Fair ${Math.round(c.q*100)}¢`;V.className='verdict nt';Y.textContent=`Worth buying at ${maxPrice(c.q)??'no'}¢ or less. Enter Kalshi's parlay price to check.`;Z.textContent='';return}
-  const p=pp/100,e=c.q-p-fee(p),ag=ageOf('PAR');
-  if(e>=TH()){V.textContent='BUY PARLAY';V.className='verdict up';Y.textContent=`+${Math.round(e*100)}¢ edge after fees: fair ${Math.round(c.q*100)}¢ vs ${pp}¢ + ${Math.round(fee(p)*100)}¢ fee.`}
-  else{V.textContent='NO TRADE';V.className='verdict nt';Y.textContent=`Fair ${Math.round(c.q*100)}¢ vs ${pp}¢ + ${Math.round(fee(p)*100)}¢ fee = ${e>=0?'+':'−'}${Math.abs(Math.round(e*100))}¢. Needs ${Math.round(TH()*100)}¢.`}
-  if(ag>60)Y.textContent+=' Your price is over a minute old, so recheck Kalshi.';
-  const kk=e>0?kelly(c.q,p):null;
-  if(kk&&kk.n!=null){Z.innerHTML=`<b>${kk.n} contract${kk.n===1?'':'s'} at ≤ ${pp}¢</b>, risk $${fmt(kk.n*kk.pe)}${kk.capped?' (capped at max %)':''}.`;if(document.activeElement!==$('pn'))$('pn').value=kk.n}
-  else Z.textContent=e>0?'Enter your bankroll in Settings for a contract count.':'';
-}
-function setTab(t){S.cur=t;st.set('btc15tab',t);document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
-  $('assetView').classList.toggle('hide',t==='PAR');$('parView').classList.toggle('hide',t!=='PAR');fillInputs();renderLog();tick()}
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
-S.win=win().start;setTab(['BTC','ETH','PAR'].includes(st.get('btc15tab'))?st.get('btc15tab'):'BTC');
+S.win=win().start;S.cur='BTC';fillInputs();renderLog();
 async function boot(){await loadP();if(S.manual)return;await Promise.all(KS.flatMap(k=>TF.map(tf=>loadC(k,tf))));tick()}
 boot();
 setInterval(()=>{if(!S.manual)loadP()},3000);
