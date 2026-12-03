@@ -76,6 +76,14 @@ tr.sel td{font-weight:700}
 .plan .v{font-size:20px}
 .track{position:relative;height:14px;border-radius:7px;background:var(--line);margin-top:14px;overflow:hidden}
 .tz{position:absolute;top:0;bottom:0}.tz.sl{left:0;background:var(--dn);opacity:.55}.tz.tp{right:0;background:var(--up);opacity:.55}
+.zctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.zctl button{min-height:32px;padding:0 10px;font-size:13px;border-radius:8px}
+.zctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.zctl .sep{width:1px;height:20px;background:var(--line);margin:0 2px}
+#zChart{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:crosshair}
+.lv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.lv>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.lv .v{font-size:18px}.lv small{display:block;color:var(--mute);font-size:12px;line-height:1.35}
 .tm{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:var(--ink);border-radius:2px;transition:left .4s}
 </style></head><body>
 <div id="alert" role="alert"></div>
@@ -110,7 +118,13 @@ tr.sel td{font-weight:700}
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">Supply &amp; demand zones</h2>
     <select id="zTF" style="width:auto;min-height:36px;padding:4px 10px;font-size:14px"><option value="1m">1m chart</option><option value="5m">5m chart</option><option value="15m">15m chart</option></select></div>
   <div class="why" id="zRead" style="margin-top:8px"></div>
-  <div id="zChart" style="margin-top:10px"></div>
+  <div class="zctl" id="zCtl">
+    <span class="k">Candles</span><button data-zn="30">30</button><button data-zn="60">60</button><button data-zn="90">90</button>
+    <span class="sep"></span><button data-zt="zones">Zones</button><button data-zt="cone">Range</button><button data-zt="lv">Trade levels</button>
+  </div>
+  <div id="zChart" style="margin-top:8px"></div>
+  <div class="sub" style="font-size:12px;margin-top:4px">Touch and drag on the chart to read any price: distance from now and the chance price reaches it before the window closes.</div>
+  <div class="lv" id="zLv"></div>
   <table id="zTab" style="margin-top:10px"></table>
   <div class="note">A <b style="color:var(--up)">demand</b> zone is the last candle before a strong move up; a <b style="color:var(--dn)">supply</b> zone is the last candle before a strong move down. Zones come from the 1m, 5m, 15m and 1h charts, and the higher timeframes count more. "Fresh" means price hasn't come back to it yet. A zone drops off once a candle closes through it. "Reach" is the chance price touches the zone before this window closes, at current volatility. Zones show where price has reacted before. They aren't part of the probability math, so treat them as a filter on the scalp plan, not a signal on their own.</div>
 </div>
@@ -474,30 +488,96 @@ function zoneRead(k,w,I){const m=S.M[k],d=dp(k),$f=x=>'$'+fmt(x,d),tag=z=>`${z.t
   else{if(supA)msgs.push(`Nearest supply above: ${tag(supA)}, ${Math.round(supA.reach*100)}% reach.`);if(demB)msgs.push(`Nearest demand below: ${tag(demB)}, ${Math.round(demB.reach*100)}% reach.`)}
   if(m.tgt){const tz=rel.find(z=>m.tgt>=z.lo&&m.tgt<=z.hi);if(tz)msgs.push(`The Kalshi target sits inside ${tag(tz)}, so expect price to react around it and chop is more likely.`)}
   return{warn,good,msgs}}
-function zoneSVG(k,w,I){const tf=$('zTF').value,c=(A[k].c[tf]||[]).slice(-60),m=S.M[k];if(c.length<10)return'<div class="note" style="margin:0">Loading candles…</div>';
-  const W=360,H=230,padR=58,padT=8,padB=8,cw=(W-padR)/c.length;
-  let lo=Math.min(...c.map(x=>x.l)),hi=Math.max(...c.map(x=>x.h));if(m.tgt){lo=Math.min(lo,m.tgt);hi=Math.max(hi,m.tgt)}
-  const zs=I.zs.slice(0,8);for(const z of zs){if(z.hi>=lo-(hi-lo)*.35&&z.lo<=hi+(hi-lo)*.35){lo=Math.min(lo,z.lo);hi=Math.max(hi,z.hi)}}
-  const pad=(hi-lo)*.04||1;lo-=pad;hi+=pad;const y=v=>padT+(hi-v)/(hi-lo)*(H-padT-padB),d=dp(k),t0=c[0].t;
-  let g='';
-  for(const z of zs){if(z.hi<lo||z.lo>hi)continue;const x0=z.t<t0?0:Math.max(0,c.findIndex(x=>x.t>=z.t))*cw,y1=y(Math.min(z.hi,hi)),y2=y(Math.max(z.lo,lo));
-    g+=`<rect x="${x0}" y="${y1}" width="${W-padR-x0}" height="${Math.max(2,y2-y1)}" style="fill:var(--${z.type==='D'?'up':'dn'});opacity:${z.touch?.12:.22}"${z.touch?' stroke-dasharray="3 3"':''} stroke="var(--${z.type==='D'?'up':'dn'})" stroke-opacity=".5"/>`;
-    g+=`<text x="${W-padR-3}" y="${(y1+y2)/2+4}" text-anchor="end" font-size="10" style="fill:var(--${z.type==='D'?'up':'dn'})" font-weight="600">${z.tf}</text>`}
-  const ws=c.findIndex(x=>x.t>=w.start);if(ws>0)g+=`<line x1="${ws*cw}" x2="${ws*cw}" y1="0" y2="${H}" style="stroke:var(--mute)" stroke-dasharray="2 4"/>`;
-  c.forEach((x,i)=>{const up=x.c>=x.o,col=up?'var(--up)':'var(--dn)',cx=i*cw+cw/2;
-    g+=`<line x1="${cx}" x2="${cx}" y1="${y(x.h)}" y2="${y(x.l)}" style="stroke:${col}"/><rect x="${i*cw+cw*.18}" width="${cw*.64}" y="${y(Math.max(x.o,x.c))}" height="${Math.max(1,Math.abs(y(x.o)-y(x.c)))}" style="fill:${col}"/>`});
-  const line=(v,col,lab,dash)=>{if(v==null||v<lo||v>hi)return'';const yy=y(v);return `<line x1="0" x2="${W-padR}" y1="${yy}" y2="${yy}" style="stroke:${col}" stroke-width="1.2"${dash?` stroke-dasharray="${dash}"`:''}/><text x="${W-padR+3}" y="${yy+4}" font-size="10" style="fill:${col}" font-weight="600">${lab}</text>`};
-  const pk=S.scalpPick;
-  if(pk&&pk.ta)g+=line(pk.ta,'var(--up)','TP','2 3')+line(pk.tb,'var(--dn)','Stop','2 3');
-  g+=line(m.tgt,'var(--acc)','Target','5 3')+line(m.price,'var(--ink)',fmt(m.price,d).replace(/,/g,''),null);
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${tf} candles with supply and demand zones" style="display:block">${g}</svg>`}
+/* chart view settings (kept on this phone) */
+let ZV;try{ZV=JSON.parse(st.get('btc15zv')||'null')}catch(e){}ZV=Object.assign({n:60,zones:true,cone:true,lv:true},ZV||{});
+const saveZV=()=>st.set('btc15zv',JSON.stringify(ZV));
+function syncZCtl(){document.querySelectorAll('#zCtl [data-zn]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.zn===ZV.n)));document.querySelectorAll('#zCtl [data-zt]').forEach(b=>b.setAttribute('aria-pressed',String(!!ZV[b.dataset.zt])))}
+$('zCtl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.zn)ZV.n=+b.dataset.zn;else ZV[b.dataset.zt]=!ZV[b.dataset.zt];saveZV();syncZCtl();drawZ()};syncZCtl();
+/* live trade levels: the scalp plan, or the open position if it's in this window. BTC prices move as time passes */
+function tradeLevels(k,w){const m=S.M[k];if(!m||!m.ok)return null;const c=cfg(),tilt=clamp(m.bias*.2,-.2,.2);
+  if(POS&&POS.k===k&&POS.end===w.end){const ta=trigPx(m,POS.side,POS.tp,c,tilt),tb=trigPx(m,POS.side,POS.sl,c,tilt);return ta&&tb?{side:POS.side,ta,tb,pos:true,tp:POS.tp,sl:POS.sl,p:POS.p}:null}
+  const pk=S.scalpPick;return pk&&pk.ta&&pk.tb?{side:pk.side,ta:pk.ta,tb:pk.tb,pos:false,tp:pk.tp,sl:pk.sl,p:pk.p}:null}
+const reachP=(d,sd)=>d<=0?1:Math.min(1,2*(1-Phi(d/sd)));
+function zoneSVG(k,w,I){const tf=$('zTF').value,c=(A[k].c[tf]||[]).slice(-ZV.n),m=S.M[k];if(c.length<10)return'<div class="note" style="margin:0">Loading candles…</div>';
+  const W=380,H=300,padT=10,padB=22,padR=76,fut=Math.round((W-padR)*.24),plotW=W-padR-fut,cw=plotW/c.length,xNow=plotW,xEnd=W-padR;
+  const P=m.price,d=dp(k),tl=Math.max(w.left,0),sdAt=t=>m.sig*Math.sqrt(Math.max(t/60,.02)),sdEnd=sdAt(tl),TL=ZV.lv?tradeLevels(k,w):null;
+  let lo=Math.min(...c.map(x=>x.l)),hi=Math.max(...c.map(x=>x.h));
+  const inc=v=>{if(v!=null&&isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v)}};
+  inc(P);if(ZV.cone){inc(P-1.3*sdEnd);inc(P+1.3*sdEnd)}if(m.tgt&&Math.abs(m.tgt-P)<6*sdEnd+(hi-lo))inc(m.tgt);if(TL){inc(TL.ta);inc(TL.tb)}
+  const zs=ZV.zones?I.zs.slice(0,8):[];for(const z of zs){if(z.hi>=lo-(hi-lo)*.35&&z.lo<=hi+(hi-lo)*.35){inc(z.lo);inc(z.hi)}}
+  const pad=(hi-lo)*.05||1;lo-=pad;hi+=pad;const plotH=H-padT-padB,y=v=>padT+(hi-v)/(hi-lo)*plotH,inv=yy=>hi-(yy-padT)/plotH*(hi-lo);
+  S.zg={W,H,padT,padB,plotH,xNow,xEnd,cw,c,lo,hi,P,sdAt,tl,k,d,w};
+  const col=t=>`var(--${t==='D'?'up':'dn'})`;let g='';
+  /* grid */
+  for(let i=1;i<4;i++){const yy=padT+plotH*i/4;g+=`<line x1="0" x2="${xEnd}" y1="${yy}" y2="${yy}" style="stroke:var(--line)" stroke-width=".6"/>`}
+  /* future area */
+  g+=`<rect x="${xNow}" y="${padT}" width="${fut}" height="${plotH}" style="fill:var(--ink)" opacity=".03"/>`;
+  /* zones, extended into the future so you can see what price runs into */
+  for(const z of zs){if(z.hi<lo||z.lo>hi)continue;const x0=z.t<c[0].t?0:Math.max(0,c.findIndex(x=>x.t>=z.t))*cw,y1=y(Math.min(z.hi,hi)),y2=y(Math.max(z.lo,lo)),h=Math.max(2,y2-y1);
+    g+=`<rect x="${x0}" y="${y1}" width="${xEnd-x0}" height="${h}" style="fill:${col(z.type)}" opacity="${z.touch?.10:.2}" stroke="${col(z.type)}" stroke-opacity=".55"${z.touch?' stroke-dasharray="3 3"':''}/>`;
+    if(h>=11)g+=`<text x="${x0+4}" y="${y1+Math.min(h/2+4,12)}" font-size="10" font-weight="600" style="fill:${col(z.type)}">${z.tf} ${z.type==='D'?'demand':'supply'}${z.touch?'':' · fresh'}</text>`}
+  /* expected-range cone to window close (68% band filled, 95% dashed) */
+  if(ZV.cone&&tl>5){const n=14,pt=(f,s)=>`${(xNow+f*fut).toFixed(1)},${y(P+s*sdAt(f*tl)).toFixed(1)}`,up=[],dn=[],up2=[],dn2=[];
+    for(let i=0;i<=n;i++){const f=i/n;up.push(pt(f,1));dn.unshift(pt(f,-1));up2.push(pt(f,2));dn2.push(pt(f,-2))}
+    g+=`<polygon points="${up.concat(dn).join(' ')}" style="fill:var(--acc)" opacity=".14"/>`;
+    g+=`<polyline points="${up2.join(' ')}" fill="none" style="stroke:var(--acc)" stroke-opacity=".6" stroke-dasharray="3 3"/><polyline points="${dn2.join(' ')}" fill="none" style="stroke:var(--acc)" stroke-opacity=".6" stroke-dasharray="3 3"/>`}
+  /* reward / risk shading from price to take-profit and stop */
+  if(TL){const yt=y(TL.ta),yb=y(TL.tb),yp=y(P);
+    g+=`<rect x="${xNow}" y="${Math.min(yp,yt)}" width="${fut}" height="${Math.abs(yt-yp)}" style="fill:var(--up)" opacity=".16"/><rect x="${xNow}" y="${Math.min(yp,yb)}" width="${fut}" height="${Math.abs(yb-yp)}" style="fill:var(--dn)" opacity=".16"/>`}
+  /* window start + now */
+  const ws=c.findIndex(x=>x.t>=w.start);if(ws>0)g+=`<line x1="${ws*cw}" x2="${ws*cw}" y1="${padT}" y2="${H-padB}" style="stroke:var(--mute)" stroke-dasharray="2 4"/>`;
+  g+=`<line x1="${xNow}" x2="${xNow}" y1="${padT}" y2="${H-padB}" style="stroke:var(--mute)" stroke-width=".8"/>`;
+  /* candles */
+  c.forEach((x,i)=>{const cl=x.c>=x.o?'var(--up)':'var(--dn)',cx=i*cw+cw/2;
+    g+=`<line x1="${cx}" x2="${cx}" y1="${y(x.h)}" y2="${y(x.l)}" style="stroke:${cl}"/><rect x="${i*cw+cw*.18}" width="${Math.max(1,cw*.64)}" y="${y(Math.max(x.o,x.c))}" height="${Math.max(1,Math.abs(y(x.o)-y(x.c)))}" style="fill:${cl}"/>`});
+  /* level lines + right-hand tags (spread out so they never overlap) */
+  const tags=[];const lvl=(v,cl,lab,dash,solid)=>{if(v==null||v<lo||v>hi)return;const yy=y(v);g+=`<line x1="0" x2="${xEnd}" y1="${yy}" y2="${yy}" style="stroke:${cl}" stroke-width="${solid?1.4:1.2}"${dash?` stroke-dasharray="${dash}"`:''}/>`;tags.push({y:yy,y0:yy,cl,lab:`${lab} ${fmt(v,d).replace(/,/g,'')}`,solid})};
+  if(m.tgt)lvl(m.tgt,'var(--acc)','Target','6 3');
+  if(TL){lvl(TL.ta,'var(--up)',TL.pos?'TP':'TP','4 3');lvl(TL.tb,'var(--dn)','Stop','4 3')}
+  lvl(P,'var(--ink)','',null,true);
+  tags.sort((a,b)=>a.y-b.y);const gap=15;for(let i=1;i<tags.length;i++)if(tags[i].y-tags[i-1].y<gap)tags[i].y=tags[i-1].y+gap;
+  const over=tags.length?tags[tags.length-1].y-(H-padB-6):0;if(over>0)for(let i=tags.length-1;i>=0;i--){tags[i].y-=over;if(i&&tags[i].y-tags[i-1].y<gap)tags[i-1].y=tags[i].y-gap;else break}
+  for(const t of tags){const x0=xEnd+3,tw=padR-5;if(Math.abs(t.y-t.y0)>1)g+=`<line x1="${xEnd}" x2="${x0}" y1="${t.y0}" y2="${t.y}" style="stroke:${t.cl}"/>`;
+    g+=`<rect x="${x0}" y="${t.y-7.5}" width="${tw}" height="15" rx="4" style="fill:${t.solid?'var(--ink)':t.cl}"/><text x="${x0+tw/2}" y="${t.y+3.8}" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--bg)">${t.lab.trim()}</text>`}
+  /* time axis */
+  const step=Math.max(1,Math.round(c.length/4));for(let i=0;i<c.length-step/2;i+=step)g+=`<text x="${i*cw+2}" y="${H-7}" font-size="9.5" style="fill:var(--mute)">${hm(c[i].t)}</text>`;
+  g+=`<text x="${xNow+fut/2}" y="${H-7}" text-anchor="middle" font-size="9.5" font-weight="600" style="fill:var(--acc)">→ close ${hm(w.end).replace(/\s?[AP]M$/i,'')}</text>`;
+  /* crosshair (touch and drag) */
+  const Z=S.zc;if(Z&&Date.now()<Z.until){const cx=clamp(Z.x,0,xEnd),cy=clamp(Z.y,padT,H-padB),pv=inv(cy),dist=pv-P;
+    let tsec=tl,top;if(cx<xNow){const i=clamp(Math.floor(cx/cw),0,c.length-1),x=c[i];top=`${hm(x.t)}  O ${fmt(x.o,d)}  H ${fmt(x.h,d)}  L ${fmt(x.l,d)}  C ${fmt(x.c,d)}`}
+    else{tsec=(cx-xNow)/fut*tl;const s1=sdAt(tsec);top=`At ${hm(Date.now()+tsec*1000)}: 68% range ${fmt(P-s1,d)}–${fmt(P+s1,d)}`}
+    const rch=Math.round(reachP(Math.abs(dist),sdEnd)*100),tgtTxt=m.tgt?` · ${pv>=m.tgt?'above':'below'} target`:'';
+    const bot=`${dist>=0?'+':'−'}$${fmt(Math.abs(dist),d)} from now · ${rch}% reach before close${tgtTxt}`;
+    g+=`<line x1="0" x2="${xEnd}" y1="${cy}" y2="${cy}" style="stroke:var(--ink)" stroke-dasharray="2 2"/><line x1="${cx}" x2="${cx}" y1="${padT}" y2="${H-padB}" style="stroke:var(--ink)" stroke-dasharray="2 2"/>`;
+    g+=`<rect x="${xEnd+3}" y="${cy-8}" width="${padR-5}" height="16" rx="4" style="fill:var(--acc)"/><text x="${xEnd+3+(padR-5)/2}" y="${cy+4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111">${fmt(pv,d).replace(/,/g,'')}</text>`;
+    const by=cy<padT+50?H-padB-36:padT+2;g+=`<rect x="2" y="${by}" width="${xEnd-4}" height="34" rx="6" style="fill:var(--card);stroke:var(--line)" opacity=".96"/><text x="8" y="${by+14}" font-size="10.5" style="fill:var(--mute)">${top}</text><text x="8" y="${by+28}" font-size="11" font-weight="700" style="fill:var(--ink)">${bot}</text>`}
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${tf} candles with supply and demand zones, trade levels and expected range" style="display:block">${g}</svg>`}
+/* trade-level summary boxes under the chart */
+function zoneLevels(k,w){const m=S.M[k],d=dp(k),$f=x=>'$'+fmt(x,d),P=m.price,sd=m.sig*Math.sqrt(Math.max(w.left/60,.05)),TL=tradeLevels(k,w),out=[];
+  if(TL){const rw=Math.abs(TL.ta-P),rk=Math.abs(P-TL.tb);
+    out.push(`<div><div class="k">Take-profit ${TL.pos?'(your position)':'trigger'}</div><div class="v pos">${$f(TL.ta)}</div><small>${TL.ta>=P?'+':'−'}${$f(rw)} away · ${Math.round(reachP(rw,sd)*100)}% reach · sells at ${Math.round(TL.tp*100)}¢</small></div>`);
+    out.push(`<div><div class="k">Stop trigger</div><div class="v neg">${$f(TL.tb)}</div><small>${TL.tb>=P?'+':'−'}${$f(rk)} away · ${Math.round(reachP(rk,sd)*100)}% reach · out at ${Math.round(TL.sl*100)}¢</small></div>`);
+    const p=TL.p,gain=TL.tp-p,loss=p-TL.sl;
+    out.push(`<div><div class="k">Reward : risk per contract</div><div class="v">${loss>0?fmt(gain/loss,1):'—'} : 1</div><small>Buy ${Math.round(p*100)}¢ → +${Math.round(gain*100)}¢ at take-profit, −${Math.round(loss*100)}¢ at stop (before fees). BTC levels shift as time passes.</small></div>`)}
+  else out.push(`<div><div class="k">Trade levels</div><div class="v" style="font-size:15px">No scalp plan yet</div><small>When the scalp plan has a pick (or you tap "I'm in"), its take-profit and stop show here and on the chart.</small></div>`);
+  if(m.tgt){const dt=P-m.tgt;out.push(`<div><div class="k">Kalshi target</div><div class="v" style="color:var(--acc)">${$f(m.tgt)}</div><small>Price is ${$f(Math.abs(dt))} ${dt>=0?'above':'below'} · ${Math.round(m.pUp*100)}% chance it settles above</small></div>`)}
+  out.push(`<div><div class="k">Likely range at close</div><div class="v" style="font-size:16px">${$f(P-sd)} – ${$f(P+sd)}</div><small>68% of the time price ends inside this band (95%: ${$f(P-2*sd)} – ${$f(P+2*sd)})</small></div>`);
+  return out.join('')}
+function drawZ(){const k='BTC',w=win(),I=zoneInfo(k,w);if(!I)return;$('zChart').innerHTML=zoneSVG(k,w,I)}
+/* touch & drag crosshair: stays while your finger is down, fades 4s after you let go */
+{const el=$('zChart');let down=false;
+  const pos=(e,hold)=>{const g=S.zg;if(!g)return;const r=el.getBoundingClientRect();if(!r.width)return;S.zc={x:(e.clientX-r.left)/r.width*g.W,y:(e.clientY-r.top)/r.height*g.H,until:Date.now()+(hold?1e9:4000)};drawZ()};
+  el.addEventListener('pointerdown',e=>{down=true;try{el.setPointerCapture(e.pointerId)}catch(_){}pos(e,true)});
+  el.addEventListener('pointermove',e=>{if(down)pos(e,true);else if(e.pointerType==='mouse')pos(e,false)});
+  const end=()=>{down=false;if(S.zc){S.zc.until=Date.now()+4000;drawZ()}};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
 function renderZones(w){const k='BTC',I=zoneInfo(k,w);
-  if(!I){$('zRead').textContent='Waiting for price data.';$('zChart').innerHTML='';$('zTab').innerHTML='';$('sZone').textContent='';return}
+  if(!I){$('zRead').textContent='Waiting for price data.';$('zChart').innerHTML='';$('zLv').innerHTML='';$('zTab').innerHTML='';$('sZone').textContent='';return}
   const R=zoneRead(k,w,I),d=dp(k);
   const lines=[R.warn&&`<span class="neg">⚠ ${R.warn}</span>`,R.good&&`<span class="pos">✓ ${R.good}</span>`,...R.msgs].filter(Boolean);
   $('zRead').innerHTML=lines.length?lines.join('<br>'):'No strong zone within reach this window. Price is in open space.';
   $('sZone').innerHTML=R.warn?`<span class="neg">⚠ Zone check: ${R.warn}</span>`:R.good?`<span class="pos">✓ Zone check: ${R.good}</span>`:'';
-  $('zChart').innerHTML=zoneSVG(k,w,I);
+  $('zChart').innerHTML=zoneSVG(k,w,I);$('zLv').innerHTML=zoneLevels(k,w);
   const zs=I.zs.slice(0,8).sort((a,b)=>b.hi-a.hi);
   $('zTab').innerHTML=zs.length?'<tr><td><b>Zone</b></td><td><b>Range</b></td><td><b>Away</b></td><td><b>Reach</b></td></tr>'+zs.map(z=>`<tr><td><b style="color:var(--${z.type==='D'?'up':'dn'})">${z.tf} ${z.type==='D'?'Demand':'Supply'}</b><br><small class="sub">${z.touch?`tested ${z.touch}×`:'fresh'} · ${fmt(z.str,1)}× move</small></td><td>$${fmt(z.lo,d)}<br>$${fmt(z.hi,d)}</td><td>${z.inside?'inside':(z.side==='above'?'+':'−')+'$'+fmt(z.d,d)}</td><td>${Math.round(z.reach*100)}%</td></tr>`).join(''):'';
   /* alert when price taps a fresh 5m+ zone */
