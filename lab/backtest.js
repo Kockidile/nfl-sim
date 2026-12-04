@@ -32,11 +32,11 @@ function viewAt(tSec) { /* candles visible at time tSec: 1m closed by t, last 30
   }
   return by;
 }
-const quote = (m, tSec) => { const q = Q.get(m.ticker)?.get(tSec); if (!q || q.bid_c === '' || q.ask_c === '') return null; const b = +q.bid_c, a = +q.ask_c, bh = +q.bid_h; return (a > 0 && a <= 1 && b >= 0 && b < a) ? { b, a, bh: isNaN(bh) ? b : bh } : null };
+const quote = (m, tSec) => { const q = Q.get(m.ticker)?.get(tSec); if (!q || q.bid_c === '' || q.ask_c === '') return null; const b = +q.bid_c, a = +q.ask_c, bh = +q.bid_h, al = +q.ask_l; return (a > 0 && a <= 1 && b >= 0 && b < a) ? { b, a, bh: isNaN(bh) ? b : bh, al: isNaN(al) ? a : al } : null };
 function state(m, left) { const t = m.C - left, by = viewAt(t); if (!by) return null; const price = by['1m'].at(-1).c, sig = E.sigma(by['1m']); if (!sig) return null;
   const B = E.bias(by, price); return { t, by, price, sig, bias: B.bias, pT: E.pUp(price, m.K, sig, left, B.bias, true), p0: E.pUp(price, m.K, sig, left, B.bias, false), q: quote(m, t) } }
 
-if (process.env.BTC_LAB_EXPORT) { module.exports = { state, markets }; return }
+if (process.env.BTC_LAB_EXPORT) { module.exports = { state, markets, quote }; return }
 /* ---------- 1. calibration: model with tilt, without tilt, Kalshi mid ---------- */
 const CHECK = [600, 300, 120], cal = {};
 const rows = [];

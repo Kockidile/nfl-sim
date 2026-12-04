@@ -102,7 +102,7 @@ tr.sel td{font-weight:700}
 </div>
 
 <div class="card" id="scalpCard">
-  <div class="k" style="font-weight:600;letter-spacing:.04em">SCALP PLAN · GET IN EARLY, SELL INTO STRENGTH</div>
+  <div class="k" style="font-weight:600;letter-spacing:.04em">TRADE PLAN · GET IN EARLY, LET WINNERS SETTLE</div>
   <div class="verdict nt" id="sV" style="margin-top:4px">—</div>
   <div class="why" id="sWhy"></div>
   <div class="plan" id="sPlan"></div>
@@ -111,7 +111,7 @@ tr.sel td{font-weight:700}
   <div class="why" id="sZone" style="font-size:14px"></div>
   <div class="why" id="sSize" style="font-size:14px"></div>
   <div class="btns"><button class="pri" id="sIn">I'm in: track it</button></div>
-  <div class="note">The page runs 800 simulated BTC paths from now until your exit time. Each one ends one of three ways: it hits your take-profit, hits your stop, or reaches the time stop and you sell at whatever the contract is worth. "EV" is the average result per contract after both fees (buying and selling) and half the spread. Right after you buy, <b>place a resting sell order at the take-profit price on Kalshi</b> so it fills without you watching. The stop has to be done by hand, so the page alerts you.</div>
+  <div class="note">The page runs 800 simulated BTC paths from now to the close. By default you hold to settlement: in 60 days of real Kalshi prices, early take-profits and hard stops cost 3–5¢ per contract, because stops slip and contracts that start moving keep moving. The one exit kept is a trailing exit: once your contract's bid reaches the trail start, sell if it drops the trail amount from its high (the page alerts you). "EV" is the average result per contract after fees. Size so losing the whole stake is acceptable, since on a binary that is your maximum loss. Take-profit, stop and an earlier exit time can still be switched back on in Settings.</div>
 </div>
 
 <div class="card" id="zoneCard">
@@ -136,7 +136,7 @@ tr.sel td{font-weight:700}
   <div class="row3">
     <div><div class="k">Worth now</div><div class="v" id="posVal">—</div></div>
     <div><div class="k">P/L now</div><div class="v" id="posPL">—</div></div>
-    <div><div class="k">Time stop</div><div class="v" id="posT">—</div></div>
+    <div><div class="k">Exit in</div><div class="v" id="posT">—</div></div>
   </div>
   <div class="track"><div class="tz sl" id="posSL"></div><div class="tz tp" id="posTP"></div><div class="tm" id="posMk"></div></div>
   <div class="grid2" style="margin-top:12px">
@@ -241,9 +241,13 @@ tr.sel td{font-weight:700}
   </div>
   <h2 style="margin-top:16px">Scalp settings</h2>
   <div class="grid3">
-    <div><label for="stp">Take profit ×</label><input id="stp" inputmode="decimal" value="1.3"></div>
-    <div><label for="ssl">Stop (% lost)</label><input id="ssl" inputmode="decimal" value="25"></div>
-    <div><label for="sex">Out by (min left)</label><input id="sex" inputmode="decimal" value="3"></div>
+    <div><label for="stp">Take profit × (0 = off)</label><input id="stp" inputmode="decimal" value="0"></div>
+    <div><label for="ssl">Stop % (0 = off)</label><input id="ssl" inputmode="decimal" value="0"></div>
+    <div><label for="sex">Out by min left (0 = settle)</label><input id="sex" inputmode="decimal" value="0"></div>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div><label for="str">Trail starts at ¢ (0 = off)</label><input id="str" inputmode="decimal" value="85"></div>
+    <div><label for="stg">Trail gives back ¢</label><input id="stg" inputmode="decimal" value="10"></div>
   </div>
   <div class="grid3" style="margin-top:10px">
     <div><label for="srk">Risk per scalp %</label><input id="srk" inputmode="decimal" value="2"></div>
@@ -395,11 +399,13 @@ $('alert').onclick=()=>$('alert').className='';
 $('snd').onclick=()=>{try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();AC.resume();sndOn=!sndOn;$('snd').textContent=sndOn?'Sound on ✓ (tap to mute)':'Turn sound on';if(sndOn)beep()}catch(e){$('snd').textContent='Sound not available'}};
 const ageOf=k=>S.pxAt[k]?Math.round((Date.now()-S.pxAt[k])/1000):null;
 /* ---------- scalp ---------- */
-['stp','ssl','sex','srk','ssp','sau'].forEach(id=>{const v=st.get('btc15'+id);if(v)$(id).value=v;const ev=$(id).tagName==='SELECT'?'change':'input';$(id).addEventListener(ev,()=>{st.set('btc15'+id,$(id).value);SC.at={};tick()})});
+if(st.get('btc15cfgv')!=='v0.5'){[['stp','0'],['ssl','0'],['sex','0'],['str','85'],['stg','10']].forEach(([k,v])=>st.set('btc15'+k,v));st.set('btc15cfgv','v0.5')}
+['stp','ssl','sex','str','stg','srk','ssp','sau'].forEach(id=>{const v=st.get('btc15'+id);if(v)$(id).value=v;const ev=$(id).tagName==='SELECT'?'change':'input';$(id).addEventListener(ev,()=>{st.set('btc15'+id,$(id).value);SC.at={};tick()})});
 const SC={at:{},res:{},paths:null,pw:null};
 const NP=800,DT=5,MAXS=180;
 const r2=x=>Math.round(x*100)/100;
-function cfg(){const tpx=clamp(pnum($('stp').value)||1.3,1.05,3),sl=clamp((pnum($('ssl').value)??25)/100,.05,.9),ex=clamp(pnum($('sex').value)??3,0,12),rk=clamp((pnum($('srk').value)??2)/100,.001,.5),sp=clamp((pnum($('ssp').value)??2)/100,0,.1);return{tpx,sl,ex,rk,h:sp/2}}
+function cfg(){const tv=pnum($('stp').value),sv=pnum($('ssl').value),tr=pnum($('str').value)||0,tpOn=tv>1,slOn=sv>0,tpx=tpOn?clamp(tv,1.05,3):0,sl=slOn?clamp(sv/100,.05,.9):0,trail=tr>0?{arm:clamp(tr/100,.5,.99),give:clamp((pnum($('stg').value)??10)/100,.01,.5)}:null,ex=clamp(pnum($('sex').value)??0,0,12),rk=clamp((pnum($('srk').value)??2)/100,.001,.5),sp=clamp((pnum($('ssp').value)??2)/100,0,.1);return{tpx,sl,tpOn,slOn,trail,ex,rk,h:sp/2}}
+const lvl=(p,c)=>({tp:c.tpOn?Math.min(.97,r2(p*c.tpx)):9,sl:c.slOn?Math.max(.01,r2(p*(1-c.sl))):-9});
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function getPaths(seed){if(SC.pw===seed)return SC.paths;const R=rng(seed),P=new Float32Array(NP*MAXS);
   for(let i=0;i<NP;i++){let c=0;for(let j=0;j<MAXS;j++){const u=Math.max(R(),1e-12),v=R(),z=Math.sqrt(-2*Math.log(u))*Math.cos(6.2831853*v);c+=z*(R()<.1?2.03:.81);P[i*MAXS+j]=c}}
@@ -413,12 +419,13 @@ function sim(m,w){const c=cfg(),hold=w.left-c.ex*60,nS=Math.min(MAXS,Math.floor(
   const F=new Float32Array(NP*nS),den=[];for(let j=0;j<nS;j++)den.push(m.sig*Math.sqrt(Math.max((w.left-DT*(j+1))/60,.05)));
   for(let i=0;i<NP;i++)for(let j=0;j<nS;j++)F[i*nS+j]=clamp(Phi((m.price+sd*P[i*MAXS+j]-m.tgt)/den[j]+tilt),.005,.995);
   const f0=fairUp(m.price,m.tgt,m.sig,w.left,tilt);
-  function ev(side,p){const tp=Math.min(.97,r2(p*c.tpx)),sl=Math.max(.01,r2(p*(1-c.sl)));let nt=0,ns=0,sum=0,sw=0,nw=0,sl2=0,nl=0;
-    for(let i=0;i<NP;i++){let x=null,o=i*nS;for(let j=0;j<nS;j++){const g=side==='A'?F[o+j]:1-F[o+j],bid=g-c.h;
-        if(bid>=tp){x=tp;nt++;break}if(bid<=sl){x=Math.max(0,bid-.01);ns++;break}}
-      if(x==null){const g=side==='A'?F[o+nS-1]:1-F[o+nS-1];x=Math.max(0,g-c.h)}
-      const pl=x-p-feeX(p)-feeX(x);sum+=pl;if(pl>0){sw+=pl;nw++}else{sl2+=pl;nl++}}
-    return{p,tp,sl,ev:sum/NP,pTP:nt/NP,pSL:ns/NP,pT:(NP-nt-ns)/NP,aw:nw?sw/nw:0,al:nl?sl2/nl:0}}
+  function ev(side,p){const {tp,sl}=lvl(p,c),settle=c.ex===0;let nt=0,ns=0,nr=0,sum=0,sw=0,nw=0,sl2=0,nl=0;
+    for(let i=0;i<NP;i++){let x=null,o=i*nS,pk=0,xf=true;for(let j=0;j<nS;j++){const g=side==='A'?F[o+j]:1-F[o+j],bid=g-c.h;pk=Math.max(pk,bid);
+        if(bid>=tp){x=tp;nt++;break}if(bid<=sl){x=Math.max(0,bid-.01);ns++;break}
+        if(c.trail&&pk>=c.trail.arm&&bid<=pk-c.trail.give){x=Math.max(0,bid);nr++;break}}
+      if(x==null){const g=side==='A'?F[o+nS-1]:1-F[o+nS-1];if(settle){x=g>=.5?1:0;xf=false}else x=Math.max(0,g-c.h)}
+      const pl=x-p-feeX(p)-(xf?feeX(x):0);sum+=pl;if(pl>0){sw+=pl;nw++}else{sl2+=pl;nl++}}
+    return{p,tp,sl,ev:sum/NP,pTP:nt/NP,pSL:ns/NP,pTr:nr/NP,pWin:nw/NP,aw:nw?sw/nw:0,al:nl?sl2/nl:0}}
   function limit(side){let lo=3,hi=95,best=null;while(lo<=hi){const mid=(lo+hi)>>1;if(ev(side,mid/100).ev>=TH()){best=mid;lo=mid+1}else hi=mid-1}return best}
   const out={c,f0,tilt,nS,exitAt:w.end-c.ex*60000,sides:{}};
   for(const side of ['A','B']){const g0=side==='A'?f0:1-f0,ask=side==='A'?m.yes:m.no,lim=limit(side);
@@ -428,7 +435,7 @@ function sim(m,w){const c=cfg(),hold=w.left-c.ex*60,nS=Math.min(MAXS,Math.floor(
 function trigPx(m,side,val,c,tilt){/* BTC price at which this side's bid reaches val right now */
   const q=side==='A'?val+c.h:1-(val+c.h);if(q<=0||q>=1)return null;return m.tgt+m.sig*Math.sqrt(Math.max(SC_left()/60,.05))*(invPhi(q)-tilt)}
 const SC_left=()=>win().left;
-function scalpSize(p,sl,c){const br=pnum($('bank').value);if(!br)return null;const lossPer=p-sl+.01+feeX(p)+feeX(sl),risk=br*c.rk*sizeMult().m;
+function scalpSize(p,sl,c){const br=pnum($('bank').value);if(!br)return null;const lossPer=c.slOn?p-sl+.01+feeX(p)+feeX(sl):p+feeX(p),risk=br*c.rk*sizeMult().m;
   let n=Math.floor(risk/lossPer);const capN=Math.floor(3*risk/(p+feeX(p)));const capped=n>capN;n=Math.min(n,capN);return{n,risk:n*lossPer,cost:n*(p+feeX(p)),capped,br}}
 function renderScalp(k,w){
   const m=S.M[k],V=$('sV'),Y=$('sWhy');$('sTab').innerHTML='';$('sTrig').textContent='';$('sSize').textContent='';$('sPlan').innerHTML='';$('sIn').classList.add('hide');S.scalpPick=null;
@@ -443,7 +450,7 @@ function renderScalp(k,w){
   const good=typed.filter(s=>s.at.ev>=TH()).sort((a,b)=>b.at.ev-a.at.ev)[0];
   const lean=rows.slice().sort((a,b)=>b.fair-a.fair)[0];
   let pick;
-  if(good){pick=good;V.textContent='SCALP '+L[good.side].toUpperCase();V.className='verdict '+(good.side==='A'?'up':'dn');
+  if(good){pick=good;V.textContent='BUY '+L[good.side].toUpperCase();V.className='verdict '+(good.side==='A'?'up':'dn');
     Y.textContent=`Buy ${L[good.side]} at ${cs(good.ask)} (worth about ${cs(good.fair)}): +${fmt(good.at.ev*100,1)}¢ per contract on average after fees.`}
   else if(typed.length){pick=lean.lim?lean:null;V.textContent='WAIT · SET A LIMIT';V.className='verdict nt';
     Y.textContent=lean.lim?`Kalshi's prices don't leave enough edge. Rest a buy for ${L[lean.side]} at ${lean.lim}¢ and let the price come to you.`:'No entry price clears your edge threshold right now.'}
@@ -451,17 +458,18 @@ function renderScalp(k,w){
     Y.textContent=lean.lim?`Model leans ${L[lean.side]} (${cs(lean.fair)}). Type Kalshi's prices to check, or rest a buy at ${lean.lim}¢ or less.`:'No entry price clears your edge threshold right now.'}
   if(pick&&(good===pick||pick.lim)){
     const p=good===pick?pick.ask:pick.lim/100,e=good===pick?pick.at:null;
-    const tp=Math.min(.97,r2(p*c.tpx)),sl=Math.max(.01,r2(p*(1-c.sl)));
-    $('sPlan').innerHTML=`<div><div class="k">Buy ≤</div><div class="v">${cs(p)}</div></div><div><div class="k">Sell limit</div><div class="v" style="color:var(--up)">${cs(tp)}</div></div><div><div class="k">Stop</div><div class="v" style="color:var(--dn)">${cs(sl)}</div></div>`;
+    const {tp,sl}=lvl(p,c);
+    $('sPlan').innerHTML=`<div><div class="k">Buy ≤</div><div class="v">${cs(p)}</div></div><div><div class="k">${c.tpOn?'Sell limit':'Exit'}</div><div class="v" style="color:var(--up)">${c.tpOn?cs(tp):c.ex?c.ex+'m left':'Settle'}</div></div><div><div class="k">${c.slOn?'Stop':c.trail?'Trail':'Stop'}</div><div class="v" style="color:var(--dn)">${c.slOn?cs(sl):c.trail?Math.round(c.trail.arm*100)+'/−'+Math.round(c.trail.give*100):'None'}</div></div>`;
     const d=dp(k),ta=trigPx(m,pick.side,tp,c,R.tilt),tb=trigPx(m,pick.side,sl,c,R.tilt);
-    if(ta&&tb)$('sTrig').innerHTML=`Right now, take-profit ≈ ${AS[k].name} at <b>$${fmt(ta,d)}</b>, stop ≈ <b>$${fmt(tb,d)}</b>. Out by ${hm(R.exitAt)} (${c.ex} min left) whatever happens. As time passes, a smaller move gets you to the take-profit if the price stays on your side.`;
+    if(!c.tpOn&&!c.slOn)$('sTrig').innerHTML=`Hold to ${c.ex?`${hm(R.exitAt)} (${c.ex} min left)`:'settlement'}.${c.trail?` If the bid reaches ${Math.round(c.trail.arm*100)}¢, the page alerts you to sell once it drops ${Math.round(c.trail.give*100)}¢ from its high.`:''} Kalshi settles on the 60-second average before ${hm(w.end)}.`;
+    else if(ta&&tb)$('sTrig').innerHTML=`Right now, take-profit ≈ ${AS[k].name} at <b>$${fmt(ta,d)}</b>, stop ≈ <b>$${fmt(tb,d)}</b>. Out by ${hm(R.exitAt)} (${c.ex} min left) whatever happens. As time passes, a smaller move gets you to the take-profit if the price stays on your side.`;
     const z=scalpSize(p,sl,c);
-    $('sSize').innerHTML=z?`<b>${z.n} contract${z.n===1?'':'s'}</b>: cost $${fmt(z.cost)}, about $${fmt(z.risk)} lost if stopped (${fmt(z.risk/z.br*100,1)}% of bankroll)${z.capped?', capped at 3× your risk':''}.`:'Enter your bankroll in Settings for a contract count.';
-    S.scalpPick={k,side:pick.side,p,tp,sl,n:z?z.n:null,exitAt:R.exitAt,K:m.tgt,end:w.end,ev:e?e.ev:null,ta,tb};$('sIn').classList.remove('hide')}
+    $('sSize').innerHTML=z?`<b>${z.n} contract${z.n===1?'':'s'}</b>: cost $${fmt(z.cost)}, about $${fmt(z.risk)} lost ${c.slOn?'if stopped':'if it settles against you'} (${fmt(z.risk/z.br*100,1)}% of bankroll)${z.capped?', capped at 3× your risk':''}.`:'Enter your bankroll in Settings for a contract count.';
+    S.scalpPick={k,side:pick.side,p,tp,sl,tpOn:c.tpOn,slOn:c.slOn,trail:c.trail,n:z?z.n:null,exitAt:R.exitAt,K:m.tgt,end:w.end,ev:e?e.ev:null,ta,tb};$('sIn').classList.remove('hide')}
   else S.scalpPick=null;
-  $('sTab').innerHTML='<tr><td><b>Side</b></td><td><b>Fair</b></td><td><b>Price</b></td><td><b>TP / stop / time</b></td><td><b>EV</b></td></tr>'+rows.map(s=>{const a=s.at;
-    return `<tr class="${pick&&pick.side===s.side?'sel':''}"><td>${L[s.side]}</td><td>${cs(s.fair)}</td><td>${s.ask!=null?cs(s.ask):s.lim?'≤'+s.lim+'¢':'—'}</td><td>${a?`${Math.round(a.pTP*100)} / ${Math.round(a.pSL*100)} / ${Math.round(a.pT*100)}%`:'—'}</td><td class="${a?(a.ev>=0?'pos':'neg'):''}">${a?(a.ev>=0?'+':'−')+fmt(Math.abs(a.ev*100),1)+'¢':'—'}</td></tr>`}).join('');
-  if(good&&S.alerted['S'+k]!==good.side){S.alerted['S'+k]=good.side;showAlert(good.side==='A',`${AS[k].name} SCALP ${L[good.side].toUpperCase()}`,`Buy ≤ ${cs(good.ask)}, sell limit ${cs(Math.min(.97,r2(good.ask*c.tpx)))}, stop ${cs(Math.max(.01,r2(good.ask*(1-c.sl))))} · confirm on Kalshi`)}
+  $('sTab').innerHTML='<tr><td><b>Side</b></td><td><b>Fair</b></td><td><b>Price</b></td><td><b>Wins</b></td><td><b>EV</b></td></tr>'+rows.map(s=>{const a=s.at;
+    return `<tr class="${pick&&pick.side===s.side?'sel':''}"><td>${L[s.side]}</td><td>${cs(s.fair)}</td><td>${s.ask!=null?cs(s.ask):s.lim?'≤'+s.lim+'¢':'—'}</td><td>${a?`${Math.round(a.pWin*100)}%`:'—'}</td><td class="${a?(a.ev>=0?'pos':'neg'):''}">${a?(a.ev>=0?'+':'−')+fmt(Math.abs(a.ev*100),1)+'¢':'—'}</td></tr>`}).join('');
+  if(good&&S.alerted['S'+k]!==good.side){S.alerted['S'+k]=good.side;showAlert(good.side==='A',`${AS[k].name} BUY ${L[good.side].toUpperCase()}`,`Buy ≤ ${cs(good.ask)}, ${c.tpOn?'sell limit '+cs(lvl(good.ask,c).tp):'hold to settle'}${c.slOn?', stop '+cs(lvl(good.ask,c).sl):''} · confirm on Kalshi`)}
 }
 /* ---------- supply & demand zones ---------- */
 function allZones(k){const a=A[k],key=TF.map(t=>(a.c[t.k]||[]).length+':'+((a.c[t.k]||[]).slice(-2)[0]||{}).t).join('|');
@@ -599,15 +607,18 @@ function renderPos(){const card=$('posCard');if(!POS){card.classList.add('hide')
   const g=POS.side==='A'?up:1-up,bid=Math.max(0,g-c.h),pl=(bid-POS.p-feeX(POS.p)-feeX(bid))*POS.n;
   $('posVal').textContent=cs(bid);$('posPL').textContent=(pl>=0?'+':'−')+'$'+fmt(Math.abs(pl));$('posPL').style.color=pl>=0?'var(--up)':'var(--dn)';
   const tl=(POS.exitAt-Date.now())/1000;$('posT').textContent=tl>0?`${Math.floor(tl/60)}:${String(Math.floor(tl%60)).padStart(2,'0')}`:'now';
-  const lo=POS.sl-.05,hi=POS.tp+.05,pos=x=>clamp((x-lo)/(hi-lo)*100,0,100);
-  $('posSL').style.width=pos(POS.sl)+'%';$('posTP').style.width=(100-pos(POS.tp))+'%';$('posMk').style.left=pos(bid)+'%';
+  const tpOn=POS.tpOn!==false&&POS.tp<=1,slOn=POS.slOn!==false&&POS.sl>=0,lo=slOn?POS.sl-.05:0,hi=tpOn?POS.tp+.05:1,pos=x=>clamp((x-lo)/(hi-lo)*100,0,100);
+  if(tau>0&&bid>(POS.peak||0)){POS.peak=bid;savePos()}
+  const trailHit=POS.trail&&tau>0&&(POS.peak||0)>=POS.trail.arm&&bid<=POS.peak-POS.trail.give;
+  $('posSL').style.width=(slOn?pos(POS.sl):0)+'%';$('posTP').style.width=(tpOn?100-pos(POS.tp):0)+'%';$('posMk').style.left=pos(bid)+'%';
   const V=$('posV'),Y=$('posWhy');let st2='hold';
   if(tau<=0){V.textContent='SETTLED';V.className='verdict nt';Y.textContent=`Window closed. Coinbase says ${price>POS.K?'Above':'Below'} won, but check Kalshi's result. Enter 100 if you won, 0 if you lost (or your sale price), then close.`;if($('posX').value==='')$('posX').value=g>.5?100:0}
   else if(bid>=POS.tp){st2='tp';V.textContent='TAKE PROFIT';V.className='verdict up';Y.textContent=`Worth about ${cs(bid)}. Your ${cs(POS.tp)} sell limit should be filling. If it isn't resting, sell now.`}
   else if(bid<=POS.sl){st2='sl';V.textContent='STOP: SELL NOW';V.className='verdict dn';Y.textContent=`Worth about ${cs(bid)}, at or below your ${cs(POS.sl)} stop. Cancel the sell limit and sell at the bid.`}
+  else if(trailHit){st2='trail';V.textContent='TRAIL EXIT: SELL';V.className='verdict up';Y.textContent=`Bid peaked near ${cs(POS.peak)} and is now about ${cs(bid)}. Sell at the bid to keep the gain.`}
   else if(tl<=0){st2='time';V.textContent='TIME STOP: SELL';V.className='verdict dn';Y.textContent=`Your exit time has passed. Sell at the bid (about ${cs(bid)}) rather than riding the last minutes.`}
-  else{V.textContent='HOLD';V.className='verdict nt';Y.textContent=`Sell limit resting at ${cs(POS.tp)}. Stop at ${cs(POS.sl)} is manual; the page alerts you.`}
-  if(st2!=='hold'&&!POS.fired[st2]){POS.fired[st2]=1;savePos();showAlert(st2==='tp',st2==='tp'?'TAKE PROFIT':st2==='sl'?'STOP HIT: SELL':'TIME STOP: SELL',`${AS[POS.k].name} ${L[POS.side]} worth ~${cs(bid)} · entry ${cs(POS.p)}`)}
+  else{V.textContent='HOLD';V.className='verdict nt';Y.textContent=[tpOn?`Sell limit resting at ${cs(POS.tp)}.`:'Holding to settlement.',slOn?`Stop at ${cs(POS.sl)} is manual; the page alerts you.`:'No hard stop: your stake is the most you can lose.',POS.trail?`Trail: once the bid reaches ${cs(POS.trail.arm)}, the page alerts you if it drops ${Math.round(POS.trail.give*100)}¢ from its high${POS.peak?` (high so far ${cs(POS.peak)})`:''}.`:''].filter(Boolean).join(' ')}
+  if(st2!=='hold'&&!POS.fired[st2]){POS.fired[st2]=1;savePos();showAlert(st2==='tp'||st2==='trail',st2==='tp'?'TAKE PROFIT':st2==='trail'?'TRAIL EXIT: SELL':st2==='sl'?'STOP HIT: SELL':'TIME STOP: SELL',`${AS[POS.k].name} ${L[POS.side]} worth ~${cs(bid)} · entry ${cs(POS.p)}`)}
   if(st2!=='hold'&&document.activeElement!==$('posX')&&$('posX').value==='')$('posX').value=Math.round((st2==='tp'?POS.tp:bid)*100);
 }
 /* ---------- Kalshi auto prices (best effort; browsers may block it) ---------- */
