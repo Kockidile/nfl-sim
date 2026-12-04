@@ -24,11 +24,12 @@ jobs:
       - name: Backtest once a day
         run: |
           if [ "$(date -u +%H)" = "00" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            node lab/test_lookahead.js && node lab/backtest.js
+            node lab/test_lookahead.js && node lab/backtest.js && node lab/maker.js
+            pip install -q numpy scikit-learn && python lab/features.py && python lab/walkforward.py
           fi
       - name: Commit
         run: |
           git config user.name "btc-data-bot"; git config user.email "btc-data-bot@users.noreply.github.com"
-          git add data lab/REPORT.md lab/report.json lab/BACKTEST.md lab/backtest.json 2>/dev/null; git diff --cached --quiet && exit 0
+          git add data lab/REPORT.md lab/report.json lab/BACKTEST.md lab/backtest.json lab/MAKER.md lab/WALKFORWARD.md 2>/dev/null; git diff --cached --quiet && exit 0
           git commit -q -m "BTC data $(date -u +'%Y-%m-%d %H:%M UTC')"
           for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && exit 0; sleep 7; done

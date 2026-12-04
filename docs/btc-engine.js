@@ -3,7 +3,7 @@
    lab tests exactly what the page runs. Bump VERSION and add a row to the strategy record
    whenever a rule or parameter here changes. */
 (function (root) {
-  const VERSION = 'v0.4';
+  const VERSION = 'v0.5';
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   /* Kalshi taker fee per contract, rounded up to the cent (page convention) and exact (simulations) */
   const fee = p => Math.ceil(.07 * p * (1 - p) * 100) / 100;
