@@ -1,0 +1,17 @@
+name: BTC snapshot
+on:
+  push:
+    branches: [snap]
+    paths: [lab/snapshot.py, lab/snap-trigger, .github/workflows/btc-snap.yml]
+permissions:
+  contents: write
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 lab/snapshot.py
+      - run: |
+          git config user.name "btc-snap-bot"; git config user.email "btc-snap-bot@users.noreply.github.com"
+          git add lab/snapshot.json && git commit -q -m "snapshot [skip ci]" && git push -q
