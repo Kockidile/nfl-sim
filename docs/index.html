@@ -133,7 +133,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 <body>
 <header>
   <div class="row between">
-    <h1>Parlay Bot <span class="wk">NEXT 3H</span></h1>
+    <h1>Parlay Bot <span class="wk" id="winlbl">NEXT 3H</span></h1>
     <button class="ghost" id="reload" style="padding:6px 10px;font-size:13px">↻</button>
   </div>
   <div class="sub" id="updated">Loading data…</div>
@@ -155,9 +155,9 @@ const ord = n => n + (["th","st","nd","rd"][(n%100-20)%10] || ["th","st","nd","r
 const ICON = {nfl:"🏈", nba:"🏀", tennis:"🎾", soccer:"⚽"};
 const NAME = {nfl:"NFL", nba:"NBA", tennis:"Tennis", soccer:"Soccer"};
 const STAT = {pts:"points", reb:"rebounds", ast:"assists", fg3:"threes", pass_yds:"pass yds", rush_yds:"rush yds", rec_yds:"rec yds"};
-const WINDOW_H = 3, MIN_LEAD_MIN = 10, PROP_HAIRCUT = 0.95, MIN_MULT = 1.05;   // legs paying under 1.05x add risk but almost no payout
+const BASE_WINDOW_H = 3, WINDOW_STEPS = [3, 6, 12, 24], MIN_GAMES = 3, MIN_LEAD_MIN = 10, PROP_HAIRCUT = 0.95, MIN_MULT = 1.05;   // legs paying under 1.05x add risk but almost no payout
 
-let LEGS = [], DATA = {}, SPORTS = store.get("bot.sports", {nfl:true, nba:true, tennis:true, soccer:true});
+let WINDOW_H = BASE_WINDOW_H, LEGS = [], DATA = {}, SPORTS = store.get("bot.sports", {nfl:true, nba:true, tennis:true, soccer:true});
 let MODE = store.get("bot.mode", "balanced"), LOTTO_N = store.get("bot.lotto", 12);
 let TARGET = store.get("picks.target", 2.5), MINP = store.get("picks.min2", 0.55), MAXP = store.get("picks.max2", 0.85);
 let ROLL = {}, RAND = null;
@@ -473,7 +473,7 @@ document.addEventListener("click", e => {
   }
   else if (t.dataset.tab){ TAB = t.dataset.tab; store.set("bot.tab", TAB); render(); window.scrollTo(0, 0); }
   else if (t.dataset.mode){ MODE = t.dataset.mode; store.set("bot.mode", MODE); rebuild(); ROLL = {}; RAND = null; render(); }
-  else if (t.dataset.sport){ SPORTS[t.dataset.sport] = !SPORTS[t.dataset.sport]; store.set("bot.sports", SPORTS); ROLL = {}; RAND = null; render(); }
+  else if (t.dataset.sport){ SPORTS[t.dataset.sport] = !SPORTS[t.dataset.sport]; store.set("bot.sports", SPORTS); rebuild(); ROLL = {}; RAND = null; render(); }
   else if (t.dataset.reroll){ const k = t.dataset.reroll; const P = build(TIERS[k].opt(), true); if (P){ ROLL[k] = P; render(); } else toast("No other combo fits"); }
   else if (t.id === "roll" || t.id === "roll2"){ RAND = rollCustom(); if (!RAND) toast("No combo hits that target, so try a wider chance range"); render(); document.getElementById("rand").scrollIntoView({behavior:"smooth", block:"start"}); }
   else if (t.id === "reload"){ toast("Checking for new data"); load(); }
@@ -493,9 +493,16 @@ document.addEventListener("change", e => {
     saveSnow(); render(); return;
   } if (["lotto","minp","maxp","target"].includes(e.target.id)){ if (e.target.id === "lotto") delete ROLL.lotto; RAND = null; render(); } });
 
+// Start with the 3-hour window; if it holds fewer than MIN_GAMES games, widen it (6h, 12h, 24h) so the bot never comes up empty.
 function rebuild(){
-  LEGS = [...(DATA.tennis ? tennisLegs(DATA.tennis) : []), ...(DATA.soccer ? soccerLegs(DATA.soccer) : []),
-          ...(DATA.nba ? propLegs(DATA.nba, "nba") : []), ...(DATA.nfl ? propLegs(DATA.nfl, "nfl") : [])];
+  for (const h of WINDOW_STEPS){
+    WINDOW_H = h;
+    LEGS = [...(DATA.tennis ? tennisLegs(DATA.tennis) : []), ...(DATA.soccer ? soccerLegs(DATA.soccer) : []),
+            ...(DATA.nba ? propLegs(DATA.nba, "nba") : []), ...(DATA.nfl ? propLegs(DATA.nfl, "nfl") : [])];
+    if (new Set(LEGS.filter(L => SPORTS[L.sport]).map(L => L.game)).size >= MIN_GAMES) break;
+  }
+  const lbl = document.getElementById("winlbl");
+  if (lbl) lbl.textContent = WINDOW_H > BASE_WINDOW_H ? `NEXT ${WINDOW_H}H (WIDENED)` : `NEXT ${WINDOW_H}H`;
 }
 async function load(){
   const get = f => fetch(f + "?t=" + Date.now(), {cache:"no-store"}).then(r => r.ok ? r.json() : null).catch(() => null);
@@ -505,7 +512,7 @@ async function load(){
   if (Object.values(DATA).map(d => d?.generated).join() !== prev){ ROLL = {}; RAND = null; }
   rebuild();
   const times = Object.values(DATA).filter(Boolean).map(d => d.generated).sort();
-  $("#updated").textContent = `${LEGS.length} legs from games in the next ${WINDOW_H}h · last scan ${times.length ? ago(times[times.length-1]) : "—"} · rescans hourly`;
+  $("#updated").textContent = `${LEGS.length} legs from games in the next ${WINDOW_H}h${WINDOW_H > BASE_WINDOW_H ? ` (widened: under ${MIN_GAMES} games in the next ${BASE_WINDOW_H}h)` : ""} · last scan ${times.length ? ago(times[times.length-1]) : "—"} · rescans hourly`;
   $("#scan").innerHTML = ["nfl","nba","tennis","soccer"].map(s => DATA[s] ? `<span class="${Date.now() - new Date(DATA[s].generated) > 2.5*3600e3 ? "old" : ""}">${ICON[s]} ${ago(DATA[s].generated)}</span>` : `<span class="old">${ICON[s]} no data</span>`).join("");
   render();
 }
