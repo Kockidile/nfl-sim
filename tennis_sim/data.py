@@ -185,7 +185,13 @@ def load_espn(since: date, surf_map: dict) -> pd.DataFrame:
 # --------------------------------------------------------------------------- 3. Kalshi settled results
 MATCH_SERIES = {"KXATPMATCH": "M", "KXWTAMATCH": "W", "KXATPCHALLENGERMATCH": "M", "KXCHALLENGERMATCH": "M",
                 "KXWTACHALLENGERMATCH": "W", "KXITFMATCH": "M", "KXITFWMATCH": "W", "KXUNITEDCUPMATCH": "?",
-                "KXDAVISCUPMATCH": "M", "KXLAVERCUPMATCH": "M", "KXTENNISEXHIBITION": "?", "KXEXHIBITIONMEN": "M"}
+                "KXDAVISCUPMATCH": "M", "KXLAVERCUPMATCH": "M", "KXTENNISEXHIBITION": "?", "KXEXHIBITIONMEN": "M",
+                "KXEXHIBITIONWOMEN": "W", "KXSIXKINGSSLAMMATCH": "M"}
+# Extra markets priced from the singles model: set winners and doubles matches
+SET_SERIES = {"KXATPCHALLENGERSETWINNER": "M", "KXWTACHALLENGERSETWINNER": "W", "KXATPSETWINNER": "M",
+              "KXWTASETWINNER": "W", "KXDAVISCUPSETWINNER": "M"}
+DOUBLES_SERIES = {"KXATPCHALLENGERDOUBLES": "M", "KXATPDOUBLES": "M", "KXWTADOUBLES": "W",
+                  "KXITFDOUBLES": "M", "KXITFWDOUBLES": "W"}
 RULE_RE = re.compile(r"If (.+?) wins the (.+?) professional tennis match in the (\d{4}) (.+?) after", re.S)
 
 

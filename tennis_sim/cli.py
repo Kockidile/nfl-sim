@@ -15,7 +15,12 @@ from . import data, model, ratings
 SERIES_TOUR = data.MATCH_SERIES
 LEVEL_NAME = {"KXATPMATCH": "ATP", "KXWTAMATCH": "WTA", "KXATPCHALLENGERMATCH": "ATP Challenger", "KXCHALLENGERMATCH": "Challenger",
               "KXWTACHALLENGERMATCH": "WTA 125", "KXITFMATCH": "ITF Men", "KXITFWMATCH": "ITF Women", "KXUNITEDCUPMATCH": "United Cup",
-              "KXDAVISCUPMATCH": "Davis Cup", "KXLAVERCUPMATCH": "Laver Cup", "KXTENNISEXHIBITION": "Exhibition", "KXEXHIBITIONMEN": "Exhibition"}
+              "KXDAVISCUPMATCH": "Davis Cup", "KXLAVERCUPMATCH": "Laver Cup", "KXTENNISEXHIBITION": "Exhibition", "KXEXHIBITIONMEN": "Exhibition",
+              "KXEXHIBITIONWOMEN": "Exhibition", "KXSIXKINGSSLAMMATCH": "Six Kings Slam",
+              "KXATPCHALLENGERSETWINNER": "ATP Challenger", "KXWTACHALLENGERSETWINNER": "WTA 125", "KXATPSETWINNER": "ATP",
+              "KXWTASETWINNER": "WTA", "KXDAVISCUPSETWINNER": "Davis Cup", "KXATPCHALLENGERDOUBLES": "ATP Challenger doubles",
+              "KXATPDOUBLES": "ATP doubles", "KXWTADOUBLES": "WTA doubles", "KXITFDOUBLES": "ITF Men doubles", "KXITFWDOUBLES": "ITF Women doubles"}
+DOUBLES_SHRINK = 0.7   # doubles is much more random than singles, and singles ratings only partly carry over
 
 
 def _lookup(R: ratings.Ratings, name: str, tour: str):
@@ -108,6 +113,80 @@ def analyze(R, smap, ev, series, now):
     return item
 
 
+def _two_markets(ev):
+    mk = [m for m in ev.get("markets") or [] if m.get("market_type", "binary") == "binary"]
+    if len(mk) != 2:
+        return None
+    names = [m.get("yes_sub_title") for m in mk]
+    if not all(names):
+        return None
+    start = data._event_time(ev)
+    return names, mk, start
+
+
+def _started(start, now):
+    nn = now.replace(tzinfo=None)
+    return start is not None and nn - timedelta(hours=4) <= start <= nn
+
+
+def analyze_set(ev, series, singles, now):
+    """Set-winner market, priced from the singles simulation of the same match."""
+    t = _two_markets(ev)
+    if not t:
+        return None
+    names, mk, start = t
+    sn = (ev.get("event_ticker") or "").rsplit("-", 1)[-1]
+    if not sn.isdigit() or int(sn) > 2:
+        return None
+    parent = singles.get(frozenset(data.norm(n) for n in names))
+    if not parent or "model" not in parent:
+        return None
+    flip = data.norm(names[0]) != data.norm(parent["players"][0])
+    p_first = parent["model"]["set1_a"]          # set 2 is priced like set 1 (sets are close to independent pre-match)
+    p_a = 1 - p_first if flip else p_first
+    pa, pb = data.price(mk[0]), data.price(mk[1])
+    mkt = pa["mid"] / (pa["mid"] + pb["mid"]) if pa["mid"] and pb["mid"] else None
+    pr = (parent["b"], parent["a"]) if flip else (parent["a"], parent["b"])
+    return {"kind": "set", "set": int(sn), "event": ev.get("event_ticker"), "parent": parent["event"], "series": series,
+            "level": LEVEL_NAME.get(series, series), "tourney": parent.get("tourney"), "surface": parent.get("surface"),
+            "start": start.isoformat() + "Z" if start else parent.get("start"), "players": names,
+            "market": {"p_a": mkt, "a": pa, "b": pb}, "model": {"p_a": p_a}, "confidence": parent.get("confidence"),
+            "a": {k: pr[0].get(k) for k in ("matches", "played_7d", "last10", "rank")},
+            "b": {k: pr[1].get(k) for k in ("matches", "played_7d", "last10", "rank")},
+            "live": _started(start, now) or bool(parent.get("live"))}
+
+
+def analyze_doubles(R, smap, ev, series, now):
+    """Doubles: team strength = average of the two players' singles ratings, with the edge shrunk."""
+    t = _two_markets(ev)
+    if not t:
+        return None
+    names, mk, start = t
+    teams = [[x.strip() for x in n.split("/")] for n in names]
+    if any(len(tm) != 2 for tm in teams):
+        return None
+    tour = data.DOUBLES_SERIES.get(series, "?")
+    r = data.RULE_RE.search(mk[0].get("rules_primary", ""))
+    tourney = r.group(4) if r else ""
+    surface = data.surface_from_name(tourney or ev.get("title", ""), smap) or "Hard"
+    P = [[_lookup(R, n, tour) for n in tm] for tm in teams]
+    pa, pb = data.price(mk[0]), data.price(mk[1])
+    mkt = pa["mid"] / (pa["mid"] + pb["mid"]) if pa["mid"] and pb["mid"] else None
+    item = {"kind": "doubles", "event": ev.get("event_ticker"), "series": series, "level": LEVEL_NAME.get(series, series),
+            "tourney": tourney, "surface": surface, "start": start.isoformat() + "Z" if start else None,
+            "players": names, "market": {"p_a": mkt, "a": pa, "b": pb}, "live": _started(start, now)}
+    if not all(all(tm) for tm in P):
+        return item
+    ra = sum(x.rating(surface) for x in P[0]) / 2
+    rb = sum(x.rating(surface) for x in P[1]) / 2
+    raw = ratings.predict(ra, rb)
+    lo = np.log(raw / (1 - raw)) * DOUBLES_SHRINK
+    n_min = min(x.n for tm in P for x in tm)
+    item.update({"model": {"p_a": float(1 / (1 + np.exp(-lo)))}, "confidence": "medium" if n_min >= 25 else "low",
+                 "a": {"matches": min(x.n for x in P[0]), "played_7d": 0}, "b": {"matches": min(x.n for x in P[1]), "played_7d": 0}})
+    return item
+
+
 def cmd_export(args):
     now = datetime.now(timezone.utc)
     matches, smap, end, R = _context(not args.quiet)
@@ -122,11 +201,30 @@ def cmd_export(args):
             if it:
                 out["matches"].append(it)
     out["matches"].sort(key=lambda m: m.get("start") or "9999")
+    singles = {frozenset(data.norm(n) for n in m["players"]): m for m in out["matches"] if m.get("players")}
+    out["extras"] = []
+    for series in data.SET_SERIES:
+        for ev in data.kalshi_events(series, "open", max_pages=5, ttl=900):
+            try:
+                it = analyze_set(ev, series, singles, now)
+            except Exception:
+                it = None
+            if it:
+                out["extras"].append(it)
+    for series in data.DOUBLES_SERIES:
+        for ev in data.kalshi_events(series, "open", max_pages=5, ttl=900):
+            try:
+                it = analyze_doubles(R, smap, ev, series, now)
+            except Exception:
+                it = None
+            if it:
+                out["extras"].append(it)
+    out["extras"].sort(key=lambda m: m.get("start") or "9999")
     out["backtest"] = backtest_summary(R)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(out, default=lambda o: None if o is None else float(o) if isinstance(o, (np.floating, np.integer)) else str(o), separators=(",", ":")))
     ok = sum(1 for m in out["matches"] if "model" in m)
-    print(f"Wrote {args.out}: {len(out['matches'])} Kalshi matches ({ok} modelled)")
+    print(f"Wrote {args.out}: {len(out['matches'])} Kalshi matches ({ok} modelled), {len(out['extras'])} set/doubles markets")
 
 
 def backtest_summary(R, since="2025-01-01", min_n=10) -> dict:

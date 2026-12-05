@@ -206,6 +206,27 @@ function tennisLegs(d){
         why: why.join(" · "), p, mult: 1/ask, priced:true, edge, bonus});
     }
   }
+  // set winners (priced off the singles simulation) and doubles matches
+  for (const m of d.extras || []){
+    if (!m.model || !Number.isFinite(m.market?.p_a) || m.live || !F.conf.includes(m.confidence) || !inWindow(m.start, d.generated)) continue;
+    const vol = (m.market.a.volume||0) + (m.market.b.volume||0);
+    if (vol < F.vol) continue;
+    for (const i of [0,1]){
+      const me = (i ? m.b : m.a) || {}, op = (i ? m.a : m.b) || {};
+      const p = i ? 1 - m.model.p_a : m.model.p_a;
+      const ask = (i ? m.market.b : m.market.a).ask, q = i ? 1 - m.market.p_a : m.market.p_a;
+      if (!ask || ask <= 0 || ask >= 0.99 || p < 0.5) continue;
+      const edge = p - q;
+      if (edge < F.minEdge || edge > F.maxEdge || (me.played_7d||0) > F.p7 || Math.min(me.matches||0, op.matches||0) < F.games) continue;
+      const set = m.kind === "set";
+      const why = [set ? `match model gives ${pct(p)} to take set ${m.set}` : "doubles: team rated from both players' singles form, edge shrunk",
+                   edge >= .02 ? `value +${(edge*100).toFixed(0)} pts` : "fair price"];
+      out.push({sport:"tennis", game:"t" + (set ? m.parent : m.event), start:m.start,
+        title: set ? `${m.players[i]} to win Set ${m.set}` : `${m.players[i]} to win (doubles)`,
+        sub:`vs ${m.players[1-i]} · ${m.level}${m.surface ? " · " + m.surface : ""}`,
+        why: why.join(" · "), p, mult: 1/ask, priced:true, edge, bonus: set ? -.01 : -.03});
+    }
+  }
   return out;
 }
 function soccerLegs(d){
