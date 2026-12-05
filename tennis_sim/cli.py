@@ -136,13 +136,13 @@ def analyze_set(ev, series, singles, now):
         return None
     names, mk, start = t
     sn = (ev.get("event_ticker") or "").rsplit("-", 1)[-1]
-    if not sn.isdigit() or int(sn) > 2:
+    if sn != "1":   # set 2+ markets are thin and depend on how set 1 went; price set 1 only
         return None
     parent = singles.get(frozenset(data.norm(n) for n in names))
     if not parent or "model" not in parent:
         return None
     flip = data.norm(names[0]) != data.norm(parent["players"][0])
-    p_first = parent["model"]["set1_a"]          # set 2 is priced like set 1 (sets are close to independent pre-match)
+    p_first = parent["model"]["set1_a"]
     p_a = 1 - p_first if flip else p_first
     pa, pb = data.price(mk[0]), data.price(mk[1])
     mkt = pa["mid"] / (pa["mid"] + pb["mid"]) if pa["mid"] and pb["mid"] else None
@@ -182,7 +182,8 @@ def analyze_doubles(R, smap, ev, series, now):
     raw = ratings.predict(ra, rb)
     lo = np.log(raw / (1 - raw)) * DOUBLES_SHRINK
     n_min = min(x.n for tm in P for x in tm)
-    item.update({"model": {"p_a": float(1 / (1 + np.exp(-lo)))}, "confidence": "medium" if n_min >= 25 else "low",
+    item.update({"model": {"p_a": float(1 / (1 + np.exp(-lo)))}, "confidence": "low",   # singles ratings are a rough guide for doubles: only shown under "Everything"
+                
                  "a": {"matches": min(x.n for x in P[0]), "played_7d": 0}, "b": {"matches": min(x.n for x in P[1]), "played_7d": 0}})
     return item
 
