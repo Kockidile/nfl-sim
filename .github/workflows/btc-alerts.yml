@@ -1,0 +1,51 @@
+name: BTC alerts
+# Pushes BUY / SELL alerts for Kalshi's 15-minute Bitcoin windows to your phone via ntfy.
+# Setup: install the ntfy app, subscribe to a private topic name, and save that name as the
+# repository secret NTFY_TOPIC. Optional repository variables (Settings > Secrets and variables >
+# Actions > Variables): ALERT_EDGE (cents, default 4), ALERT_TP (default 1.3, 99 = hold to settle),
+# ALERT_QUIET (e.g. "1-8" = no new BUY alerts 1am-8am), ALERT_TZ (default Asia/Tokyo), ALERTS_OFF=1 to pause.
+# Each run watches for ~5h40m; the hourly schedule queues the next run so there's always one going.
+on:
+  schedule:
+    - cron: "11 * * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Just send a test notification"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: btc-alerts
+  cancel-in-progress: false
+jobs:
+  watch:
+    if: vars.ALERTS_OFF != '1' || inputs.test
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      ALERT_EDGE: ${{ vars.ALERT_EDGE }}
+      ALERT_TP: ${{ vars.ALERT_TP }}
+      ALERT_QUIET: ${{ vars.ALERT_QUIET }}
+      ALERT_TZ: ${{ vars.ALERT_TZ }}
+      RUN_MINUTES: "340"
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: main}
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
+      - name: Test notification
+        if: inputs.test
+        run: node alerts/oracle.js --test
+      - name: Watch and alert
+        if: ${{ !inputs.test }}
+        run: node alerts/oracle.js
+      - name: Save alert log
+        if: ${{ always() && !inputs.test }}
+        run: |
+          git config user.name "btc-alerts-bot"; git config user.email "btc-alerts-bot@users.noreply.github.com"
+          git add data/alerts 2>/dev/null; git diff --cached --quiet && exit 0
+          git commit -q -m "BTC alerts log $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && exit 0; sleep 7; done
