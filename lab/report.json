@@ -1,8 +1,8 @@
 {
  "coverage": {
   "days": 380,
-  "coinbase_minutes": 546541,
-  "kalshi_markets": 7829,
+  "coinbase_minutes": 546849,
+  "kalshi_markets": 7849,
   "first_day": "2025-12-04",
   "last_day": "2026-12-18",
   "short_days": [
@@ -1857,18 +1857,18 @@
   ]
  },
  "settlement_vs_coinbase": {
-  "n": 7829,
-  "median_abs_usd": 5.2,
-  "p95_abs_usd": 19.4,
-  "mean_signed_usd": 2.5,
-  "result_agreement": 0.9761,
-  "close_calls_within_25usd": 1639,
-  "close_call_agreement": 0.8877,
+  "n": 7849,
+  "median_abs_usd": 5.19,
+  "p95_abs_usd": 19.41,
+  "mean_signed_usd": 2.49,
+  "result_agreement": 0.9762,
+  "close_calls_within_25usd": 1640,
+  "close_call_agreement": 0.8878,
   "strike_chain_breaks": 0
  },
  "kalshi_mid_calibration": {
   "10m_left": {
-   "n": 7829,
+   "n": 7849,
    "brier": 0.1901,
    "buckets": [
     {
@@ -1879,79 +1879,79 @@
     },
     {
      "mid": "10-20c",
-     "n": 735,
+     "n": 737,
      "avg_mid": 0.152,
-     "yes_rate": 0.14
+     "yes_rate": 0.141
     },
     {
      "mid": "20-30c",
-     "n": 934,
+     "n": 936,
      "avg_mid": 0.25,
      "yes_rate": 0.244
     },
     {
      "mid": "30-40c",
-     "n": 992,
+     "n": 995,
      "avg_mid": 0.349,
-     "yes_rate": 0.328
+     "yes_rate": 0.327
     },
     {
      "mid": "40-50c",
-     "n": 982,
+     "n": 984,
      "avg_mid": 0.452,
-     "yes_rate": 0.431
+     "yes_rate": 0.43
     },
     {
      "mid": "50-60c",
-     "n": 1015,
-     "avg_mid": 0.55,
-     "yes_rate": 0.54
+     "n": 1018,
+     "avg_mid": 0.549,
+     "yes_rate": 0.541
     },
     {
      "mid": "60-70c",
-     "n": 988,
+     "n": 989,
      "avg_mid": 0.651,
-     "yes_rate": 0.633
+     "yes_rate": 0.632
     },
     {
      "mid": "70-80c",
-     "n": 903,
+     "n": 905,
      "avg_mid": 0.751,
      "yes_rate": 0.75
     },
     {
      "mid": "80-90c",
-     "n": 676,
+     "n": 679,
      "avg_mid": 0.848,
-     "yes_rate": 0.825
+     "yes_rate": 0.826
     },
     {
      "mid": "90-100c",
-     "n": 307,
+     "n": 309,
      "avg_mid": 0.933,
-     "yes_rate": 0.964
+     "yes_rate": 0.961
     }
    ]
   },
   "5m_left": {
-   "n": 7829,
-   "brier": 0.1285,
+   "n": 7849,
+   "brier": 0.1284,
    "buckets": [
     {
      "mid": "0-10c",
-     "n": 1630,
+     "n": 1635,
      "avg_mid": 0.041,
-     "yes_rate": 0.04
+     "yes_rate": 0.041
     },
     {
      "mid": "10-20c",
-     "n": 776,
+     "n": 779,
      "avg_mid": 0.147,
-     "yes_rate": 0.168
+     "yes_rate": 0.167
     },
     {
      "mid": "20-30c",
-     "n": 629,
+     "n": 630,
      "avg_mid": 0.248,
      "yes_rate": 0.219
     },
@@ -1963,13 +1963,13 @@
     },
     {
      "mid": "40-50c",
-     "n": 476,
+     "n": 477,
      "avg_mid": 0.45,
      "yes_rate": 0.468
     },
     {
      "mid": "50-60c",
-     "n": 470,
+     "n": 472,
      "avg_mid": 0.551,
      "yes_rate": 0.528
     },
@@ -1987,31 +1987,31 @@
     },
     {
      "mid": "80-90c",
-     "n": 720,
+     "n": 722,
      "avg_mid": 0.853,
      "yes_rate": 0.832
     },
     {
      "mid": "90-100c",
-     "n": 1559,
+     "n": 1565,
      "avg_mid": 0.96,
      "yes_rate": 0.962
     }
    ]
   },
   "2m_left": {
-   "n": 7195,
-   "brier": 0.0755,
+   "n": 7212,
+   "brier": 0.0753,
    "buckets": [
     {
      "mid": "0-10c",
-     "n": 2566,
+     "n": 2574,
      "avg_mid": 0.021,
      "yes_rate": 0.025
     },
     {
      "mid": "10-20c",
-     "n": 402,
+     "n": 403,
      "avg_mid": 0.146,
      "yes_rate": 0.154
     },
@@ -2023,9 +2023,9 @@
     },
     {
      "mid": "30-40c",
-     "n": 227,
+     "n": 228,
      "avg_mid": 0.348,
-     "yes_rate": 0.335
+     "yes_rate": 0.333
     },
     {
      "mid": "40-50c",
@@ -2035,9 +2035,9 @@
     },
     {
      "mid": "50-60c",
-     "n": 222,
+     "n": 223,
      "avg_mid": 0.549,
-     "yes_rate": 0.473
+     "yes_rate": 0.475
     },
     {
      "mid": "60-70c",
@@ -2059,7 +2059,7 @@
     },
     {
      "mid": "90-100c",
-     "n": 2343,
+     "n": 2349,
      "avg_mid": 0.978,
      "yes_rate": 0.982
     }
