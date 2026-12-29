@@ -1,8 +1,8 @@
 {
  "coverage": {
   "days": 391,
-  "coinbase_minutes": 561880,
-  "kalshi_markets": 8843,
+  "coinbase_minutes": 562423,
+  "kalshi_markets": 8879,
   "first_day": "2025-12-04",
   "last_day": "2026-12-29",
   "short_days": [
@@ -1863,18 +1863,18 @@
   ]
  },
  "settlement_vs_coinbase": {
-  "n": 8843,
-  "median_abs_usd": 4.99,
-  "p95_abs_usd": 19.04,
-  "mean_signed_usd": 2.04,
-  "result_agreement": 0.976,
-  "close_calls_within_25usd": 1878,
-  "close_call_agreement": 0.8903,
+  "n": 8879,
+  "median_abs_usd": 4.98,
+  "p95_abs_usd": 19.02,
+  "mean_signed_usd": 2.03,
+  "result_agreement": 0.9759,
+  "close_calls_within_25usd": 1885,
+  "close_call_agreement": 0.8897,
   "strike_chain_breaks": 0
  },
  "kalshi_mid_calibration": {
   "10m_left": {
-   "n": 8843,
+   "n": 8879,
    "brier": 0.1897,
    "buckets": [
     {
@@ -1885,51 +1885,51 @@
     },
     {
      "mid": "10-20c",
-     "n": 829,
-     "avg_mid": 0.151,
+     "n": 832,
+     "avg_mid": 0.152,
      "yes_rate": 0.148
     },
     {
      "mid": "20-30c",
-     "n": 1031,
+     "n": 1037,
      "avg_mid": 0.251,
-     "yes_rate": 0.242
+     "yes_rate": 0.241
     },
     {
      "mid": "30-40c",
-     "n": 1141,
+     "n": 1149,
      "avg_mid": 0.35,
-     "yes_rate": 0.322
+     "yes_rate": 0.321
     },
     {
      "mid": "40-50c",
-     "n": 1113,
+     "n": 1120,
      "avg_mid": 0.452,
-     "yes_rate": 0.43
+     "yes_rate": 0.431
     },
     {
      "mid": "50-60c",
-     "n": 1146,
+     "n": 1149,
      "avg_mid": 0.55,
-     "yes_rate": 0.549
+     "yes_rate": 0.548
     },
     {
      "mid": "60-70c",
-     "n": 1134,
+     "n": 1137,
      "avg_mid": 0.651,
      "yes_rate": 0.647
     },
     {
      "mid": "70-80c",
-     "n": 1008,
+     "n": 1011,
      "avg_mid": 0.751,
-     "yes_rate": 0.753
+     "yes_rate": 0.752
     },
     {
      "mid": "80-90c",
-     "n": 764,
+     "n": 767,
      "avg_mid": 0.847,
-     "yes_rate": 0.826
+     "yes_rate": 0.827
     },
     {
      "mid": "90-100c",
@@ -1940,104 +1940,104 @@
    ]
   },
   "5m_left": {
-   "n": 8843,
+   "n": 8879,
    "brier": 0.1281,
    "buckets": [
     {
      "mid": "0-10c",
-     "n": 1826,
+     "n": 1834,
      "avg_mid": 0.041,
      "yes_rate": 0.04
     },
     {
      "mid": "10-20c",
-     "n": 874,
+     "n": 878,
      "avg_mid": 0.147,
-     "yes_rate": 0.168
+     "yes_rate": 0.167
     },
     {
      "mid": "20-30c",
-     "n": 711,
+     "n": 717,
      "avg_mid": 0.249,
-     "yes_rate": 0.222
+     "yes_rate": 0.22
     },
     {
      "mid": "30-40c",
-     "n": 576,
+     "n": 579,
      "avg_mid": 0.35,
-     "yes_rate": 0.349
+     "yes_rate": 0.351
     },
     {
      "mid": "40-50c",
-     "n": 534,
+     "n": 536,
      "avg_mid": 0.449,
-     "yes_rate": 0.459
+     "yes_rate": 0.457
     },
     {
      "mid": "50-60c",
-     "n": 530,
+     "n": 531,
      "avg_mid": 0.551,
-     "yes_rate": 0.547
+     "yes_rate": 0.548
     },
     {
      "mid": "60-70c",
-     "n": 557,
+     "n": 558,
      "avg_mid": 0.65,
-     "yes_rate": 0.589
+     "yes_rate": 0.588
     },
     {
      "mid": "70-80c",
-     "n": 648,
+     "n": 653,
      "avg_mid": 0.751,
-     "yes_rate": 0.753
+     "yes_rate": 0.752
     },
     {
      "mid": "80-90c",
-     "n": 826,
+     "n": 828,
      "avg_mid": 0.853,
-     "yes_rate": 0.835
+     "yes_rate": 0.836
     },
     {
      "mid": "90-100c",
-     "n": 1761,
+     "n": 1765,
      "avg_mid": 0.96,
      "yes_rate": 0.964
     }
    ]
   },
   "2m_left": {
-   "n": 8149,
+   "n": 8183,
    "brier": 0.0759,
    "buckets": [
     {
      "mid": "0-10c",
-     "n": 2866,
+     "n": 2880,
      "avg_mid": 0.021,
      "yes_rate": 0.026
     },
     {
      "mid": "10-20c",
-     "n": 461,
-     "avg_mid": 0.146,
-     "yes_rate": 0.167
+     "n": 463,
+     "avg_mid": 0.147,
+     "yes_rate": 0.166
     },
     {
      "mid": "20-30c",
-     "n": 338,
+     "n": 339,
      "avg_mid": 0.248,
-     "yes_rate": 0.281
+     "yes_rate": 0.28
     },
     {
      "mid": "30-40c",
-     "n": 266,
+     "n": 268,
      "avg_mid": 0.347,
-     "yes_rate": 0.308
+     "yes_rate": 0.31
     },
     {
      "mid": "40-50c",
-     "n": 283,
+     "n": 284,
      "avg_mid": 0.449,
-     "yes_rate": 0.428
+     "yes_rate": 0.426
     },
     {
      "mid": "50-60c",
@@ -2053,19 +2053,19 @@
     },
     {
      "mid": "70-80c",
-     "n": 309,
+     "n": 311,
      "avg_mid": 0.749,
-     "yes_rate": 0.731
+     "yes_rate": 0.733
     },
     {
      "mid": "80-90c",
-     "n": 447,
+     "n": 449,
      "avg_mid": 0.854,
-     "yes_rate": 0.839
+     "yes_rate": 0.837
     },
     {
      "mid": "90-100c",
-     "n": 2661,
+     "n": 2671,
      "avg_mid": 0.978,
      "yes_rate": 0.982
     }
